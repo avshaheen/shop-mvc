@@ -1,0 +1,85 @@
+﻿@model DoJoin.Web.Areas.Admin.Models.Common.AddressModel
+@{
+    DoJoinHtml.AppendCssFileParts($"~/Plugins/{PluginSettings.PluginDirectoryName}/Content/leaflet.css");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer,$"~/Plugins/{PluginSettings.PluginDirectoryName}/Content/leaflet.js");
+    var MarkerIco = $"/Plugins/{PluginSettings.PluginDirectoryName}/Content/images/marker-icon.png";
+
+    string LatM = "32.4279";
+    string LngM = "53.6880";
+    var zoom = 5;
+
+
+    @if (!string.IsNullOrEmpty(Model.Latitude) && !string.IsNullOrEmpty(Model.Longitude))
+    {
+        LatM = Model.Latitude;
+        LngM = Model.Longitude;
+        zoom = 8;
+    }
+
+    var mapId = new Random().Next(10000, 99999).ToString();
+}
+
+<div class="form-group">
+    <div id="map_@mapId" style="width:100%; height:400px"></div>
+</div>
+<div class="d-none">
+    <doJoin-editor asp-for="Latitude" />
+    <doJoin-editor asp-for="Longitude" />
+</div>
+
+<script>
+
+    var LatM =@LatM;
+    var LngM =@LngM;
+
+    // Creating map options
+    var mapOptions = {
+        center: [LatM, LngM],
+        zoom: @zoom
+    }
+
+    // Creating a map object
+    var map = new L.map('map_@mapId', mapOptions);
+
+    // Creating a Layer object
+    var layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
+
+    // Adding layer to the map
+    map.addLayer(layer);
+
+    // Icon options
+    var iconOptions = {
+        iconUrl: "@MarkerIco",
+        iconSize: [30, 50]
+    }
+    // Creating a custom icon
+    var customIcon = L.icon(iconOptions);
+
+    // Creating Marker Options
+    var markerOptions = {
+        title: "MyLocation",
+        clickable: true,
+        draggable: true,
+        icon: customIcon
+    }
+    // Creating a Marker
+    var marker = L.marker([LatM, LngM], markerOptions);
+
+    marker.on('move', function () {
+        $("#@Html.IdFor(model => model.Latitude)").val(marker.getLatLng().lat);
+        $("#@Html.IdFor(model => model.Longitude)").val(marker.getLatLng().lng);
+
+    });
+
+    @if (Model.Latitude == null || Model.Longitude == null) {
+        <text>
+            map.on('move', function () {
+        @if (Model.Latitude == null || Model.Longitude == null) {
+                <text> marker.setLatLng(map.getCenter()); </text>
+            }
+    });
+        </text>
+    }
+    // Adding marker to the
+    marker.addTo(map);
+</script>

@@ -1,0 +1,26 @@
+﻿@inherits DoJoin.Web.Framework.Mvc.Razor.DoJoinRazorPage<TModel>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, DoJoin.Web.Framework
+
+@inject IGenericAttributeService genericAttributeService
+@inject IWorkContext workContext
+@inject IDoJoinHtmlHelper DoJoinHtml
+@inject IThemeContext themeContext
+
+@using DoJoin.Web.Extensions
+@using DoJoin.Services.Common
+@using DoJoin.Web.Framework.Themes
+@using DoJoin.Services.Configuration
+@using DoJoin.Core
+@using DoJoin.Web.Framework.UI
+@using DoJoin.Plugin.Widgets.AddressLocationMarker
+@using DoJoin.Plugin.Widgets.AddressLocationMarker.Models
+@using DoJoin.Web.Framework.Models.DataTables
+@using DoJoin.Plugin.Widgets.AddressLocationMarker.Factories
+@using DoJoin.Plugin.Widgets.AddressLocationMarker.Service
+
+
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using DoJoin.Web.Framework.Extensions
+@using System.Text.Encodings.Web
+

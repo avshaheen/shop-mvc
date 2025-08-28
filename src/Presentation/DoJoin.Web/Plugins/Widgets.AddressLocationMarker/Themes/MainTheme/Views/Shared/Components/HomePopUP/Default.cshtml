@@ -1,0 +1,48 @@
+﻿@using DoJoin.Services.Extend.Models.Core
+
+
+@model PopUpModel
+
+@{
+    Layout = null;
+}
+
+<div class="modal fade" id="HomePageAdsModal" tabindex="-1" aria-labelledby="HomePageAdsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="HomePageModal modal-content">
+            <div class="Body modal-body p-0">
+                <span class="CloseButton" data-bs-dismiss="modal" aria-label="Close"><i class="Icon c-icon mx-1" data-icon="0"></i></span>
+                <a href="@Model.Result.Url">
+                    <div class="Content">
+                        <div class="ImageBox">
+                            <img src="@Model.Result.WebImageUrl" alt="@Model.Result.ThumbnailsAlt" />
+                        </div>
+                        <div class="Overlay">
+                            <div class="TextBox text-@Model.Result.Attributes.textPosition">
+                                <h6 class="Title" style="color : @Model.Result.Attributes.tileTextColor">@Model.Result.Title</h6>
+                                <p class="Subtitle">@Model.Result.Subtitle</p>
+                                @if (!string.IsNullOrEmpty(Model.Result.Attributes.buttonText))
+                                {
+                                    <button type="button" class="Button c-btn mt-4" style="background-color : @Model.Result.Attributes.buttonColor;color : @Model.Result.Attributes.backgroundColor">
+                                        @Model.Result.Attributes.buttonText
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<script asp-location="Footer">
+        setTimeout(function () {
+            window.addEventListener('scroll', function (event) {
+                $("#HomePageAdsModal").modal("show");
+            });
+        }, 5000);
+
+        $("#HomePageAdsModal .CloseButton").on("click", function () {
+            $("#HomePageAdsModal").remove();
+        });
+    </script>

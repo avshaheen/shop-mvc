@@ -1,0 +1,44 @@
+﻿@inherits DoJoin.Web.Framework.Mvc.Razor.DoJoinRazorPage<TModel>
+
+@inject IDoJoinHtmlHelper DoJoinHtml
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@*we remove the default InputTagHelper to prevent the checkbox duplicating: https://stackoverflow.com/questions/42544961/asp-net-core-custom-input-tag-helper-rendering-duplicate-checkboxes*@
+@removeTagHelper Microsoft.AspNetCore.Mvc.TagHelpers.InputTagHelper, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, DoJoin.Web.Framework
+
+@using System.Globalization;
+@using System.Text.Encodings.Web
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using Microsoft.Extensions.Primitives
+@using static DoJoin.Services.Common.DoJoinLinksDefaults
+@using DoJoin.Web.Components
+@using DoJoin.Web.Extensions
+@using DoJoin.Web.Framework
+@using DoJoin.Web.Framework.Events
+@using DoJoin.Web.Framework.Extensions
+@using DoJoin.Web.Framework.Infrastructure
+@using DoJoin.Web.Framework.Models
+@using DoJoin.Web.Framework.Models.Cms
+@using DoJoin.Web.Framework.Mvc.Routing
+@using DoJoin.Web.Framework.Security.Captcha
+@using DoJoin.Web.Framework.Security.Honeypot
+@using DoJoin.Web.Framework.Themes
+@using DoJoin.Web.Framework.UI
+@using DoJoin.Web.Models.Blogs
+@using DoJoin.Web.Models.Boards
+@using DoJoin.Web.Models.Catalog
+@using DoJoin.Web.Models.Checkout
+@using DoJoin.Web.Models.Common
+@using DoJoin.Web.Models.Customer
+@using DoJoin.Web.Models.Media
+@using DoJoin.Web.Models.News
+@using DoJoin.Web.Models.Newsletter
+@using DoJoin.Web.Models.Order
+@using DoJoin.Web.Models.Polls
+@using DoJoin.Web.Models.PrivateMessages
+@using DoJoin.Web.Models.Profile
+@using DoJoin.Web.Models.ShoppingCart
+@using DoJoin.Web.Models.Sitemap
+@using DoJoin.Web.Models.Topics
+@using DoJoin.Web.Models.Vendors

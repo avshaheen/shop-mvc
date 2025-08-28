@@ -1,0 +1,27 @@
+﻿@model HeaderModel
+
+@if (Model.IsLogedIn)
+{
+
+    <div class="BalanceBox">
+        <a href="@Url.RouteUrl("Balance")" class="Link">
+            <div>
+                <i class="c-icon" data-icon="Ă"></i>
+                <strong>@T("Menu.Profile.Balance")</strong>
+            </div>
+            <div><i class="c-icon" data-icon=")"></i> </div>
+
+        </a>
+        <div class="Info">
+            <div class="border-top pt-3"></div>
+            <div class="TextBox">
+                <span>@T("Menu.Profile.Balance.Title")</span>
+                <strong>@Html.Raw(Model.TotalAssets)</strong>
+            </div>
+            <div class="TextBox">
+                <span>@T("Menu.Profile.Balance.AvailablePoints")</span>
+                <strong>@Model.AvailablePoints.CommonNumberFormat()</strong>
+            </div>
+        </div>
+    </div>
+}

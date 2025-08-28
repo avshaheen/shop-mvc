@@ -1,0 +1,287 @@
+﻿@using DoJoin.Services.Localization
+@using DoJoin.Core
+@using DoJoin.Plugin.Widgets.WidgetsBlackFridaySpinner.Models
+
+@inject ILocalizationService localizationService
+@inject IStoreContext storeContext
+
+@inject IWorkContext workContext
+
+@model CampignPrizeModel
+@{
+    Layout = "_Layout";
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+    var supportRtl = await Html.ShouldUseRtlThemeAsync();
+
+    //title
+    DoJoinHtml.AddTitleParts("Campaign");
+
+
+
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Plugins/Widgets.BlackFridaySpinner/Content/Js/jquery.spin-wheel.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Plugins/Widgets.BlackFridaySpinner/Content/Js/jquery.spin-wheel-skins.js");
+    DoJoinHtml.AppendHeadCustomParts($"<meta name=\"robots\" content=\"noindex,nofollow\" />");
+
+
+}
+
+
+<style>
+    body {
+        margin-top: 100px !important;
+    }
+
+    .FooterContainer .FooterTopSection {
+        display: flex;
+    }
+
+    #MainNavbar .navbar {
+        display: none
+    }
+
+    .FooterContainer .MainFooter {
+        display: none
+    }
+
+    .FooterContainer .BottomSection .Line {
+        opacity: 0;
+    }
+
+    #spin_the_wheel {
+        display: inline-block;
+        position: relative;
+        overflow: hidden;
+    }
+
+    #wheel {
+        display: block;
+    }
+
+    #spin {
+        font: 1.5em / 0 "Lato", sans-serif;
+        user-select: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 55%;
+        left: 55%;
+        font-weight: 700;
+        width: 20%;
+        height: 20%;
+        margin: -15%;
+        color: #6c757d;
+        box-shadow: 0 0 0 8px #ababab, 0 0px 15px 5px rgba(0, 0, 0, 0.6);
+        border-radius: 50%;
+        transition: 0.8s;
+        background-position: center;
+        background-size: cover;
+        background-color: #ffffff;
+    }
+
+    .spinBox .items .item {
+        border-radius: 15px;
+        border: 2px dashed #D31D4D;
+        background: #F8F8F8;
+        height: 100px;
+    }
+
+        .spinBox .items .item.disabled {
+            border: 2px dashed #dadada;
+        }
+
+        .spinBox .items .item .image {
+            width: 84px;
+            height: 84px;
+        }
+
+            .spinBox .items .item .image img {
+                width: 84px;
+                height: 84px;
+                border-radius: 10px;
+            }
+
+        .spinBox .items .item .name {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+    @@media only screen and (max-width: 490px) {
+        .BottomSection {
+            display: none
+        }
+
+        .FooterContainer .FooterTopSection {
+            display: block;
+        }
+
+
+        .FooterContainer .FooterTopSection {
+            display: block;
+        }
+
+            .FooterContainer .FooterTopSection > div {
+                padding-bottom: 10px;
+            }
+
+            .FooterContainer .FooterTopSection .StoreImages {
+                padding-top: 25px;
+            }
+    }
+</style>
+
+<div class="container my-4 px-1 px-md-3 spinBox">
+    <div class="row d-flex align-items-top">
+        <div id="resultBox" class="col-md-5 ">
+            <div class="row mt-4 mt-sm-4">
+                <div id="title" class="d-flex text-end align-items-top">
+                    <div class="title fos-md-32 fos-xs-22 font-weight-bold">Spin the wheel on the right</div>
+                    <div class="orderLink fos-xs-16 DJRed-Color w-50 d-none"><a href="@Url.RouteUrl("OrderDetails", new { orderId = Model.OrderId })">Check your orders <i class="c-icon" data-icon="p"></i></a></div>
+                </div>
+            </div>
+            <div class="items my-3 ">
+                @foreach (var item in Model.Items.Where(i => i.Chance > 0))
+                {
+                    <div id="Prize_@(item.Id)">
+                        <div class="item my-2 d-flex align-items-center justify-content-center p-2 disabled">
+                            @if (item.Id == 0)
+                            {
+                                <div class="name px-3 text-center">@(item.Id + 1)st ticket</div>
+                            }
+                            else
+                            {
+                                <div class="name px-3 text-center">@(item.Id + 1)nd ticket</div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-md-7 text-center order-first order-md-last">
+            <div id="spinBox">
+                <div id="spin_the_wheel">
+                    <div id="spinwheel"></div><div id="spin">Spin</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+@if (userAgentHelper.IsMobileDevice())
+{
+    @await Component.InvokeAsync(typeof(FooterViewComponent))
+}
+
+
+<script asp-location="Footer">
+
+
+    $(function () {
+
+        SpinWheelSkins['myskin'] = $.extend({}, SpinWheelSkins.default);
+        //SpinWheelSkins['myskin'].innerCircle[0]['shadow'].type = 'outer';
+        SpinWheelSkins['myskin'].innerCircle[1]['color'] = null;
+
+        let selectedSlices = [];
+          let allSlices = [
+                        @foreach(var item in Model.Items)
+                        {
+                        <text>    { id:'@item.Id', label: '@item.ActivityName', image: '@item.ActivityImageUrl', chance: '@item.Chance', prize: '@item.Active' }, </text>
+
+                         }
+
+        ];
+
+        let slices = [
+                        @foreach(var item in Model.Items.GroupBy(i=>i.PackageId))
+                        {
+                        <text>    { id:'@item.FirstOrDefault().Id', label: '@item.FirstOrDefault().ActivityName', image: '@item.FirstOrDefault().ActivityImageUrl', chance: '@item.FirstOrDefault().Chance', prize: true }, </text>
+
+                         }
+
+        ];
+        let chanceNum = 0;
+
+        function setupSpin() {
+            $("#spinBox").html("");
+            $("#spinBox").html(`<div id="spin_the_wheel"><div id="spinwheel"></div><div id="spin">Spin</div>`);
+            $("#spinwheel").spinWheel({
+                slices: slices,
+                skin: 'myskin',
+                radius: $(window).width() > 490 ? 300 : 200,
+                duration: 3000,
+                speed: 10,
+                onStop: function (idx, slice) {
+
+                    var activityCount = 0;
+                    allSlices.forEach(function (item) {
+                        if (item.label == slices[idx].label && item.prize=='True')
+                            activityCount++;
+
+                    });
+
+                    var item = `<div class="item my-2 d-flex align-items-center p-2 active">
+                               <div class="image"><img src="${slices[idx].image}" alt="${slices[idx].label}" /></div>
+                               <div class="name px-3">${slices[idx].label}</div>
+
+                               </div>`;
+                    selectedSlices.push(slices[idx]);
+                    $("#Prize_" + chanceNum).html(item);
+
+
+                    var numberOfPushed = 0;
+                    selectedSlices.forEach(function (item) {
+                        if (item.label == slices[idx].label)
+                            numberOfPushed++;
+                    });
+
+                    if (numberOfPushed == activityCount)
+                        slices[idx].chance = 0
+
+
+
+                    chanceNum++;
+
+
+
+                    ConfettiGenerator.Proof();
+
+                    var endSpin = true;
+                    slices.forEach(function (item) {
+                        if (item.chance > 0)
+                            endSpin = false;
+
+                    });
+
+                    if (endSpin) {
+                        $("#title .title").html("Well Done, Enjoy.");
+                        $("#title .orderLink").removeClass("d-none");
+                    }
+                    //console.log('winner is ', idx, slice);
+                }
+            });
+        }
+
+        setupSpin();
+
+        $(document).on("click", "#spin", function () {
+            var endSpin = false;
+            slices.forEach(function (item) {
+                if (item.chance > 0)
+                    endSpin = true;
+
+            });
+
+            if (endSpin) {
+                setupSpin();
+                $("#spinwheel").spinWheel().spin();
+            }
+        });
+
+    });
+
+
+
+</script>

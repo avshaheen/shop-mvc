@@ -1,0 +1,10 @@
+﻿using DoJoin.Web.Framework.Models;
+
+namespace DoJoin.Web.Areas.Admin.Models.Shipping;
+
+/// <summary>
+/// Represents a shipping method list model
+/// </summary>
+public partial record ShippingMethodListModel : BasePagedListModel<ShippingMethodModel>
+{
+}

@@ -1,0 +1,183 @@
+﻿@model MarkerLimitationModel
+
+@inject IStoreContext _storeContext
+@inject ISettingService _settingService
+@inject IMarkerLimitationModelFactory _markerLimitationModelFactory
+@inject IStoreContext _storeContext
+@inject ISettingService _settingService
+@{
+    var allmarker = await _markerLimitationModelFactory.PrepareMarkerLimitationListAsync();
+
+    DoJoinHtml.AppendCssFileParts($"~/Plugins/{PluginSettings.PluginDirectoryName}/Content/leaflet.css");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Plugins/{PluginSettings.PluginDirectoryName}/Content/leaflet.js");
+
+    var storeScope = await _storeContext.GetActiveStoreScopeConfigurationAsync();
+    var settings = await _settingService.LoadSettingAsync<AddressLocationMarkerSettings>(storeScope);
+
+}
+
+<div class="card-body">
+    <div class="card card-default">
+        <div class="card-header">
+            @T("DoJoin.Plugin.Widgets.AddressLocationMarker.MarkerLimitation.AddInMap")
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div id="map" style="width:100%; height:500px"></div>
+                    <script>
+
+                      @if (!string.IsNullOrWhiteSpace(settings.DefaultLng) && !string.IsNullOrWhiteSpace(settings.DefaultLat))
+                                    {
+                                      <text>    var map = L.map('map').setView([@settings.DefaultLat, @settings.DefaultLng], @settings.LastZoom);</text>
+                                    }
+                                    else
+                                    {
+                                        <text> var map = L.map('map').setView([32.4279, 53.6880], @settings.LastZoom);</text>
+                                    }
+
+
+
+
+
+                var tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                }).addTo(map);
+
+                @if (Model.Points.Any()) {
+                    <text>
+                        map.setView([@(Model.Points.FirstOrDefault().Latitude), @(Model.Points.FirstOrDefault().Longitude)], @settings.LastZoom);
+
+
+                        var polygon = L.polygon([
+
+                        @foreach (var point in Model.Points)
+                        {<text>[@point.Latitude,@point.Longitude],</text>}
+                        ], {color: '@Model.Color', fillColor: '@Model.FillColor', }).addTo(map).bindPopup('@Model.BindPopup');
+                    </text>
+                }
+
+
+                function onMapClick(e) {
+                    Addpoint(e.latlng.lat, e.latlng.lng, map.getZoom());
+                }
+                map.on('click', onMapClick);
+
+
+                function Addpoint(lat,lng,lzoom) {
+                    var postData = {
+                        Latitude: lat,
+                        Longitude: lng,
+                        markerLimitationId: @Model.Id,
+                        lastZoom: lzoom
+                    };
+                    addAntiForgeryToken(postData);
+
+                    $.ajax({
+                        cache: false,
+                        type: "POST",
+                        url: "@(Url.Action("Addpoint", "MarkerLimitation"))",
+                        data: postData,
+                        success: function (data, textStatus, jqXHR) {
+
+                            if (data.Result) {
+                                location.reload();
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+
+                        },
+                        complete: function (jqXHR, textStatus) {
+
+                        }
+                    });
+
+                }
+                function ResetPoints() {
+                    var postData = {
+                         markerLimitationId: @Model.Id
+                };
+                addAntiForgeryToken(postData);
+
+                $.ajax({
+                    cache: false,
+                    type: "POST",
+                    url: "@(Url.Action("ResetPoints", "MarkerLimitation"))",
+                    data: postData,
+                    success: function (data, textStatus, jqXHR) {
+
+                        if (data.Result) {
+                            location.reload();
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+
+                    },
+                    complete: function (jqXHR, textStatus) {
+
+                    }
+                });
+
+
+                }
+                    </script>
+                </div>
+                <div class="col-md-6">
+                    <div id="allmap" style="width:100%; height:500px"></div>
+                    <script>
+                                @if (allmarker.Any()) {
+                                    if (!string.IsNullOrWhiteSpace(settings.DefaultLng) && !string.IsNullOrWhiteSpace(settings.DefaultLat))
+                                    {
+                                      <text>    var map = L.map('allmap').setView([@settings.DefaultLat, @settings.DefaultLng], @settings.LastZoom);</text>
+                                    }
+                                    else
+                                    {
+                                        <text> var map = L.map('allmap').setView([32.4279, 53.6880], @settings.LastZoom);</text>
+                                    }
+
+
+
+                                    <text>
+
+
+                                    var tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                                    maxZoom: 19,
+                                        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                                                            }).addTo(map);
+                                    </text>
+
+                                    @foreach(var polygon in allmarker)
+                                    {
+                                        <text>
+                                            var polygon_@polygon.Id = L.polygon([
+
+
+                                            @foreach (var point in polygon.Points)
+
+                                            {<text>[@point.Latitude,@point.Longitude],</text>}
+
+
+                                            ], {color: '@polygon.Color', fillColor: '@polygon.FillColor', }).addTo(map).bindPopup('@polygon.BindPopup');
+
+                                            polygon_@(polygon.Id).on('click', function () {window.location.href = "/Admin/MarkerLimitation/Edit/" + @polygon.Id});
+                                        </text>
+                                    }
+
+                                }
+
+                    </script>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-footer">
+            <button id="btnSaveStockChangeDetail" type="button" onclick="ResetPoints();" class="btn bg-blue">
+                <i class="fa fa-floppy-o"></i>
+                @T("DoJoin.Plugin.Widgets.AddressLocationMarker.MarkerLimitation.Reset")
+            </button>
+        </div>
+    </div>
+</div>
+
+

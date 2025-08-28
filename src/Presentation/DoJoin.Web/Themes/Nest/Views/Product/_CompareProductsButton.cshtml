@@ -1,0 +1,9 @@
+﻿@model ProductDetailsModel
+@{
+    var addtocomparelink = Url.RouteUrl("AddProductToCompare", new { productId = Model.Id });
+}
+
+@if (Model.CompareProductsEnabled)
+{
+        <a href="#" rel="nofollow" aria-label="@T("Products.Compare.AddToCompareList")" class="button-2 add-to-compare-list-button action-btn hover-up" onclick="AjaxCart.addproducttocomparelist('@addtocomparelink');return false;"><i class="fi-rs-shuffle"></i></a>
+}

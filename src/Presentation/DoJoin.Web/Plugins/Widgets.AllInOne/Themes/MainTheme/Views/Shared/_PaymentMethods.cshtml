@@ -1,0 +1,9 @@
+﻿@model HeaderModel
+
+@if (Model.IsLogedIn && !string.IsNullOrEmpty(Model.FullName))
+{
+    <div class="UserName">
+        <span class="Title">@Model.FullName</span>
+        <span class="SubTitle">@T("Menu.Profile.UserNameSubTitle")</span>
+    </div>
+}

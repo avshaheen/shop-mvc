@@ -1,0 +1,621 @@
+@model OrderDetailsModel
+
+@using DoJoin.Core.Domain.Catalog
+@using DoJoin.Core.Domain.Media
+@using DoJoin.Core.Domain.Stores
+
+@inject MediaSettings mediaSettings
+
+@{
+    if (!Model.PrintMode)
+    {
+        Layout = "_ShopColumnsOne";
+    }
+    else
+    {
+        Layout = "_Print";
+    }
+    //title
+    DoJoinHtml.AddTitleParts(T("PageTitle.OrderDetails").Text);
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+
+    var currectStore = _storeContext.GetCurrentStore();
+
+    //page class
+    DoJoinHtml.AppendPageCssClassParts("html-order-details-page");
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/rendered/invoice.min.css");
+
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/rendered/shop.min.css");
+    int colNum = 3;
+}
+@if (Model.PrintMode)
+{
+    <style>
+    @@media print {
+        .invoice .invoice-inner {
+            max-width: 100% !important;
+            margin: 0 auto;
+        }
+        .invoice-header{
+            padding-top: 0 !important;
+        }
+        .invoice-header,
+        .invoice-center,
+        .invoice-top {
+            padding: 0 !important;
+            padding-left: 0 !important;
+            
+        }
+        .back-top-home{
+            display:none
+        }
+}
+
+    </style>
+    <script asp-location="Footer">
+        $(function() {
+            window.print();
+
+        });
+    </script>
+}
+<div class="invoice invoice-content invoice-2">
+    <div class="back-top-home hover-up mt-30 ml-30">
+        @if (Model.PrintMode)
+        {
+            <a class="hover-up" href="@Url.RouteUrl("HomePage")"><i class="fi-rs-home mr-5"></i> @T("HomePage")</a>
+        }
+        </div>
+
+    <div class="@(Model.PrintMode?"container-fluid":"container")">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="invoice-inner">
+                    <div class="invoice-info" id="invoice_wrapper">
+                        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsPageTop, additionalData = Model })
+                        <div class="invoice-header">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="invoice-numb">
+                                        <h4 class="invoice-header-1 mb-10 mt-20">@T("Order.Order#"): <span class="text-brand">@Model.CustomOrderNumber</span></h4>
+                                        <h6 class="">@T("Order.OrderDate"): @Model.CreatedOn.ToString("D")</h6>
+                                        <h6 class="py-2 text-8">@T("Order.OrderStatus"): @Model.OrderStatus</h6>
+                                    </div>
+                                </div>
+                                @if (Model.PrintMode)
+                                {
+                                    <div class="col-sm-6">
+                                        <div class="invoice-name text-end">
+                                            <div class="logo">
+                                                @await Html.PartialAsync("_logo")
+                                                <p class="text-sm text-mutted">@currectStore.CompanyAddress <br> @currectStore.CompanyPhoneNumber</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                </div>
+                        </div>
+                        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsPageOverview, additionalData = Model })
+
+                        <div class="invoice-top">
+                            <div class="row">
+                                <div class="col-lg-9 col-md-6">
+                                    <div class="invoice-number">
+                                        <h4 class="invoice-title-1 mb-10">@T("Order.BillingAddress")</h4>
+                                        <p class="invoice-addr-1">
+                                            <strong>@Model.BillingAddress.FirstName @Model.BillingAddress.LastName</strong> <br>
+                                            @if (Model.BillingAddress.PhoneEnabled)
+                                            {
+                                                @T($"{T("Order.Phone").Text}: {Model.BillingAddress.PhoneNumber} <br>")
+                                            }
+
+                                            @if (!string.IsNullOrEmpty(Model.BillingAddress.FormattedCustomAddressAttributes))
+                                            {
+                                                @T($"{@Html.Raw(Model.BillingAddress.FormattedCustomAddressAttributes)} <br>")
+                                            }
+
+                                        </p>
+                                        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsBillingAddress, additionalData = Model })
+
+                                    </div>
+                                </div>
+                                @if (Model.IsShippable)
+                                {
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="invoice-number">
+                                            <h4 class="invoice-title-1 mb-10">@(Model.PickupInStore ? T("Order.PickupAddress") : T("Order.ShippingAddress"))</h4>
+
+                                            <p class="invoice-addr-1">
+                                                @if (!Model.PickupInStore)
+                                                {
+                                                    <strong>@Model.ShippingAddress.FirstName @Model.ShippingAddress.LastName</strong> <br>
+                                                    @if (Model.ShippingAddress.PhoneEnabled)
+                                                    {
+                                                        @T($"{T("Order.Phone").Text}: {Model.ShippingAddress.PhoneNumber} <br>")
+                                                    }
+
+                                                    @if (!string.IsNullOrEmpty(Model.ShippingAddress.FormattedCustomAddressAttributes))
+                                                    {
+                                                        @T($"{@Html.Raw(Model.ShippingAddress.FormattedCustomAddressAttributes)} <br>")
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    @foreach (var item in Model.PickupAddress.AddressFields)
+                                                    {
+                                                        @T($"{item.Value} <br>")
+
+                                                    }
+                                                }
+                                            </p>
+
+                                        </div>
+                                        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsShippingAddress, additionalData = Model })
+
+                                    </div>
+                                }
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(Model.PaymentMethod))
+                            {
+                                <div class="row mt-2">
+                                    <div class="col-lg-9 col-md-6">
+                                        @if (!Model.PrintMode)
+                                        {
+                                            <h4 class="invoice-title-1 mb-10 mt-3">@T("Order.Payment.Status")</h4>
+                                            <p class="invoice-from-1">@Model.PaymentMethodStatus</p>
+                                        }
+                                        @if (!Model.PrintMode && Model.CanRePostProcessPayment)
+                                        {
+                                            @*Complete payment (for redirection payment methods)*@
+                                            <form asp-route="OrderDetails" method="post">
+                                                <button type="submit" name="repost-payment" class="btn btn-sm re-order-button">@T("Order.RetryPayment")</button>
+                                                <p class="invoice-from-1">
+                                                    <em>@T("Order.RetryPayment.Hint")</em>
+                                                </p>
+                                            </form>
+                                        }
+                                        </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <h4 class="invoice-title-1 mb-10 mt-3">@T("Order.Payment.Method")</h4>
+                                        <p class="invoice-from-1">@Model.PaymentMethod</p>
+
+                                        @if (Model.CustomValues != null)
+                                        {
+                                            foreach (var item in Model.CustomValues)
+                                            {
+                                                <h4 class="invoice-title-1 mb-10">@item.Key</h4>
+                                                <p class="invoice-from-1">@(item.Value != null ? item.Value.ToString() : "")</p>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+
+                            }
+
+                        </div>
+
+                        @if (!Model.PrintMode && Model.Shipments.Count > 0)
+                        {
+                            <div class="invoice-center">
+                                <div class="table-responsive">
+                                    <div class="title">
+                                        <strong>@T("Order.Shipments")</strong>
+                                    </div>
+                                    <div class="table table-striped invoice-table">
+                                        <table>
+                                            <colgroup>
+                                                <col width="1" />
+                                                <col />
+                                                <col />
+                                                <col />
+                                                <col />
+                                            </colgroup>
+                                            <thead class="bg-active">
+                                                <tr>
+                                                    <th class="shipment-id">
+                                                        @T("Order.Shipments.ID")
+                                                    </th>
+                                                    <th class="tracking-number">
+                                                        @T("Order.Shipments.TrackingNumber")
+                                                    </th>
+                                                    @if (Model.PickupInStore)
+                                                    {
+                                                        <th class="ready-for-pickup-date">
+                                                            @T("Order.Shipments.ReadyForPickupDate")
+                                                        </th>
+                                                    }
+                                                    else
+                                                    {
+                                                        <th class="shipping-date">
+                                                            @T("Order.Shipments.ShippedDate")
+                                                        </th>
+                                                    }
+                                                    <th class="delivery-date">
+                                                        @T("Order.Shipments.DeliveryDate")
+                                                    </th>
+                                                    <th class="view-details">
+                                                        @T("Order.Shipments.ViewDetails")
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var item in Model.Shipments)
+                                                {
+                                                    <tr>
+                                                        <td class="shipment-id">
+                                                            <label>@T("Order.Shipments.ID"):</label>
+                                                            <span>@item.Id.ToString()</span>
+                                                        </td>
+                                                        <td class="tracking-number">
+                                                            <label>@T("Order.Shipments.TrackingNumber"):</label>
+                                                            @item.TrackingNumber
+                                                        </td>
+                                                        @if (Model.PickupInStore)
+                                                        {
+                                                            <td class="ready-for-pickup-date">
+                                                                <label>@T("Order.Shipments.ReadyForPickupDate"):</label>
+                                                                @if (item.ReadyForPickupDate.HasValue)
+                                                                {
+                                                                    <span>@item.ReadyForPickupDate.Value.ToString("D")</span>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <span>@T("Order.Shipments.ReadyForPickupDate.NotYet")</span>
+                                                                }
+                                                            </td>
+                                                        }
+                                                        else
+                                                        {
+                                                            <td class="shipped-date">
+                                                                <label>@T("Order.Shipments.ShippedDate"):</label>
+                                                                @if (item.ShippedDate.HasValue)
+                                                                {
+                                                                    <span>@item.ShippedDate.Value.ToString("D")</span>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <span>@T("Order.Shipments.ShippedDate.NotYet")</span>
+                                                                }
+                                                            </td>
+                                                        }
+                                                        <td class="delivery-date">
+                                                            <label>@T("Order.Shipments.DeliveryDate"):</label>
+                                                            @if (item.DeliveryDate.HasValue)
+                                                            {
+                                                                <span>@item.DeliveryDate.Value.ToString("D")</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span>@T("Order.Shipments.DeliveryDate.NotYet")</span>
+                                                            }
+                                                        </td>
+                                                        <td class="view-details">
+                                                            <a href="@Url.RouteUrl("ShipmentDetails", new { shipmentId = item.Id })" title="@T("Order.Shipments.ViewDetails")">@T("Order.Shipments.ViewDetails")</a>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        @if (Model.Items.Count > 0)
+                        {
+                            if (!Model.PrintMode && Model.OrderNotes.Count > 0)
+                            {
+                                <div class="invoice-center">
+                                    <div class="title">
+                                        <strong>@T("Order.Notes")</strong>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped invoice-table">
+                                            <colgroup>
+                                                <col />
+                                                <col />
+                                            </colgroup>
+                                            <thead class="bg-active">
+                                                <tr>
+                                                    <th class="created-on">
+                                                        @T("Order.Notes.CreatedOn")
+                                                    </th>
+                                                    <th class="note">
+                                                        @T("Order.Notes.Note")
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var item in Model.OrderNotes)
+                                                {
+                                                    <tr>
+                                                        <td class="created-on">
+                                                            @item.CreatedOn.ToString()
+                                                        </td>
+                                                        <td class="note">
+                                                            @Html.Raw(item.Note)
+                                                            @if (item.HasDownload)
+                                                            {
+                                                                <p class="download">
+                                                                    <a href="@Url.RouteUrl("GetOrderNoteFile", new { ordernoteid = item.Id })">@T("Order.Notes.Download")</a>
+                                                                </p>
+                                                            }
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            }
+                            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsPageBeforeproducts, additionalData = Model })
+                            <div class="invoice-center">
+                                <div class="table-responsive">
+                                    <table class="table table-striped invoice-table">
+                                        <colgroup>
+                                            @if (Model.ShowSku)
+                                            {
+                                                colNum++;
+                                                <col width="1" />
+                                            }
+                                            @if (Model.ShowProductThumbnail)
+                                            {
+                                                colNum++;
+                                                <col width="1" />
+                                            }
+                                            <col />
+                                            @if (Model.ShowVendorName)
+                                            {
+                                                colNum++;
+                                                <col width="1" />
+                                            }
+                                            <col width="1" />
+                                            <col width="1" />
+                                            <col width="1" />
+                                        </colgroup>
+                                        <thead class="bg-active">
+                                            <tr>
+                                                @if (Model.ShowSku)
+                                                {
+                                                    <th class="sku">
+                                                        @T("Order.Product(s).SKU")
+                                                    </th>
+                                                }
+                                                @if (Model.ShowProductThumbnail)
+                                                {
+                                                    <th class="picture">
+                                                        @T("Order.Product(s).Image")
+                                                    </th>
+                                                }
+                                                <th class="name">
+                                                    @T("Order.Product(s).Name")
+                                                </th>
+                                                @if (Model.ShowVendorName)
+                                                {
+                                                    <th class="vendor">
+                                                        @T("Order.Product(s).VendorName")
+                                                    </th>
+                                                }
+                                                <th class="price">
+                                                    @T("Order.Product(s).Price")
+                                                </th>
+                                                <th class="quantity">
+                                                    @T("Order.Product(s).Quantity")
+                                                </th>
+                                                <th class="total">
+                                                    @T("Order.Product(s).Total")
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.Items)
+                                            {
+                                                <tr>
+                                                    @if (Model.ShowSku)
+                                                    {
+                                                        <td class="sku">
+                                                            <span class="sku-number">@item.Sku</span>
+                                                        </td>
+                                                    }
+                                                    @if (Model.ShowProductThumbnail)
+                                                    {
+                                                        <td class="picture">
+                                                            <a href="@(Url.RouteUrl<Product>(new {SeName = item.ProductSeName}))">
+                                                                <img alt="@item.Picture.AlternateText" src="@item.Picture.ImageUrl" title="@item.Picture.Title" width="@mediaSettings.DefaultImageQuality" />
+                                                            </a>
+                                                        </td>
+                                                    }
+                                                    <td class="product">
+                                                        @if (!Model.PrintMode)
+                                                        {
+                                                            <em><a href="@(Url.RouteUrl<Product>(new { SeName = item.ProductSeName }))">@item.ProductName</a></em>
+                                                        }
+                                                        else
+                                                        {
+                                                            @item.ProductName
+                                                        }
+                                                        @if (!string.IsNullOrEmpty(item.AttributeInfo))
+                                                        {
+                                                            <div class="attributes">
+                                                                @Html.Raw(item.AttributeInfo)
+                                                            </div>
+                                                        }
+                                                        @if (!string.IsNullOrEmpty(item.RentalInfo))
+                                                        {
+                                                            <div class="rental-info">
+                                                                @Html.Raw(item.RentalInfo)
+                                                            </div>
+                                                        }
+                                                        @if (item.DownloadId > 0)
+                                                        {
+                                                            <div class="download">
+                                                                <a href="@Url.RouteUrl("GetDownload", new { orderItemId = item.OrderItemGuid })">@T("DownloadableProducts.Fields.Download")</a>
+                                                            </div>
+                                                        }
+                                                        @if (item.LicenseId > 0)
+                                                        {
+                                                            <div class="download license">
+                                                                <a href="@Url.RouteUrl("GetLicense", new {orderItemId = item.OrderItemGuid})">@T("DownloadableProducts.Fields.DownloadLicense")</a>
+                                                            </div>
+                                                        }
+                                                        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsProductLine, additionalData = item })
+                                                    </td>
+                                                    @if (Model.ShowVendorName)
+                                                    {
+                                                        <td class="vendor">
+                                                            <span class="vendor-name">@item.VendorName</span>
+                                                        </td>
+                                                    }
+                                                    <td class="text-center">
+                                                        <span class="product-unit-price">@Html.Raw(item.UnitPrice)</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span class="product-quantity">@item.Quantity</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="product-subtotal">@Html.Raw(item.SubTotal)</span>
+                                                    </td>
+                                                </tr>
+                                            }
+                                            <tr>
+                                                <td colspan="@colNum" class="text-md-end f-w-600">@T("Order.SubTotal")</td>
+                                                <td class="text-right">@Html.Raw(Model.OrderSubtotal)</td>
+                                            </tr>
+                                            @if (!string.IsNullOrEmpty(Model.OrderSubTotalDiscount))
+                                            {
+                                                <tr>
+                                                    <td colspan="@colNum" class="text-md-end f-w-600">@T("Order.SubTotalDiscount")</td>
+                                                    <td class="text-right">@Html.Raw(Model.OrderSubTotalDiscount)</td>
+                                                </tr>
+
+                                            }
+
+                                            @if (Model.IsShippable)
+                                            {
+
+                                                <tr>
+                                                    <td colspan="@colNum" class="text-md-end f-w-600">@T("Order.Shipping")</td>
+                                                    <td class="text-right">@Html.Raw(Model.OrderShipping)</td>
+                                                </tr>
+                                            }
+
+                                            @if (!string.IsNullOrEmpty(Model.PaymentMethodAdditionalFee))
+                                            {
+                                                <tr>
+                                                    <td colspan="@colNum" class="text-md-end f-w-600">@T("Order.PaymentMethodAdditionalFee")</td>
+                                                    <td class="text-right">@Html.Raw(Model.PaymentMethodAdditionalFee)</td>
+                                                </tr>
+                                            }
+                                            @if (Model.DisplayTaxRates && Model.TaxRates.Count > 0)
+                                            {
+                                                foreach (var taxRate in Model.TaxRates)
+                                                {
+                                                    <tr>
+                                                        <td colspan="@colNum" class="text-md-end f-w-600">@string.Format(T("Order.TaxRateLine").Text, taxRate.Rate)</td>
+                                                        <td class="text-right">@Html.Raw(taxRate.Value)</td>
+                                                    </tr>
+
+                                                }
+                                            }
+
+                                            @if (Model.DisplayTax)
+                                            {
+                                                <tr>
+                                                    <td colspan="@colNum" class="text-md-end f-w-600">@T("Order.Tax")</td>
+                                                    <td class="text-right">@Html.Raw(Model.Tax)</td>
+                                                </tr>
+                                            }
+
+                                            @if (!string.IsNullOrEmpty(Model.OrderTotalDiscount))
+                                            {
+                                                <tr>
+                                                    <td colspan="@colNum" class="text-md-end f-w-600">@T("Order.TotalDiscount")</td>
+                                                    <td class="text-right">@Html.Raw(Model.OrderTotalDiscount)</td>
+                                                </tr>
+                                            }
+
+
+                                            @if (Model.GiftCards.Count > 0)
+                                            {
+                                                foreach (var gc in Model.GiftCards)
+                                                {
+                                                    <tr>
+                                                        <td colspan="@colNum" class="text-md-end f-w-600">@string.Format(T("Order.GiftCardInfo").Text, gc.CouponCode)</td>
+                                                        <td class="text-right">@Html.Raw(gc.Amount)</td>
+
+                                                    </tr>
+
+                                                }
+
+                                            }
+
+                                            @if (Model.RedeemedRewardPoints > 0)
+                                            {
+                                                <tr>
+                                                    <td colspan="@colNum" class="text-md-end f-w-600">@string.Format(T("Order.RewardPoints").Text, Model.RedeemedRewardPoints)</td>
+                                                    <td class="text-right">@Html.Raw(Model.RedeemedRewardPointsAmount)</td>
+                                                </tr>
+                                            }
+                                            <tr>
+                                                <td colspan="@colNum" class="text-md-end f-w-600">@T("Order.OrderTotal")</td>
+                                                <td class="text-right">@Html.Raw(Model.OrderTotal)</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                                @if (Model.Items.Count > 0 && Model.DisplayTaxShippingInfo)
+                                {
+                                    var inclTax = Model.PricesIncludeTax;
+                                    //tax info is already included in the price (incl/excl tax). that's why we display only shipping info here
+                                    //of course, you can modify appropriate locales to include VAT info there
+                                    <div class="tax-shipping-info">
+                                        @T(inclTax ? "Order.TaxShipping.InclTax" : "Order.TaxShipping.ExclTax", Url.RouteTopicUrl("shippinginfo"))
+                                    </div>
+                                }
+                            </div>
+                            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsPageAfterproducts, additionalData = Model })
+                            <div class="options">
+                                @if (!string.IsNullOrEmpty(Model.CheckoutAttributeInfo))
+                                {
+                                    <div class="selected-checkout-attributes">
+                                        @Html.Raw(Model.CheckoutAttributeInfo)
+                                    </div>
+                                }
+                            </div>
+
+                        }
+
+
+                    </div>
+                    @if (!Model.PrintMode)
+                    {
+                        <div class="invoice-btn-section clearfix d-print-none">
+                            <a href="@Url.RouteUrl("PrintOrderDetails", new { orderId = Model.Id })" class="btn print-order-button"> <i class="fi-rs-print"></i> @T("Order.Print") </a>
+                            @if (!Model.PdfInvoiceDisabled)
+                            {
+                                @*<a id="@Url.RouteUrl("GetOrderPdfInvoice", new { orderId = Model.Id })" class="btn pdf-invoice-button"> <i class="fi-rs-download"></i> @T("Order.GetPDFInvoice") </a>*@
+                            }
+                            @if (!Model.PrintMode)
+                            {
+                                @if (Model.IsReOrderAllowed)
+                                {
+                                    <button type="button" class="btn re-order-button my-1" onclick="setLocation('@Url.RouteUrl("ReOrder", new { orderId = Model.Id })')">@T("Order.Reorder")</button>
+                                }
+                                @if (Model.IsReturnRequestAllowed)
+                                {
+                                    <button type="button" class="btn return-items-button" onclick="setLocation('@Url.RouteUrl("ReturnRequest", new { orderId = Model.Id })')">@T("Order.ReturnItems")</button>
+                                }
+                            }
+                        </div>
+                    }
+
+
+                </div>
+            </div>
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsPageBottom, additionalData = Model })
+
+        </div>
+    </div>
+</div>

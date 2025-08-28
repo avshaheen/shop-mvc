@@ -1,0 +1,27 @@
+﻿@model HeaderModel
+
+
+@if (Model.ShowLanguage)
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = nameof(LanguageSelectorViewComponent), Title = T("Menu.Profile.Language").Text, HasCloseButton = true, SizeClass = "modal-sm" })
+
+@if (Model.ShowCurrency)
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = nameof(CurrencySelectorViewComponent), Title = T("Menu.Profile.Currency").Text, HasCloseButton = true, SizeClass = "modal-sm" })
+
+@if (!Model.IsLogedIn)
+{
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = nameof(LoginWithPasswordViewComponent), Title = T("Menu.Profile.Link.Login").Text, HasCloseButton = true })
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = nameof(SignUpViewComponent), Title = T("popup.signup").Text, HasCloseButton = true })
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = nameof(SignUpVerifyCodeViewComponent), Title = T("popup.signup").Text, ReturnId = nameof(SignUpViewComponent) })
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = nameof(ForgetPasswordViewComponent), Title = T("popup.forgetpass").Text, HasCloseButton = true })
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = nameof(ForgetPasswordVerifyCodeViewComponent), Title = T("popup.forgetpass").Text, ReturnId = nameof(ForgetPasswordViewComponent) })
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = nameof(LoginWithOtpViewComponent), Title = T("popup.loginotp").Text, HasCloseButton = true })
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = nameof(LoginWithOtpVerifyCodeViewComponent), Title = T("popup.loginotp").Text, ReturnId = nameof(LoginWithOtpViewComponent) })
+}
+
+@if (userAgentHelper.IsMobileDevice())
+{
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = "_MobileProfile", IsPartial = true, TModel = Model, HasCloseButton = true })
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = "_NotificationModalBody", IsPartial = true, ReturnId = "_MobileProfile", TModel = Model })
+    @await Component.InvokeAsync(typeof(RenderModalViewComponent), new ModalViewModel { BodyComponentOrPartialName = "_HeaderCategories", Title = T("Home.categories.Allcategories").Text, IsPartial = true,SizeClass= "align-items-end", HasCloseButton = true, TModel = Model });
+
+} 

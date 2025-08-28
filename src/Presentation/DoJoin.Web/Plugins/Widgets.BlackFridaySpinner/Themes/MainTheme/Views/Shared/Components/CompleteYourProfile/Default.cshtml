@@ -1,0 +1,114 @@
+﻿@model ProfileModel
+
+<p class="fos-xs-16 DJSecondaryLabel-Color">@T("popup.CompleteYourProfile.desc")</p>
+
+<!-- first name input -->
+<div data-mdb-input-init class="form-outline mb-3">
+    <input asp-for="FirstName" class="form-control text-box single-line @nameof(Model.FirstName)" id="@nameof(CompleteYourProfileViewComponent)_@nameof(Model.FirstName)" />
+    <label class="form-label" asp-for="FirstName">@T("popup.firstname")</label>
+</div>
+
+<!-- last name input -->
+<div data-mdb-input-init class="form-outline mb-3">
+    <input asp-for="LastName" class="form-control text-box single-line @nameof(Model.LastName)" id="@nameof(CompleteYourProfileViewComponent)_@nameof(Model.LastName)" />
+    <label class="form-label" asp-for="LastName">@T("popup.lastname")</label>
+</div>
+
+<!-- email name input -->
+<div data-mdb-input-init class="form-outline mb-3">
+    <input asp-for="UnverifiedEmail" class="form-control text-box single-line @nameof(Model.UnverifiedEmail)" id="@nameof(CompleteYourProfileViewComponent)_@nameof(Model.UnverifiedEmail)" />
+    <label class="form-label" asp-for="UnverifiedEmail">@T("popup.email")</label>
+</div>
+
+<!-- city name input -->
+<div data-mdb-input-init class="form-outline mb-3">
+    <input asp-for="City" class="form-control text-box single-line @nameof(Model.City)" id="@nameof(CompleteYourProfileViewComponent)_@nameof(Model.City)" />
+    <label class="form-label" asp-for="City">@T("popup.city")</label>
+</div>
+
+<!-- address name input -->
+<div data-mdb-input-init class="form-outline mb-3">
+    <input asp-for="Address" class="form-control text-box single-line @nameof(Model.Address)" id="@nameof(CompleteYourProfileViewComponent)_@nameof(Model.Address)" />
+    <label class="form-label" asp-for="City">@T("popup.address")</label>
+</div>
+
+<!-- zip name input -->
+<div data-mdb-input-init class="form-outline mb-3">
+    <input asp-for="Zip" class="form-control text-box single-line @nameof(Model.Zip)" id="@nameof(CompleteYourProfileViewComponent)_@nameof(Model.Zip)" />
+    <label class="form-label" asp-for="Zip">@T("popup.zip")</label>
+</div>
+
+@await Html.PartialAsync("_ErrorBox")
+
+<!-- Submit button -->
+<button type="submit" data-mdb-ripple-init class="btn btn-primary btn-block mb-3 mt-4 " disabled>@T("common.Continue")</button>
+
+
+
+<script asp-location="Footer">
+    function @(nameof(CompleteYourProfileViewComponent))(){
+    let modal = "#@nameof(CompleteYourProfileViewComponent)";
+
+
+    $(modal + " .@nameof(Model.FirstName)").on("keyup", function () { checkSubmitAllow() });
+    $(modal + " .@nameof(Model.UnverifiedEmail)").on("keyup", function () { checkSubmitAllow() });
+    $(modal + " .@nameof(Model.LastName)").on("keydown", function () { checkSubmitAllow() });
+    $(modal + " .@nameof(Model.City)").on("keydown", function () { checkSubmitAllow() });
+    $(modal + " .@nameof(Model.Address)").on("change", function () { checkSubmitAllow() });
+    $(modal + " .@nameof(Model.Zip)").on("keyup", function () { checkSubmitAllow() });
+
+
+    function checkSubmitAllow() {
+        if ((!$(modal + " .@nameof(Model.FirstName)").val().trim().length) ||
+            (!$(modal + " .@nameof(Model.UnverifiedEmail)").val().trim().length) ||
+            (!$(modal + " .@nameof(Model.LastName)").val().trim().length) ||
+            (!$(modal + " .@nameof(Model.City)").val().trim().length) ||
+            (!$(modal + " .@nameof(Model.Zip)").val().trim().length) ||
+            (!$(modal + " .@nameof(Model.Address)").val().trim().length)) {
+            $(modal + " button[type=submit]").prop("disabled", true);
+        } else {
+            $(modal + " button[type=submit]").prop("disabled", false);
+        }
+    }
+
+    $(modal + " button[type=submit]").on("click", async function () {
+        $(modal + " .error-container").removeClass("d-flex");
+        $(modal + " .error-text").html("");
+
+        let response = await CompleteYourProfileResultAsync();
+        if (!response.Success) {
+            $(modal + " .error-container").addClass("d-flex");
+            $(modal + " .error-text").html(response.Message);
+        } else {
+            //continues until redirecting
+            $(modal + " button[type=submit]").addClass("loading");
+            $(modal + " button[type=submit]").prop("disabled", true);
+        }
+
+    });
+
+        async function CompleteYourProfileResultAsync() {
+            $(modal + ' button[type=submit]').prop("disabled", true);
+
+            return HandleApiAsync({
+                Type: "PUT",
+                Url: "/profile",
+                LoadingElement: $(modal + ' button[type=submit]'),
+                AddClassToLoadingElement: "loading",
+                ElementToBeDisabled: $(modal + ' button[type=submit]'),
+                RouteData: {
+                    "@nameof(Model.FirstName)": $(modal + " .@nameof(Model.FirstName)").val(),
+                    "@nameof(Model.UnverifiedEmail)": $(modal + " .@nameof(Model.UnverifiedEmail)").val(),
+                    "@nameof(Model.LastName)": $(modal + " .@nameof(Model.LastName)").val(),
+                    "@nameof(Model.Address)": $(modal + " .@nameof(Model.Address)").val(),
+                    "@nameof(Model.Zip)": $(modal + " .@nameof(Model.Zip)").val(),
+                    "@nameof(Model.City)": $(modal + " .@nameof(Model.City)").val(),
+                     "@nameof(Model.RedirectToUrl)": "@Model.RedirectToUrl"
+                },
+                HandleMessages: false,
+            });
+        }
+    }
+
+    @(nameof(CompleteYourProfileViewComponent))();
+</script>

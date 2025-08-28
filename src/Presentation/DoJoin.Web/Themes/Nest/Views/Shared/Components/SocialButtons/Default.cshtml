@@ -1,0 +1,21 @@
+﻿@model SocialModel
+@if (!string.IsNullOrEmpty(Model.FacebookLink))
+{
+    <a href="@Model.FacebookLink" target="_blank" rel="noopener noreferrer"><img src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-facebook-white.svg" alt="@T("Footer.FollowUs.Facebook")"></a>
+}
+@if (!string.IsNullOrEmpty(Model.TwitterLink))
+{
+    <a href="@Model.TwitterLink" target="_blank" rel="noopener noreferrer"><img src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-twitter-white.svg" alt="@T("Footer.FollowUs.Twitter")"></a>
+}
+@if (Model.NewsEnabled)
+{
+    <a href="@Url.RouteUrl("NewsRSS", new { languageId = Model.WorkingLanguageId })"><img src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-pinterest-white.svg" alt="@T("Footer.FollowUs.RSS")"></a>
+}
+@if (!string.IsNullOrEmpty(Model.YoutubeLink))
+{
+    <a href="@Model.YoutubeLink" target="_blank" rel="noopener noreferrer"><img src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-youtube-white.svg" alt="@T("Footer.FollowUs.Youtube")"></a>
+}
+@if (!string.IsNullOrEmpty(Model.InstagramLink))
+{
+    <a href="@Model.InstagramLink" target="_blank" rel="noopener noreferrer"><img src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-instagram-white.svg" alt="@T("Footer.FollowUs.Instagram")"></a>
+}

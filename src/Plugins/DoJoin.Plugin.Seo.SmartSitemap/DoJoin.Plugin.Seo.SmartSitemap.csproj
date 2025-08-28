@@ -1,0 +1,87 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Copyright>Copyright © DoJoin Solutions, Ltd</Copyright>
+    <Company>DoJoin Solutions, Ltd</Company>
+    <Authors>DoJoin Solutions, Ltd</Authors>
+    <PackageLicenseUrl></PackageLicenseUrl>
+    <PackageProjectUrl>https://platform.dojoin.com/</PackageProjectUrl>
+    <RepositoryType>Git</RepositoryType>
+    <OutputPath>..\..\Presentation\DoJoin.Web\Plugins\Seo.SmartSitemap</OutputPath>
+    <OutDir>$(OutputPath)</OutDir>
+    <!--Set this parameter to true to get the dlls copied from the NuGet cache to the output of your project.
+    You need to set this parameter to true if your plugin has a nuget package 
+    to ensure that the dlls copied from the NuGet cache to the output of your project-->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+	  <Compile Remove="Themes\**" />
+	  <Compile Remove="Views\Shared\**" />
+	  <EmbeddedResource Remove="Themes\**" />
+	  <EmbeddedResource Remove="Views\Shared\**" />
+	  <None Remove="Themes\**" />
+	  <None Remove="Views\Shared\**" />
+	</ItemGroup>
+
+
+  <ItemGroup>
+    <None Remove="plugin.json" />
+    <None Remove="Views\_ViewImports.cshtml" />
+    <None Remove="_ViewImports.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="plugin.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\_ViewImports.cshtml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Content\main-sitemap.xsl">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="SmartSitemap.nopres.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="MiscSmartSitemap.nopres.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Seo.SmartSitemap.nopres.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Views\SmartSitemap\Configure.cshtml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+	  <ItemGroup>
+	  <ClearPluginAssemblies Include="$(MSBuildProjectDirectory)\..\..\Build\ClearPluginAssemblies.proj" />
+  </ItemGroup>
+
+	  <ItemGroup>
+	    <PackageReference Include="Schema.NET" Version="13.0.0" />
+	  </ItemGroup>
+
+	  <ItemGroup>
+	    <Folder Include="Factories\" />
+	  </ItemGroup>
+
+	  <ItemGroup>
+	    <ProjectReference Include="..\..\Presentation\DoJoin.Web\DoJoin.Web.csproj" />
+	  </ItemGroup>
+  <!-- This target execute after "Build" target -->
+  <Target Name="DoJoinTarget" AfterTargets="Build">
+    <!-- Delete unnecessary libraries from plugins path -->
+    <MSBuild Projects="@(ClearPluginAssemblies)" Properties="PluginPath=$(MSBuildProjectDirectory)\$(OutDir)" Targets="DoJoinClear" />
+  </Target>
+
+</Project>

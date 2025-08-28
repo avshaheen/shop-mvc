@@ -1,0 +1,17 @@
+@import "../Constants/Constants.ltr";
+
+@import "_Checkout";
+
+.html-checkout-page {
+    .page {
+        .checkout_right {
+            .card {
+                .Detail {
+                    .Info {
+                        padding-left: 15px;
+                    }
+                }
+            }
+        }
+    }
+}

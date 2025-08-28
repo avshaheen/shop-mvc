@@ -1,0 +1,103 @@
+﻿@model SignUpModel
+
+
+@if (Model.NewUserPoint > 0)
+{
+    <p class="pt-4 pointbox"><i class="Icon c-icon" data-icon="@@"></i>@Html.Raw(string.Format(T("popup.signup.pointtext").Text, Model.NewUserPoint.CommonNumberFormat(), Model.newUserPointValue))</p>
+}
+
+<form id="SignUp-Form" name="SignUp-Form" action="/account/RequestRegisterCode" method="post" autocomplete="off">
+
+    @await Html.PartialAsync("_PopUpLoginRegister", nameof(SignUpViewComponent))
+
+    @await Html.PartialAsync("_ErrorBox")
+    @await Html.PartialAsync("_RecaptchaV2", nameof(SignUpViewComponent))
+
+    <!-- Submit button -->
+    <button type="submit" data-mdb-ripple-init class="btn btn-primary btn-block mb-3" disabled>@T("popup.signup")</button>
+  </form>
+
+    <p class="agreement">@Html.Raw(string.Format(T("popup.agreement").Text, $"<a href='{@Url.RouteTopicUrl("conditionsofuse")}'>{T("popup.termsoftervices").Text}</a>", $"<a href='{@Url.RouteTopicUrl("privacypolicy")}'>{T("popup.privacypolicy").Text}</a>"))</p>
+
+
+    <p class="have-not-account text-center">
+        @T("popup.signup.haveanaccount")<a href="#" data-bs-toggle="modal" class="signup" data-bs-target="#@nameof(LoginWithPasswordViewComponent)">@T("popup.login")</a>
+    </p>
+
+
+
+    <script asp-location="Footer">
+    function @(nameof(SignUpViewComponent))(){
+    let modal = "#@nameof(SignUpViewComponent)";
+
+
+    $(modal + " .phonenumber").on("keyup", function () { checkSubmitAllow() });
+    $(modal + " .phonenumber").on("keydown", function () { checkSubmitAllow() });
+    $(modal + " .password").on("keyup", function () { checkSubmitAllow() });
+    $(modal + " .password").on("keydown", function () { checkSubmitAllow() });
+    $(modal + " .country").on("change", function () { checkSubmitAllow() });
+    $(modal + " .firstname").on("keyup", function () { checkSubmitAllow() });
+    $(modal + " .firstname").on("keydown", function () { checkSubmitAllow() });
+    $(modal + " .lastname").on("keyup", function () { checkSubmitAllow() });
+    $(modal + " .lastname").on("keydown", function () { checkSubmitAllow() });
+
+    function checkSubmitAllow() {
+        if ((!$(modal + " .phonenumber").val().trim().length) ||
+            (!$(modal + " .password").val().trim().length) ||
+            (!$(modal + " .firstname").val().trim().length) ||
+            (!$(modal + " .lastname").val().trim().length) ||
+            (!$(modal + " .country").val().trim().length)) {
+            $(modal + " button[type=submit]").prop("disabled", true);
+        } else {
+            $(modal + " button[type=submit]").prop("disabled", false);
+        }
+    }
+
+        $(modal + " #SignUp-Form").on("submit", async function (e) {
+            e.preventDefault();
+
+        $(modal + " .error-container").removeClass("d-flex");
+        $(modal + " .error-text").html("");
+
+        let response = await SignUpResultAsync();
+        if (!response.Success) {
+            $(modal + " .error-container").addClass("d-flex");
+            $(modal + " .error-text").html(response.Message);
+        } else {
+                $('.modal').modal("hide");
+                $('#@nameof(SignUpVerifyCodeViewComponent) .error-container').removeClass("d-flex");
+                $('#@nameof(SignUpVerifyCodeViewComponent) .error-text').html("");
+                ResetOtpVerifyModal("#@nameof(SignUpVerifyCodeViewComponent)")
+                $('#@nameof(SignUpVerifyCodeViewComponent)').modal('show');
+                $('#@nameof(SignUpVerifyCodeViewComponent) .phonenumber').html("+" + $(modal + " .countrycode ").val() + $(modal + " .phonenumber").val());
+
+                otp.InitialTimer('#@nameof(SignUpVerifyCodeViewComponent) .otp_timer_box', response.Result.NextSendAgainTime);
+                $('#@nameof(SignUpVerifyCodeViewComponent) .otp_id').val(response.Result.Id);
+
+        }
+
+    });
+
+            async function SignUpResultAsync() {
+            $(modal + ' button[type=submit]').prop("disabled", true);
+
+            return HandleApiAsync({
+                Type: "POST",
+                Url: "/account/RequestRegisterCode",
+                LoadingElement: $(modal + ' button[type=submit]'),
+                AddClassToLoadingElement: "loading",
+                ElementToBeDisabled: $(modal + ' button[type=submit]'),
+                RouteData: {
+                    "countryId": $(modal + " .country").val(),
+                    "phoneNumber": $(modal + " .phonenumber").val(),
+                    "password": $(modal + " .password").val(),
+                    "firstname": $(modal + " .firstname").val(),
+                    "lastname": $(modal + " .lastname").val(),
+                    "captcha": RecaptchaV2Call(modal),
+                },
+                HandleMessages: false,
+            });
+        }
+    }
+    @(nameof(SignUpViewComponent))();
+    </script>

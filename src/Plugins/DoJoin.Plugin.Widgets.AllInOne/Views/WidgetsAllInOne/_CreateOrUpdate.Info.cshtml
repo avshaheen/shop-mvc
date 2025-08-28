@@ -1,0 +1,336 @@
+﻿@model AllInOneModel
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="cards-group">
+                <div class="card card-default">
+                    <div class="card-body">
+                        @(await Html.LocalizedEditorAsync<AllInOneModel, AllInOnLocalizedModel>
+                            ("AllInOne-localized",
+                            @<div>
+                                <div class="form-group row">
+                                    <div class="col-md-3">
+                                        <doJoin-label asp-for="@Model.Locales[item].Name" />
+                                    </div>
+                                    <div class="col-md-9">
+                                        <doJoin-editor asp-for="@Model.Locales[item].Name" />
+                                        <span asp-validation-for="@Model.Locales[item].Name" />
+                                    </div>
+                                </div>
+                                @if (Model.WidgetTypeId == (int)WidgetTypeEnum.SimpleHtmlText)
+                                    {
+                                        <div class="form-group htmlcode_pnl">
+                                            <div class="col-md-3">
+                                                <doJoin-label asp-for="@Model.Locales[item].HtmlCode" />
+                                            </div>
+                                            <div class="col-md-9">
+                                                <doJoin-editor asp-for="@Model.Locales[item].HtmlCode" asp-template="RichEditor" />
+                                                <span asp-validation-for="@Model.Locales[item].HtmlCode"></span>
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.WidgetTypeId == (int)WidgetTypeEnum.SimpleText)
+                                    {
+                                        <div class="form-group htmlcode_pnl">
+                                            <div class="col-md-3">
+                                                <doJoin-label asp-for="@Model.Locales[item].HtmlCode" />
+                                            </div>
+                                            <div class="col-md-9">
+                                                <textarea asp-for="@Model.Locales[item].HtmlCode" style="width:100%">@Model.Locales[item].HtmlCode</textarea>
+                                                <span asp-validation-for="@Model.Locales[item].HtmlCode">@Model.Locales[item].HtmlCode</span>
+                                            </div>
+                                        </div>
+                                    }
+                                    <input type="hidden" asp-for="@Model.Locales[item].LanguageId" />
+
+                                </div>
+                            ,
+                            @<div>
+                                <div class="form-group row">
+                                    <div class="col-md-3">
+                                        <doJoin-label asp-for="Name" />
+                                    </div>
+                                    <div class="col-md-9">
+                                        <doJoin-editor asp-for="Name" />
+                                        <span asp-validation-for="Name" />
+                                    </div>
+                                </div>
+                                @if (Model.WidgetTypeId == (int)WidgetTypeEnum.SimpleHtmlText)
+                                    {
+                                        <div class="form-group row htmlcode_pnl">
+                                            <div class="col-md-3">
+                                                <doJoin-label asp-for="HtmlCode" />
+                                            </div>
+                                            <div class="col-md-9">
+                                                <doJoin-editor asp-for="HtmlCode" asp-template="RichEditor" />
+                                                <span asp-validation-for="HtmlCode" />
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.WidgetTypeId == (int)WidgetTypeEnum.SimpleText)
+                                    {
+                                        <div class="form-group row htmlcode_pnl">
+                                            <div class="col-md-3">
+                                                <doJoin-label asp-for="HtmlCode" />
+                                            </div>
+                                            <div class="col-md-9">
+                                                <textarea asp-for="HtmlCode" rows="10" style="width:100%"> @Model.HtmlCode</textarea>
+                                                <span asp-validation-for="HtmlCode" />
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            ))
+
+
+
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="SystemWidgetZone" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-select asp-for="SystemWidgetZone" asp-items="Model.AvailableSystemWidgetZones" />
+                                <span asp-validation-for="SystemWidgetZone"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="CustomWidgetZone" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-editor asp-for="CustomWidgetZone" />
+                                <span asp-validation-for="CustomWidgetZone"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="WidgetTypeId" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-select asp-for="WidgetTypeId" asp-items="Model.AvailableWidgetTypes" notsearchable />
+                                <span asp-validation-for="WidgetTypeId"></span>
+                            </div>
+                        </div>
+                        <div class="form-group row manufactureelection_pnl">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="ManufactureId" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-select asp-for="ManufactureId" asp-items="Model.AvailableManufacturers" />
+                                <span asp-validation-for="ManufactureId"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group row categoryselection_pnl">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="CategoryId" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-select asp-for="CategoryId" asp-items="Model.AvailableCategories" />
+                                <span asp-validation-for="CategoryId"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group row vendorselection_pnl">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="VendorId" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-select asp-for="VendorId" asp-items="Model.AvailableVendors" />
+                                <span asp-validation-for="VendorId"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group row picture_pnl">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="PictureId" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-editor asp-for="PictureId" />
+                                <span asp-validation-for="PictureId"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group row picturesize_pnl">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="PictureSize" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-editor asp-for="PictureSize" />
+                                <span asp-validation-for="PictureSize"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group row itemnumber_pnl">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="ItemNumber" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-editor asp-for="ItemNumber" />
+                                <span asp-validation-for="ItemNumber"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group row itemnumber_pnl">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="ShowOutOfStockProducts" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-editor asp-for="ShowOutOfStockProducts" />
+                                <span asp-validation-for="ShowOutOfStockProducts"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="Published" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-editor asp-for="Published" />
+                                <span asp-validation-for="Published"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <doJoin-label asp-for="DisplayOrder" />
+                            </div>
+                            <div class="col-md-9">
+                                <doJoin-editor asp-for="DisplayOrder" />
+                                <span asp-validation-for="DisplayOrder"></span>
+                            </div>
+                        </div>
+                        @if (Model.Id > 0)
+                        {
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <div class="label-wrapper">
+                                        <label class="col-form-label" for="Published">@T("Plugins.Widgets.AllInOne.Fields.ShortKey")</label>
+                                        <div title="" data-toggle="tooltip" class="ico-help" data-original-title="@T(" Plugins.Widgets.AllInOne.Fields.ShortKey.Hint")">
+                                            <i class="fas fa-question-circle"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="form-text-row" style="direction: ltr; font-weight: bold; color: #000;">
+                                        <input type="text" value="[Component]AllInOneWidgetsView(widgetZone=@(Model.SystemWidgetZone != "_" ? Model.SystemWidgetZone : Model.CustomWidgetZone))[ /Component]" readonly style=" width: 100%; border: 0; text-align: right; " />
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+
+    function HideAll() {
+        $(".htmlcode_pnl").addClass("d-none");
+        $(".manufactureelection_pnl").addClass("d-none");
+        $(".categoryselection_pnl").addClass("d-none");
+        $(".vendorselection_pnl").addClass("d-none");
+        $(".picture_pnl").addClass("d-none");
+        $(".picturesize_pnl").addClass("d-none");
+        $(".itemnumber_pnl").addClass("d-none");
+
+    }
+    Start();
+
+    $("#@Html.IdFor(model => model.WidgetTypeId)").on("change", function () {
+        Start();
+    });
+
+    function Start() {
+        HideAll();
+        var elm = $("#@Html.IdFor(model => model.WidgetTypeId)");
+        var valueSelected = elm.find(":selected").val();
+        switch (valueSelected) {
+
+            case "@((int)WidgetTypeEnum.BestSellers)":
+                $(".picture_pnl").removeClass("d-none");
+                $(".picturesize_pnl").removeClass("d-none");
+                $(".itemnumber_pnl").removeClass("d-none");
+                break;
+
+            case "@((int)WidgetTypeEnum.CategoryProducts)":
+
+                $(".picture_pnl").removeClass("d-none");
+                $(".picturesize_pnl").removeClass("d-none");
+                $(".itemnumber_pnl").removeClass("d-none");
+                $(".categoryselection_pnl").removeClass("d-none");
+                break;
+
+            case "@((int)WidgetTypeEnum.HasDiscount)":
+
+                $(".picture_pnl").removeClass("d-none");
+                $(".picturesize_pnl").removeClass("d-none");
+                $(".itemnumber_pnl").removeClass("d-none");
+                break;
+
+            case "@((int)WidgetTypeEnum.ManufactureProducts)":
+
+                $(".picture_pnl").removeClass("d-none");
+                $(".picturesize_pnl").removeClass("d-none");
+                $(".itemnumber_pnl").removeClass("d-none");
+                $(".manufactureelection_pnl").removeClass("d-none");
+                break;
+
+            case "@((int)WidgetTypeEnum.MostViewedProducts)":
+                $(".picture_pnl").removeClass("d-none");
+                $(".picturesize_pnl").removeClass("d-none");
+                $(".itemnumber_pnl").removeClass("d-none");
+                break;
+
+            case "@((int)WidgetTypeEnum.NewProducts)":
+                $(".picture_pnl").removeClass("d-none");
+                $(".picturesize_pnl").removeClass("d-none");
+                $(".itemnumber_pnl").removeClass("d-none");
+                break;
+
+            case "@((int)WidgetTypeEnum.SelectedProductsViewer)":
+                $(".picture_pnl").removeClass("d-none");
+                $(".picturesize_pnl").removeClass("d-none");
+                $(".itemnumber_pnl").removeClass("d-none");
+                break;
+
+            case "@((int)WidgetTypeEnum.SimpleHtmlText)":
+                $(".htmlcode_pnl").removeClass("d-none");
+                break;
+
+            case "@((int)WidgetTypeEnum.SimpleText)":
+                $(".htmlcode_pnl").removeClass("d-none");
+                break;
+
+            case "@((int)WidgetTypeEnum.TopRatedProducts)":
+                $(".picture_pnl").removeClass("d-none");
+                $(".picturesize_pnl").removeClass("d-none");
+                $(".itemnumber_pnl").removeClass("d-none");
+                break;
+
+            case "@((int)WidgetTypeEnum.CategoryProducts)":
+                $(".picture_pnl").removeClass("d-none");
+                $(".picturesize_pnl").removeClass("d-none");
+                $(".itemnumber_pnl").removeClass("d-none");
+                $(".categoryselection_pnl").removeClass("d-none");
+                break;
+
+
+
+            default:
+            // code block
+        }
+    }
+
+
+
+
+</script>

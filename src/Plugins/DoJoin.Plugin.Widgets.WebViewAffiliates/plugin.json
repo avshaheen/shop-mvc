@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Widgets",
+  "FriendlyName": "WebViewAffiliates",
+  "SystemName": "Widgets.WebViewAffiliates",
+  "Version": "1.0",
+  "SupportedVersions": [ "4.80" ],
+  "Author": "dojoin team",
+  "DisplayOrder": 1,
+  "FileName": "DoJoin.Plugin.Widgets.WebViewAffiliates.dll",
+  "Description": "Provide a unique URL to register a cookie for affiliates."
+}

@@ -1,0 +1,97 @@
+﻿@model GiftCardBoxModel
+
+@if (Model.Display)
+{
+    <div class="giftcard-box card">
+        <div class="card-header position-relative">
+            <h6 class="font-weight-bold text-secondary m-0">@T("ShoppingCart.GiftCardCouponCode")</h6>
+        </div>
+        <div class="card-body">
+            <div class="hint">@T("ShoppingCart.GiftCardCouponCode.Tooltip")</div>
+            <div class="coupon-code d-md-flex mt-3 text-right">
+                <input id="GiftCardcode" name="giftcardcouponcode" type="text" class="gift-card-coupon-code form-control flex-grow-1 mr-2" />
+                <input type="submit" onclick="ApplyGiftCard()" name="applygiftcardcouponcode" value="@T("ShoppingCart.GiftCardCouponCode.Tooltip")" class="btn btn-code button-2 secondary-btn apply-gift-card-coupon-code-button" />
+            </div>
+            @if (Model.GiftCards.Count > 0)
+            {
+                foreach (var gc in Model.GiftCards)
+                {
+                    <div class="giftcard-summary mt-3">
+                        <button onclick="removegiftcardbutton(this)" type="submit" data-val="@gc.Id" name="removegiftcard-@gc.Id" title="@T("Common.Remove")" class="btn btn-danger py-0 px-1 rounded remove-gift-card-button">
+                            <i class="far fa-times d-block"></i>
+                        </button>
+                        <span class="cart-total-left">
+                            <label class="mb-0 text-secondary font-weight-bold">@T("ShoppingCart.Totals.GiftCardInfo"):</label>
+                            <span>@T("ShoppingCart.Totals.GiftCardInfo.Code", gc.CouponCode)</span>
+                            <small class="giftcard-remaining">@string.Format(T("ShoppingCart.Totals.GiftCardInfo.Remaining").Text, gc.Remaining)</small>
+                        </span>
+                        <span class="cart-total-right mr-2">
+                            <small class="value-summary">@gc.Amount</small>
+                        </span>
+                    </div>
+                }
+            }
+            <div id="giftcard-message" @if (String.IsNullOrEmpty(Model.Message)) { <text> style="display:none" </text> } class="@(Model.IsApplied ? "msg message-success text-success" : "msg message-failure text-danger")">
+                @Model.Message
+            </div>
+        </div>
+    </div>
+}
+
+<script asp-location="Footer">
+    function removegiftcardbutton(attr) {
+        var formdata = "&__RequestVerificationToken=" + $('input[name=__RequestVerificationToken]').val() + "&giftcardcouponcode=" + $(attr).data("val");
+        $.ajax({
+            url: "/QuickOnePageCheckout/QopcRemoveGiftCard",
+            type: "Post",
+            dataType: "json",
+            contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+            data: formdata,
+            cache: false,
+            success: function (dataResult) {
+                if (dataResult.hasOwnProperty('redirect')) {
+                    window.location.replace(dataResult.redirect);
+                }
+                else {
+                    alert(dataResult.message);
+                }
+            }
+        });
+    }
+
+    function ApplyGiftCard() {
+        var formdata = "&__RequestVerificationToken=" + $('input[name=__RequestVerificationToken]').val() + "&giftcardcouponcode=" + $("#GiftCardcode").val();
+
+        $.ajax({
+            url: "/QuickOnePageCheckout/QopcApplyGiftCard",
+            type: "POST",
+            dataType: 'json',
+            contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+            data: formdata,
+            cache: false,
+            success: function (dataResult) {
+                if (dataResult.success == 1) {
+
+                    if (dataResult.message.Message && dataResult.message.Message.length > 0) {
+                        console.log(dataResult.message.Message);
+                        $("#giftcard-message").show();
+                        $("#giftcard-message").html(dataResult.message.Message);
+
+                        if (dataResult.message.IsApplied) {
+                            $("#giftcard-message").removeClass("msg message-failure text-danger");
+                            $("#giftcard-message").addClass("msg message-success text-success");
+                            window.location.reload();
+                        }
+                        else {
+                            $("#discount-message").removeClass("msg message-success text-success");
+                            $("#discount-message").addClass("msg message-failure text-danger")
+                        }
+                    }
+                }
+                else {
+                    alert(dataResult.message.Message);
+                }
+            }
+        });
+    }
+</script>

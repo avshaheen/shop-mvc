@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Widgets",
+  "FriendlyName": "Dynamic Content",
+  "SystemName": "Widgets.AllInOne",
+  "Version": "1.5",
+  "SupportedVersions": [ "4.80" ],
+  "Author": "dojoin team",
+  "DisplayOrder": 2,
+  "FileName": "DoJoin.Plugin.Widgets.AllInOne.dll",
+  "Description": "insert the dynamic content to every place in your site"
+}

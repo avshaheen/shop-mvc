@@ -1,0 +1,70 @@
+﻿@model PriceRangeFilterModel
+
+<script asp-exclude-from-bundle="true" src="~/lib_npm/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js" asp-location="Footer"></script>
+
+<!-- Fillter By Price -->
+
+
+
+<div class="sidebar-widget price_range range mb-30">
+    <h5 class="section-title style-1 mb-30">@T("Filtering.PriceRangeFilter")</h5>
+    <div class="filter-content">
+
+
+
+
+        <div class="price-filter">
+            <div class="price-filter-inner">
+                <div id="slider-range" class="mb-20"></div>
+                <div class="d-flex justify-content-between selected-price-range">
+                    <div class="">From: <strong id="slider-range-value1" class="text-brand from"></strong></div>
+                    <div class="">To: <strong id="slider-range-value2" class="text-brand to"></strong></div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <script asp-location="Footer">
+            $(function() {
+                var $priceRangeEl = $("#slider-range");
+                $priceRangeEl.slider({
+                    range: true,
+                    min: @Model.AvailablePriceRange.From,
+                    max: @Model.AvailablePriceRange.To,
+                    values: [
+                        @Model.SelectedPriceRange.From,
+                        @Model.SelectedPriceRange.To
+                    ],
+                    slide: function (event, ui) {
+                        setSelectedPriceRange(ui.values[0], ui.values[1]);
+                    },
+                    stop: function () {
+                        CatalogProducts.getProducts();
+                    }
+                });
+
+                setSelectedPriceRange(
+                    $priceRangeEl.slider("values", 0),
+                    $priceRangeEl.slider("values", 1)
+                );
+
+                $(CatalogProducts).on('before', function (e) {
+                    var priceRange = $priceRangeEl.slider('values');
+                    if (priceRange && priceRange.length > 0) {
+                        e.payload.urlBuilder
+                            .addParameter('price', priceRange.join('-'));
+                    }
+                });
+            });
+
+            function setSelectedPriceRange(from, to) {
+                var $selectedPriceRangeEl = $('.selected-price-range');
+                $('.from', $selectedPriceRangeEl).html(from);
+                $('.to', $selectedPriceRangeEl).html(to);
+            }
+        </script>
+    </div>
+
+
+</div>

@@ -1,0 +1,7 @@
+[
+  ///shop base
+  {
+    "outputFileName": "Themes/Nest/Content/Shop/assets/js/rendered/product.min.js",
+    "inputFiles": [ "Themes/Nest/Content/Shop/assets/js/pages/product.js" ]
+  }
+]

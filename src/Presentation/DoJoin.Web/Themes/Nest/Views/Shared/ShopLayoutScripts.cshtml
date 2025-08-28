@@ -1,0 +1,48 @@
+﻿@using DoJoin.Core.Domain.Common
+@using DoJoin.Services.Helpers
+@using DoJoin.Web.Framework.UI
+
+@inject CommonSettings commonSettings
+@inject IThemeContext themeContext
+@inject IUserAgentHelper userAgentHelper
+
+@{
+    Layout = "";
+
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+    var supportRtl = await Html.ShouldUseRtlThemeAsync();
+}
+
+@{
+    #region Main Layout Scripts
+    // if need to add to main layout else into self layout
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/Shop/assets/js/pages/main.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/Shop/assets/js/plugins/select2.min.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/Shop/assets/js/plugins/scrollup.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/Shop/assets/js/plugins/wow.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/Shop/assets/js/plugins/waypoints.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/Shop/assets/js/plugins/perfect-scrollbar.js");
+
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, "~/js/public.countryselect.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, "~/js/public.ajaxcart.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, "~/js/public.common.js");
+
+    #endregion
+
+    //<!-- Vendor JS-->
+
+    if (commonSettings.JqueryMigrateScriptLoggingActive)
+    {
+        @* when jQuery migrate script logging is active you will see the log in the browser console *@
+        DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, "~/lib_npm/jquery-migrate/jquery-migrate.js");
+    }
+    else
+        DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, "~/lib_npm/jquery-migrate/jquery-migrate.min.js");
+
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/Shop/assets/js/vendor/jquery-ui.min.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/Shop/assets/js/vendor/modernizr-3.6.0.min.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/Shop/assets/js/vendor/jquery-3.6.0.min.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/Shop/assets/js/vendor/bootstrap.bundle.min.js");
+
+}
+

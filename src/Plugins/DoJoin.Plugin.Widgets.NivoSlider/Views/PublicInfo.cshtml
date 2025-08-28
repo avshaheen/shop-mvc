@@ -1,0 +1,102 @@
+﻿@model DoJoin.Plugin.Widgets.NivoSlider.Models.PublicInfoModel
+@{z
+    Layout = "";
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/Nest/Content/Shop/assets/js/plugins/slick.js");
+    DoJoinHtml.AppendCssFileParts($"~/Themes/Nest/Content/Shop/assets/css/rendered/slider.min.css");
+    DoJoinHtml.AppendCssFileParts($"~/Themes/Nest/Content/Shop/assets/css/plugins/slick.css");
+
+}
+
+
+
+
+<script asp-location="Footer">
+    /*------ Hero slider 1 ----*/
+    $(".hero-slider-1").slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        fade: true,
+        loop: true,
+        dots: true,
+        arrows: true,
+        prevArrow: '<span class="slider-btn slider-prev"><i class="fi-rs-angle-left"></i></span>',
+        nextArrow: '<span class="slider-btn slider-next"><i class="fi-rs-angle-right"></i></span>',
+        appendArrows: ".hero-slider-1-arrow",
+        autoplay: true
+    });
+</script>
+
+<section class="home-slider position-relative mb-30">
+    <div class="container">
+        <div class="home-slide-cover mt-30">
+            <div class="hero-slider-1 style-4 dot-style-1 dot-style-1-position-1">
+                @{
+                    var dataSlide1 = new ViewDataDictionary(ViewData)
+                                                                                                            {
+                {"pictureUrl", Model.Picture1Url},
+                { "text", Model.Text1},
+                { "link", Model.Link1},
+                {"alttext", Model.AltText1 }
+            };
+
+                    @await Html.PartialAsync("~/Plugins/Widgets.NivoSlider/Views/_PublicInfo.SliderLine.cshtml", dataSlide1)
+                }
+
+                @{
+                    var dataSlide2 = new ViewDataDictionary(ViewData)
+                                                                                                            {
+                {"pictureUrl", Model.Picture2Url},
+                { "text", Model.Text2},
+                { "link", Model.Link2},
+                {"alttext", Model.AltText2 }
+            };
+
+                    @await Html.PartialAsync("~/Plugins/Widgets.NivoSlider/Views/_PublicInfo.SliderLine.cshtml", dataSlide2)
+                }
+
+                @{
+                    var dataSlide3 = new ViewDataDictionary(ViewData)
+                                                                                                            {
+                {"pictureUrl", Model.Picture3Url},
+                { "text", Model.Text3},
+                { "link", Model.Link3},
+                {"alttext", Model.AltText3 },
+                { "dataTransition", "slideInLeft"}
+            };
+
+                    @await Html.PartialAsync("~/Plugins/Widgets.NivoSlider/Views/_PublicInfo.SliderLine.cshtml", dataSlide3)
+                }
+
+                @{
+                    var dataSlide4 = new ViewDataDictionary(ViewData)
+                                                                                                            {
+                {"pictureUrl", Model.Picture4Url},
+                { "text", Model.Text4},
+                { "link", Model.Link4},
+                {"alttext", Model.AltText4 }
+            };
+
+                    @await Html.PartialAsync("~/Plugins/Widgets.NivoSlider/Views/_PublicInfo.SliderLine.cshtml", dataSlide4)
+                }
+
+                @{
+                    var dataSlide5 = new ViewDataDictionary(ViewData)
+                                                                                                            {
+                {"pictureUrl", Model.Picture5Url},
+                { "text", Model.Text5},
+                { "link", Model.Link5},
+                {"alttext", Model.AltText5 }
+            };
+
+                    @await Html.PartialAsync("~/Plugins/Widgets.NivoSlider/Views/_PublicInfo.SliderLine.cshtml", dataSlide5)
+                }
+            </div>
+            <div class="slider-arrow hero-slider-1-arrow"></div>
+
+        </div>
+
+    </div>
+</section>
+
+
+

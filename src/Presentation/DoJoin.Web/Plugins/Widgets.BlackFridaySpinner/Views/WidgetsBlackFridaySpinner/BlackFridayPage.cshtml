@@ -1,0 +1,325 @@
+﻿@using DoJoin.Services.Localization
+@using DoJoin.Core
+
+@inject ILocalizationService localizationService
+@inject IStoreContext storeContext
+
+@inject IWorkContext workContext
+
+@{
+    Layout = "_Layout";
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+    var supportRtl = await Html.ShouldUseRtlThemeAsync();
+
+    //title
+    DoJoinHtml.AddTitleParts("Campaign");
+
+
+
+    DoJoinHtml.AppendHeadCustomParts($"<meta name=\"robots\" content=\"noindex,nofollow\" />");
+
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Css/Pages/LandingPage.min.css");
+
+}
+<style>
+    body {
+        margin-top: 100px !important;
+    }
+
+    .FooterContainer .FooterTopSection {
+        display: flex;
+    }
+
+    #MainNavbar .navbar {
+        display: none
+    }
+
+    .FooterContainer .BottomSection .Line {
+        opacity: 0;
+    }
+
+    .fd-box {
+        background: linear-gradient(252.74deg, rgba(34, 34, 34, 0) -42.23%, rgba(34, 34, 34, 0.8) 78.49%), url(../Plugins/Widgets.BlackFridaySpinner/Content/Images/bg_spin.png);
+        background-repeat: no-repeat;
+        background-position: right;
+        background-size: cover;
+        border-radius: 36px;
+    }
+
+        .fd-box .inputs input {
+            border: none;
+            text-align: center;
+            width: 40px;
+            font-weight: bold;
+        }
+
+            .fd-box .inputs input:focus-visible {
+                outline: none;
+            }
+
+        .fd-box .inputs .QtyBtnIcon {
+            min-width: 40px;
+            min-height: 40px;
+            line-height: 0;
+            padding: 0
+        }
+
+        /* Chrome, Safari, Edge, Opera */
+        .fd-box .inputs input::-webkit-outer-spin-button,
+        .fd-box .inputs input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Firefox */
+        .fd-box .inputs input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        .fd-box .error-container {
+            display: none
+        }
+
+    ul {
+        list-style: unset !important
+    }
+
+
+    .description h5, .description h2 {
+        font-weight: 700;
+        padding-top: 25px;
+    }
+
+    .fd-box .OrderBox {
+        border: 1px solid #DADADA;
+        position: relative
+    }
+
+    .FooterContainer .MainFooter {
+        display: none
+    }
+
+    .prizeItems {
+        display: none
+    }
+
+    @@media only screen and (max-width: 490px) {
+        .BottomSection {
+            display: none
+        }
+
+        .FooterContainer .FooterTopSection {
+            display: block;
+        }
+
+            .FooterContainer .FooterTopSection > div {
+                padding-bottom: 10px;
+            }
+
+            .FooterContainer .FooterTopSection .StoreImages {
+                padding-top: 25px;
+            }
+
+        .fd-box {
+            background: unset;
+            background-repeat: unset;
+            background-position: unset;
+            background-size: unset;
+            border-radius: unset;
+        }
+
+            .fd-box .head {
+                background: linear-gradient(252.74deg, rgba(34, 34, 34, 0) -42.23%, rgba(34, 34, 34, 0.8) 78.49%), url(../Plugins/Widgets.BlackFridaySpinner/Content/Images/bg_spin.png);
+                background-repeat: no-repeat;
+                background-position: right;
+                background-size: cover;
+                border-radius: 12px;
+                padding: 46px 36px;
+            }
+
+            .fd-box ul,
+            .fd-box p {
+                color: #222222
+            }
+
+        .prizeItems {
+            display: flex;
+            justify-content: space-between;
+            overflow: auto;
+        }
+
+            .prizeItems .item {
+                min-width: 250px;
+                margin-right: 20px;
+                height: 150px;
+                border-radius: 15px;
+                overflow: hidden;
+            }
+
+                .prizeItems .item img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center;
+                }
+
+            .prizeItems.hide-scroll::-webkit-scrollbar {
+                display: none;
+            }
+    }
+</style>
+
+<div class="container mb-4  px-1 px-md-3 w-100 overflow-hidden">
+    <div class="row fd-box p-2 pt-md-5 p-md-5 DJBorder-Color d-flex justify-content-between">
+        <div class="col-md-12 py-sm-5 py-0"></div>
+        <div class="col-md-6">
+
+            <div class="head">
+                <div class="title fos-xs-26 fos-md-36 font-weight-bold">Win Amazing Experiences with DoJoin for Just <span class="DJRed-Color">26 AED!</span></div>
+            </div>
+            <p class="desc pt-4 fos-xs-20 font-weight-bold">Join our DoJoin campaign for just 26 AED and get a chance to win amazing experiences like a Global Village ticket, Hatta camping, Ferrari World entry, a Dubai helicopter tour, Skydive Dubai adventure, or a 2-night cruise on Resort World One.</p>
+
+            <section class="prizeItems hide-scroll mb-4">
+                <div class="item">
+                    <a href="#" class="Link">
+                        <img src="../Plugins/Widgets.BlackFridaySpinner/Content/Slider/the-out.jpg" alt="the-out" class="fit-image">
+                    </a>
+                </div>
+
+                <div class="item">
+                    <a href="#" class="Link">
+                        <img src="../Plugins/Widgets.BlackFridaySpinner/Content/Slider/ski-dive.jpg" alt="ski-dive" class="fit-image">
+                    </a>
+                </div>
+
+                <div class="item">
+                    <a href="#" class="Link">
+                        <img src="../Plugins/Widgets.BlackFridaySpinner/Content/Slider/helio.jpg" alt="helio" class="fit-image">
+                    </a>
+                </div>
+
+                <div class="item">
+                    <a href="#" class="Link">
+                        <img src="../Plugins/Widgets.BlackFridaySpinner/Content/Slider/global.jpg" alt="global" class="fit-image">
+                    </a>
+                </div>
+
+                <div class="item">
+                    <a href="#" class="Link">
+                        <img src="../Plugins/Widgets.BlackFridaySpinner/Content/Slider/ferrari.jpg" alt="ferrari" class="fit-image">
+                    </a>
+                </div>
+
+                <div class="item">
+                    <a href="#" class="Link">
+                        <img src="../Plugins/Widgets.BlackFridaySpinner/Content/Slider/cruise.jpg" alt="cruise" class="fit-image">
+                    </a>
+                </div>
+
+            </section>
+        </div>
+        <div class="col-md-4 align-self-center">
+            <div class="OrderBox radius-20 p-4 DJWhite-Background-Color">
+                <div class="DJLabel-Color fos-xs-18 pb-3 font-weight-bold">Number of tickets</div>
+                <div class="pricebox pb-4  d-flex justify-content-between">
+                    <div class="title">
+                        <div class="DJLabel-Color fos-xs-14 font-weight-bold pb-1">Ticket</div>
+                        <div class="DJLabel-Color fos-xs-14 pb-1">AED 26.00</div>
+                    </div>
+                    <div class="inputs d-flex justify-content-center align-items-center">
+                        <button class="QtyBtnIcon border rounded-circle DJLabel-Color fos-xs-20" id="minus" onclick="ChangeQtyHandler(this,'minus')">-</button>
+                        <input type="number" id="qty" value="2" max="10">
+                        <button class="QtyBtnIcon border rounded-circle DJLabel-Color fos-xs-20" onclick="ChangeQtyHandler(this,'plus')">+</button>
+                    </div>
+                </div>
+                <div class="pb-4  d-flex justify-content-between">
+                    <div class="title">
+                        <div class="DJLabel-Color fos-xs-14 font-weight-bold pb-1">Total</div>
+                    </div>
+                    <div class="inputs d-flex justify-content-center align-items-center">
+                        <div class="DJLabel-Color fos-xs-14 font-weight-bold pb-1"><span id="totalPrice"></span></div>
+
+                    </div>
+                </div>
+                <div class="error-container DJRed-Color d-flex pb-2 fos-xs-14">
+                    <div class="error-text DJRed-Color"></div>
+                </div>
+                <button type="submit" class="c-btn c-btn-primary w-100">Get Ticket</button>
+                <div class="fos-xs-14 pt-3 DJLabel-Color"><a class="text-decoration-underline" href="#termandconditions">Terms and Conditions</a> will be applied </div>
+            </div>
+        </div>
+        <div class="col-md-12 py-0 py-md-5"></div>
+    </div>
+    <div class="row p-2">
+        <div class="col-md-12">
+            <div class="description mt-5 col-md-7" id="termandconditions">
+                @await Component.InvokeAsync(typeof(TopicBlockViewComponent), new { systemName = "Campaign" })
+            </div>
+        </div>
+
+    </div>
+</div>
+@if (userAgentHelper.IsMobileDevice())
+{
+    @await Component.InvokeAsync(typeof(FooterViewComponent))
+}
+<script asp-location="Footer">
+    function ChangeQtyHandler(elm, action) {
+        if (action == 'minus') {
+
+            $("#qty").val(Number($("#qty").val()) - 1)
+        }
+        else if (action == 'plus') {
+            $("#qty").val(Number($("#qty").val()) + 1)
+        }
+        if (Number($("#qty").val() <= 1 || Number($("#qty").val() == 10))) {
+            $(elm).attr("disabled", true);
+        }
+        else {
+            $(".inputs .QtyBtnIcon").attr("disabled", false);
+        }
+        $("#totalPrice").html(RenderJsPrice($("#qty").val() * 26, "AED"));
+
+    }
+    $("#minus").click();
+</script>
+
+<script asp-location="Footer">
+    let model = ".OrderBox";
+
+
+    $(model + " button[type=submit]").on("click", async function () {
+        $(model + " .error-container").removeClass("d-flex");
+        $(model + " .error-text").html("");
+
+        let response = await sendData();
+        if (!response.Success) {
+            $(model + " .error-container").addClass("d-flex");
+            $(model + " .error-text").html(response.Message);
+        } else {
+            $(model + '.error-container').removeClass("d-flex");
+            $(model + '.error-text').html("");
+            if (response.Result?.CampaignPrizeId != null)
+                localStorage.campaignPrizeId = response.Result.CampaignPrizeId;
+
+            location.replace(response.RedirectUrl);
+
+        }
+    });
+    async function sendData() {
+        $(model + ' button[type=submit]').prop("disabled", true);
+        return HandleApiAsync({
+            Type: "POST",
+            Url: "/WidgetsBlackFridaySpinner/CampaignChargeWallet",
+            LoadingElement: $(model + ' button[type=submit]'),
+            AddClassToLoadingElement: "loading",
+            ElementToBeDisabled: $(model + ' button[type=submit]'),
+            RouteData: {
+                "CampaignId": "1",
+                "NumberOfPersons": $("#qty").val(),
+            },
+            HandleMessages: false,
+            HandleNavigation: false
+        });
+    }
+</script>

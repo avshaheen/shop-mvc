@@ -1,0 +1,87 @@
+﻿@model MarkerLimitationModel
+
+<div class="card-body">
+    <div class="card-body">
+    
+
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <doJoin-label asp-for="Color" />
+        </div>
+        <div class="col-md-4">
+            <input asp-for="Color" type="color" />
+            <span asp-validation-for="Color"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <doJoin-label asp-for="FillColor" />
+        </div>
+        <div class="col-md-9">
+            <input asp-for="FillColor" type="color" />
+            <span asp-validation-for="FillColor"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <doJoin-label asp-for="BindPopup" />
+        </div>
+        <div class="col-md-9">
+            <doJoin-editor asp-for="BindPopup" />
+            <span asp-validation-for="BindPopup"></span>
+        </div>
+    </div>
+    <div class="form-group row " id="ordershipping" @if (Model.Disabled) { <text> style="display: none;" </text> }>
+        <div class="col-md-3">
+            <doJoin-label asp-for="OrderShippingInclTaxValue" />
+        </div>
+        <div class="col-md-9">
+            <div class="float-left margin-r-10">
+                @T("Admin.Orders.Fields.Edit.InclTax")
+                <doJoin-editor asp-for="OrderShippingInclTaxValue" />
+            </div>
+            <div class="float-left">
+                @T("Admin.Orders.Fields.Edit.ExclTax")
+                <doJoin-editor asp-for="OrderShippingExclTaxValue" />
+            </div>
+        </div>
+    </div>
+    <div class="form-group row ">
+        <div class="col-md-3">
+            <doJoin-label asp-for="ShippingMethodId" />
+        </div>
+        <div class="col-md-9">
+            <doJoin-select asp-for="ShippingMethodId" asp-items="Model.AvailableShippingMethods" />
+            <span asp-validation-for="ShippingMethodId"></span>
+        </div>
+    </div>
+
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <doJoin-label asp-for="Disabled" />
+        </div>
+        <div class="col-md-9">
+            <doJoin-editor asp-for="Disabled" />
+            <span asp-validation-for="Disabled"></span>
+        </div>
+    </div>
+
+
+</div>
+
+<script>
+
+    $("#@Html.NameFor(m=>m.Disabled)").on("click", function () {
+        $("#ordershipping").toggle(
+            function () {
+                $(this).addClass("d-none");
+            }, function () {
+                $(this).removeClass("d-none");
+            }
+        );
+    });
+</script>

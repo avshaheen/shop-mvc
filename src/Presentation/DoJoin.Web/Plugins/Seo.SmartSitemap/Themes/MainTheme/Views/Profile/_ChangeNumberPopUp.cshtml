@@ -1,0 +1,77 @@
+﻿
+<div class="h2">@T("popup.changenumber")</div>
+
+@await Html.PartialAsync("_PopUpVerifyCodeBody")
+
+@await Html.PartialAsync("_ErrorBox")
+<!-- Submit button -->
+<button type="submit" data-mdb-ripple-init class="btn btn-primary btn-block mb-3" disabled>@T("popup.verifycode.continue")</button>
+
+
+<script asp-location="Footer">
+    function _ChangeNumberPopUp(){
+        let modal = "#_ChangeNumberPopUp";
+
+        $(modal + " .sendagain").on("click", async function () {
+            $('.modal').modal("hide");
+            $("#@nameof(LoginWithOtpViewComponent)").modal('show');
+            $("#@nameof(LoginWithOtpViewComponent) button[type=submit]").click();
+        });
+
+        $(modal + " .first").on("keyup", function () { checkSubmitAllow() });
+        $(modal + " .second").on("keyup", function () { checkSubmitAllow() });
+        $(modal + " .third").on("keyup", function () { checkSubmitAllow() });
+        $(modal + " .fourth").on("keyup", function () { checkSubmitAllow() });
+        $(modal + " .fifth").on("keyup", function () { checkSubmitAllow() });
+        $(modal + " .sixth").on("keyup", function () { checkSubmitAllow() });
+
+
+        function checkSubmitAllow() {
+            if (
+                ($(modal + " .first").val().trim().length > 0) &&
+                ($(modal + " .second").val().trim().length > 0) &&
+                ($(modal + " .third").val().trim().length > 0) &&
+                ($(modal + " .fourth").val().trim().length > 0) &&
+                ($(modal + " .fifth").val().trim().length > 0) &&
+                ($(modal + " .sixth").val().trim().length > 0)
+            ) {
+                $(modal + " button[type=submit]").prop("disabled", false);
+                $(modal + " button[type=submit]").click();
+            } else {
+                $(modal + " button[type=submit]").prop("disabled", true);
+            }
+        }
+
+        $(modal + " button[type=submit]").on("click", async function () {
+            $(modal + " .error-container").removeClass("d-flex");
+            $(modal + " .error-text").html("");
+
+            let response = await ChangeMobileVerifyCodeResultAsync();
+            if (!response.Success) {
+                $(modal + " .error-container").addClass("d-flex");
+                $(modal + " .error-text").html(response.Message);
+            } else {
+                $(modal + " button[type=submit]").addClass("loading");
+                $(modal + " button[type=submit]").prop("disabled", true);
+            }
+        });
+
+        function ChangeMobileVerifyCodeResultAsync() {
+            return HandleApiAsync({
+                Type: "POST",
+                Url: "/account/VerifyPhoneNumberChange",
+                LoadingElement: $(modal + ' button[type=submit]'),
+                AddClassToLoadingElement: "loading",
+                ElementToBeDisabled: $(modal + ' button[type=submit]'),
+                RouteData: {
+                    "Code": MergeCode(modal),
+                    "Id": $(modal + " .otp_id").val(),
+                    "redirectUrl": window.location.href
+                },
+                HandleMessages: false,
+            });
+        }
+
+    }
+    _ChangeNumberPopUp();
+</script>

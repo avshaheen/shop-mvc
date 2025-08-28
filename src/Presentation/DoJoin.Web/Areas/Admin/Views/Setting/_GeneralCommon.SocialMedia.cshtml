@@ -1,0 +1,91 @@
+@model GeneralCommonSettingsModel
+
+<div class="card-body">
+    <div class="form-group row">
+        <div class="col-md-3">
+            <dojoin-override-store-checkbox asp-for="StoreInformationSettings.FacebookLink_OverrideForStore" asp-input="StoreInformationSettings.FacebookLink" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <dojoin-label asp-for="StoreInformationSettings.FacebookLink" />
+        </div>
+        <div class="col-md-9">
+            <dojoin-editor asp-for="StoreInformationSettings.FacebookLink" />
+            <span asp-validation-for="StoreInformationSettings.FacebookLink"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <dojoin-override-store-checkbox asp-for="StoreInformationSettings.TwitterLink_OverrideForStore" asp-input="StoreInformationSettings.TwitterLink" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <dojoin-label asp-for="StoreInformationSettings.TwitterLink" />
+        </div>
+        <div class="col-md-9">
+            <dojoin-editor asp-for="StoreInformationSettings.TwitterLink" />
+            <span asp-validation-for="StoreInformationSettings.TwitterLink"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <dojoin-override-store-checkbox asp-for="StoreInformationSettings.YoutubeLink_OverrideForStore" asp-input="StoreInformationSettings.YoutubeLink" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <dojoin-label asp-for="StoreInformationSettings.YoutubeLink" />
+        </div>
+        <div class="col-md-9">
+            <dojoin-editor asp-for="StoreInformationSettings.YoutubeLink" />
+            <span asp-validation-for="StoreInformationSettings.YoutubeLink"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <dojoin-override-store-checkbox asp-for="StoreInformationSettings.InstagramLink_OverrideForStore" asp-input="StoreInformationSettings.InstagramLink" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <dojoin-label asp-for="StoreInformationSettings.InstagramLink" />
+        </div>
+        <div class="col-md-9">
+            <dojoin-editor asp-for="StoreInformationSettings.InstagramLink" />
+            <span asp-validation-for="StoreInformationSettings.InstagramLink"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <dojoin-override-store-checkbox asp-for="StoreInformationSettings.LinkedInLink_OverrideForStore" asp-input="StoreInformationSettings.LinkedInLink" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <dojoin-label asp-for="StoreInformationSettings.LinkedInLink" />
+        </div>
+        <div class="col-md-9">
+            <dojoin-editor asp-for="StoreInformationSettings.LinkedInLink" />
+            <span asp-validation-for="StoreInformationSettings.LinkedInLink"></span>
+        </div>
+    </div>
+
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <dojoin-override-store-checkbox asp-for="StoreInformationSettings.WhatsAppLink_OverrideForStore" asp-input="StoreInformationSettings.WhatsAppLink" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <dojoin-label asp-for="StoreInformationSettings.WhatsAppLink" />
+        </div>
+        <div class="col-md-9">
+            <dojoin-editor asp-for="StoreInformationSettings.WhatsAppLink" />
+            <span asp-validation-for="StoreInformationSettings.WhatsAppLink"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <dojoin-override-store-checkbox asp-for="StoreInformationSettings.AppleStoreLink_OverrideForStore" asp-input="StoreInformationSettings.AppleStoreLink" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <dojoin-label asp-for="StoreInformationSettings.AppleStoreLink" />
+        </div>
+        <div class="col-md-9">
+            <dojoin-editor asp-for="StoreInformationSettings.AppleStoreLink" />
+            <span asp-validation-for="StoreInformationSettings.AppleStoreLink"></span>
+        </div>
+    </div>
+
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <dojoin-override-store-checkbox asp-for="StoreInformationSettings.GooglePlayStoreLink_OverrideForStore" asp-input="StoreInformationSettings.GooglePlayStoreLink" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <dojoin-label asp-for="StoreInformationSettings.GooglePlayStoreLink" />
+        </div>
+        <div class="col-md-9">
+            <dojoin-editor asp-for="StoreInformationSettings.GooglePlayStoreLink" />
+            <span asp-validation-for="StoreInformationSettings.GooglePlayStoreLink"></span>
+        </div>
+    </div>
+
+</div>

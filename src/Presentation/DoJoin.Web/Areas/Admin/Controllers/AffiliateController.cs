@@ -1,0 +1,264 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using DoJoin.Core.Domain.Affiliates;
+using DoJoin.Core.Domain.Common;
+using DoJoin.Services.Affiliates;
+using DoJoin.Services.Common;
+using DoJoin.Services.Localization;
+using DoJoin.Services.Logging;
+using DoJoin.Services.Messages;
+using DoJoin.Services.Security;
+using DoJoin.Web.Areas.Admin.Factories;
+using DoJoin.Web.Areas.Admin.Infrastructure.Mapper.Extensions;
+using DoJoin.Web.Areas.Admin.Models.Affiliates;
+using DoJoin.Web.Framework.Controllers;
+using DoJoin.Web.Framework.Mvc.Filters;
+
+namespace DoJoin.Web.Areas.Admin.Controllers;
+
+public partial class AffiliateController : BaseAdminController
+{
+    #region Fields
+
+    protected readonly IAddressService _addressService;
+    protected readonly IAffiliateModelFactory _affiliateModelFactory;
+    protected readonly IAffiliateService _affiliateService;
+    protected readonly ICustomerActivityService _customerActivityService;
+    protected readonly ILocalizationService _localizationService;
+    protected readonly INotificationService _notificationService;
+    protected readonly IPermissionService _permissionService;
+
+    #endregion
+
+    #region Ctor
+
+    public AffiliateController(IAddressService addressService,
+        IAffiliateModelFactory affiliateModelFactory,
+        IAffiliateService affiliateService,
+        ICustomerActivityService customerActivityService,
+        ILocalizationService localizationService,
+        INotificationService notificationService,
+        IPermissionService permissionService)
+    {
+        _addressService = addressService;
+        _affiliateModelFactory = affiliateModelFactory;
+        _affiliateService = affiliateService;
+        _customerActivityService = customerActivityService;
+        _localizationService = localizationService;
+        _notificationService = notificationService;
+        _permissionService = permissionService;
+    }
+
+    #endregion
+
+    #region Methods
+
+    public virtual IActionResult Index()
+    {
+        return RedirectToAction("List");
+    }
+
+    public virtual async Task<IActionResult> List()
+    {
+        if (!await _permissionService.AuthorizeAsync(StandardPermissionProvider.ManageAffiliates))
+            return AccessDeniedView();
+
+        //prepare model
+        var model = await _affiliateModelFactory.PrepareAffiliateSearchModelAsync(new AffiliateSearchModel());
+
+        return View(model);
+    }
+
+    [HttpPost]
+    public virtual async Task<IActionResult> List(AffiliateSearchModel searchModel)
+    {
+        if (!await _permissionService.AuthorizeAsync(StandardPermissionProvider.ManageAffiliates))
+            return await AccessDeniedJsonAsync();
+
+        //prepare model
+        var model = await _affiliateModelFactory.PrepareAffiliateListModelAsync(searchModel);
+
+        return Json(model);
+    }
+
+    public virtual async Task<IActionResult> Create()
+    {
+        if (!await _permissionService.AuthorizeAsync(StandardPermissionProvider.ManageAffiliates))
+            return AccessDeniedView();
+
+        //prepare model
+        var model = await _affiliateModelFactory.PrepareAffiliateModelAsync(new AffiliateModel(), null);
+
+        return View(model);
+    }
+
+    [HttpPost, ParameterBasedOnFormName("save-continue", "continueEditing")]
+    [FormValueRequired("save", "save-continue")]
+    public virtual async Task<IActionResult> Create(AffiliateModel model, bool continueEditing)
+    {
+        if (!await _permissionService.AuthorizeAsync(StandardPermissionProvider.ManageAffiliates))
+            return AccessDeniedView();
+
+        if (ModelState.IsValid)
+        {
+            var address = model.Address.ToEntity<Address>();
+
+            address.CreatedOnUtc = DateTime.UtcNow;
+
+            //some validation
+            if (address.CountryId == 0)
+                address.CountryId = null;
+            if (address.StateProvinceId == 0)
+                address.StateProvinceId = null;
+
+            await _addressService.InsertAddressAsync(address);
+
+            var affiliate = model.ToEntity<Affiliate>();
+
+            //validate friendly URL name
+            var friendlyUrlName = await _affiliateService.ValidateFriendlyUrlNameAsync(affiliate, model.FriendlyUrlName);
+            affiliate.FriendlyUrlName = friendlyUrlName;
+            affiliate.AddressId = address.Id;
+
+            await _affiliateService.InsertAffiliateAsync(affiliate);
+
+            //activity log
+            await _customerActivityService.InsertActivityAsync("AddNewAffiliate",
+                string.Format(await _localizationService.GetResourceAsync("ActivityLog.AddNewAffiliate"), affiliate.Id), affiliate);
+
+            _notificationService.SuccessNotification(await _localizationService.GetResourceAsync("Admin.Affiliates.Added"));
+
+            return continueEditing ? RedirectToAction("Edit", new { id = affiliate.Id }) : RedirectToAction("List");
+        }
+
+        //prepare model
+        model = await _affiliateModelFactory.PrepareAffiliateModelAsync(model, null, true);
+
+        //if we got this far, something failed, redisplay form
+        return View(model);
+    }
+
+    public virtual async Task<IActionResult> Edit(int id)
+    {
+        if (!await _permissionService.AuthorizeAsync(StandardPermissionProvider.ManageAffiliates))
+            return AccessDeniedView();
+
+        //try to get an affiliate with the specified id
+        var affiliate = await _affiliateService.GetAffiliateByIdAsync(id);
+        if (affiliate == null || affiliate.Deleted)
+            return RedirectToAction("List");
+
+        //prepare model
+        var model = await _affiliateModelFactory.PrepareAffiliateModelAsync(null, affiliate);
+
+        return View(model);
+    }
+
+    [HttpPost, ParameterBasedOnFormName("save-continue", "continueEditing")]
+    public virtual async Task<IActionResult> Edit(AffiliateModel model, bool continueEditing)
+    {
+        if (!await _permissionService.AuthorizeAsync(StandardPermissionProvider.ManageAffiliates))
+            return AccessDeniedView();
+
+        //try to get an affiliate with the specified id
+        var affiliate = await _affiliateService.GetAffiliateByIdAsync(model.Id);
+        if (affiliate == null || affiliate.Deleted)
+            return RedirectToAction("List");
+
+        if (ModelState.IsValid)
+        {
+            var address = await _addressService.GetAddressByIdAsync(affiliate.AddressId);
+            address = model.Address.ToEntity(address);
+
+            //some validation
+            if (address.CountryId == 0)
+                address.CountryId = null;
+            if (address.StateProvinceId == 0)
+                address.StateProvinceId = null;
+
+            await _addressService.UpdateAddressAsync(address);
+
+            affiliate = model.ToEntity(affiliate);
+
+            //validate friendly URL name
+            var friendlyUrlName = await _affiliateService.ValidateFriendlyUrlNameAsync(affiliate, model.FriendlyUrlName);
+            affiliate.FriendlyUrlName = friendlyUrlName;
+            affiliate.AddressId = address.Id;
+
+            await _affiliateService.UpdateAffiliateAsync(affiliate);
+
+            //activity log
+            await _customerActivityService.InsertActivityAsync("EditAffiliate",
+                string.Format(await _localizationService.GetResourceAsync("ActivityLog.EditAffiliate"), affiliate.Id), affiliate);
+
+            _notificationService.SuccessNotification(await _localizationService.GetResourceAsync("Admin.Affiliates.Updated"));
+
+            if (!continueEditing)
+                return RedirectToAction("List");
+
+            return RedirectToAction("Edit", new { id = affiliate.Id });
+        }
+
+        //prepare model
+        model = await _affiliateModelFactory.PrepareAffiliateModelAsync(model, affiliate, true);
+
+        //if we got this far, something failed, redisplay form
+        return View(model);
+    }
+
+    //delete
+    [HttpPost]
+    public virtual async Task<IActionResult> Delete(int id)
+    {
+        if (!await _permissionService.AuthorizeAsync(StandardPermissionProvider.ManageAffiliates))
+            return AccessDeniedView();
+
+        //try to get an affiliate with the specified id
+        var affiliate = await _affiliateService.GetAffiliateByIdAsync(id);
+        if (affiliate == null)
+            return RedirectToAction("List");
+
+        await _affiliateService.DeleteAffiliateAsync(affiliate);
+
+        //activity log
+        await _customerActivityService.InsertActivityAsync("DeleteAffiliate",
+            string.Format(await _localizationService.GetResourceAsync("ActivityLog.DeleteAffiliate"), affiliate.Id), affiliate);
+
+        _notificationService.SuccessNotification(await _localizationService.GetResourceAsync("Admin.Affiliates.Deleted"));
+
+        return RedirectToAction("List");
+    }
+
+    [HttpPost]
+    public virtual async Task<IActionResult> AffiliatedOrderListGrid(AffiliatedOrderSearchModel searchModel)
+    {
+        if (!await _permissionService.AuthorizeAsync(StandardPermissionProvider.ManageAffiliates))
+            return await AccessDeniedJsonAsync();
+
+        //try to get an affiliate with the specified id
+        var affiliate = await _affiliateService.GetAffiliateByIdAsync(searchModel.AffliateId)
+                        ?? throw new ArgumentException("No affiliate found with the specified id");
+
+        //prepare model
+        var model = await _affiliateModelFactory.PrepareAffiliatedOrderListModelAsync(searchModel, affiliate);
+
+        return Json(model);
+    }
+
+    [HttpPost]
+    public virtual async Task<IActionResult> AffiliatedCustomerList(AffiliatedCustomerSearchModel searchModel)
+    {
+        if (!await _permissionService.AuthorizeAsync(StandardPermissionProvider.ManageAffiliates))
+            return await AccessDeniedJsonAsync();
+
+        //try to get an affiliate with the specified id
+        var affiliate = await _affiliateService.GetAffiliateByIdAsync(searchModel.AffliateId)
+                        ?? throw new ArgumentException("No affiliate found with the specified id");
+
+        //prepare model
+        var model = await _affiliateModelFactory.PrepareAffiliatedCustomerListModelAsync(searchModel, affiliate);
+
+        return Json(model);
+    }
+
+    #endregion
+}

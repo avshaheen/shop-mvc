@@ -1,0 +1,1779 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language Name="َArabic" IsDefault="false" IsRightToLeft="true">
+  <LocaleResource Name="Menu.Search">
+    <Value>بحث</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Search.SeeAllResultFor">
+    <Value> شاهد جميع النتائج ل</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Cart">
+    <Value>عربة التسوق</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Orders">
+    <Value>الطلبات</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Business">
+    <Value>الأعمال التجارية.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.BecomeAVendor">
+    <Value>بيع على DoJoin</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Notification">
+    <Value>إشعارات</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.DownloadAppTitle">
+    <Value>تحميل التطبيق</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.DownloadAppSubTitle">
+    <Value>قم بتنزيل التطبيق للانضمام إلى أنشطتك المفضلة بسهولة وسرعة أكبر.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.AppleStore">
+    <Value>https://apps.apple.com/us/app/dojoin/id1543208115</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.AppleStore.Alt">
+    <Value>Apple Store</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.GooglePlayStore">
+    <Value>https://play.google.com/store/apps/details?id=com.dojoin</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.GooglePlayStore.Alt">
+    <Value>Google Play Store</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Instagram">
+    <Value>https://www.instagram.com/dojoinapp/</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Instagram.Alt">
+    <Value>DoJoin Instagram account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.LinkedIn">
+    <Value>https://www.linkedin.com/company/dojoin/mycompany/</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.LinkedIn.Alt">
+    <Value>DoJoin LinkedIn account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Twitter">
+    <Value>https://twitter.com/dojoinapp</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Twitter.Alt">
+    <Value>DoJoin Twitter account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Facebook">
+    <Value>https://www.facebook.com/dojoinapp</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Facebook.Alt">
+    <Value>DoJoin Facebook account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.PaymentMethods.Title">
+    <Value>طرق الدفع</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.Start">
+    <Value>جميع الحقوق محفوظة Dojoin.com</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.Center.Title">
+    <Value>مدعوم من DoJoin</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.Center.Link.Title">
+    <Value>النظام والبرمجيات</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.End">
+    <Value>دوجوين لخدمات التسويق ذ.م.م</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.BookNow">
+    <Value>احجز الآن</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.UserNameSubTitle">
+    <Value>شكرًا لكونك عميلًا لدى DoJoin</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Balance">
+    <Value>الرصيد</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Balance.Title">
+    <Value>تحديد الجدول الزمني</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Balance.AvailablePoints">
+    <Value>النقاط المتاحة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.MyAccount">
+    <Value>حسابي</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Language">
+    <Value>اللغة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Currency">
+    <Value>العملة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.PersonalInformation">
+    <Value>معلومات شخصية</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.Wishlist">
+    <Value>قائمة التفضيلات</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.PrivacyAndSecurity">
+    <Value>سياسة الخصوصية</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.Help">
+    <Value>المساعدة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.AboutUs">
+    <Value>عنا</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.DownloadApp">
+    <Value>تحميل التطبيق</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.LogOut">
+    <Value>تسجيل الخروج</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.Login">
+    <Value>تسجيل الدخول</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Explore">
+    <Value>استكشاف</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Profile">
+    <Value>الملف الشخصي</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Orders">
+    <Value>الطلبات</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Wishlist">
+    <Value>قائمة التفضيلات</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Deals">
+    <Value>العروض</Value>
+  </LocaleResource>
+  <LocaleResource Name="SideButtons.Deals">
+    <Value>العروض</Value>
+  </LocaleResource>
+  <LocaleResource Name="SideButtons.BackToTop">
+    <Value>Back To Top</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.ServerError">
+    <Value>Sorry, we encountered an issue while loading the data,PLease Contact with Operator"</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.ResultNot200">
+    <Value>Sorry, we encountered an issue while loading the data. Please try again."</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.Result.Unauthorized">
+    <Value>Unauthorized</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.ExploreSearchEmpty">
+    <Value>نأسف، لم نتمكن من العثور على أي شيء.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.Filters">
+    <Value>المرشحات</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.ClearFilters">
+    <Value>مسح المرشحات</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.AbuDhabi">
+    <Value>ابوظبى</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.Dubai">
+    <Value>دبى</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.Sharjah">
+    <Value>الشارقة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.Ajman">
+    <Value>عجمان</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.RasAlKhaimah">
+    <Value>راس الخيمة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Price.UpTo100">
+    <Value>حتى 100</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Price.100To200">
+    <Value>100 - 200</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Price.200To300">
+    <Value>200 - 300</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.From">
+    <Value>يبدأ من</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.To">
+    <Value>إلى</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.Go">
+    <Value>اذهب</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Date.Text">
+    <Value>تاريخ</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Morning">
+    <Value>صباحًا</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Afternoon">
+    <Value>بعد الظهر</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Evening">
+    <Value>مساءً</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Night">
+    <Value>ليلاً</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.05AMTo12PM">
+    <Value>05:00 صباحًا - 12:00 مساءً</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.12PMTo05PM">
+    <Value>12:00 مساءً - 05:00 مساءً</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.05PMTo09PM">
+    <Value>05:00 مساءً - 09:00 مساءً</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.09PMTo05AM">
+    <Value>09:00 مساءً - 05:00 صباحًا</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.LessThan1Hour">
+    <Value>أقل من ساعة واحدة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.1To4Hours">
+    <Value>من 1 إلى 4 ساعات</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.4HoursTo1Day">
+    <Value>من 4 ساعات إلى يوم واحد</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.MoreThan1Day">
+    <Value>أكثر من يوم واحد</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Button.ShowResults">
+    <Value>عرض النتائج</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.City">
+    <Value>المدينة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Time">
+    <Value>الوقت</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Price">
+    <Value>السعر</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Duration">
+    <Value>المدة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Date">
+    <Value>تاريخ الإصدار</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.CategoryTypes">
+    <Value>أنواع الفئات</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.Clear">
+    <Value>مسح</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Product.Detail.Text.Save">
+    <Value>حفظ</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.DetailsAndHighlights">
+    <Value>تفاصيل و نقاط بارزة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.Overview">
+    <Value>نظرة عامة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.Location">
+    <Value>الموقع</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.From">
+    <Value>يبدأ من</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.Upgrade">
+    <Value>ترقية</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.welcome">
+    <Value>مرحبا بك في DoJoin</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.desc">
+    <Value>يرجى تأكيد رمز البلد الخاص بك وإدخال رقم هاتفك.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.password">
+    <Value>كلمة المرور</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="popup.phonenumber">
+    <Value>رقم الهاتف</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.login">
+    <Value>تسجيل الدخول</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.forgetpass">
+    <Value>
+      إعادة تعيين كلمة المرور
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.country">
+    <Value>الدولة/المنطقة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.or">
+    <Value>أو</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.loginotp">
+    <Value>الاستمرار مع OTP</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup">
+    <Value>التسجيل</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup.question">
+    <Value>ليس لديك حساب؟</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="header.signup">
+    <Value>التسجيل</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.firstname">
+    <Value>الاسم الأول</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.lastname">
+    <Value>الاسم الأخير</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup.haveanaccount">
+    <Value>لديك حساب ؟</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup.pointtext">
+    <Value><![CDATA[احصل على {1} نقطة عند استكمال ملف التعريف]]></Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.agreement">
+    <Value>
+      من خلال الاستمرار، فإنك توافق على شروط {0} {1} بنا
+    </Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="popup.termsoftervices">
+    <Value>شروط الخدمة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.privacypolicy">
+    <Value>سياسة الخصوصية</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.rememberyourpassword">
+    <Value>تذكر كلمة المرور الخاصة بك؟</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.rememberyourpassword.dec">
+    <Value>
+      أدخل رقم الهاتف المرتبط بحسابك.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.sent">
+    <Value>
+      <![CDATA[لقد أرسلنا إلى <span class="fw-bold phonenumber"></span> رسالة SMS تحتوي على الكود]]>
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.Havenntreceivedsms">
+    <Value>لم تستلم رسالة نصية؟</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.sendagain">
+    <Value>إعادة ارسال</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.continue">
+    <Value>استمر</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.loginotp">
+    <Value>الاستمرار مع OTP</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.loginwithpassword">
+    <Value>تسجيل الدخول بكلمة المرور</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.confirm">
+    <Value>تأكيد</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.newpassword">
+    <Value>كلمة المرور الجديدة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.Enterpassword">
+    <Value>أدخل كلمة المرور الجديدة وقم بتأكيدها. </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.LetsExplore">
+    <Value>هيا نستكشف</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.thumbnailsAlt">
+    <Value>مرحبا بك في DoJoin</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.UserAvatar">
+    <Value>../../Images/Public/UserAvatar.svg</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.READ_MORE">
+    <Value>اقرأ المزيد</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.BOOK_NOW">
+    <Value>احجز الآن</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.all">
+    <Value>انظر الكل</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.doJoinBalance">
+    <Value>DoJoin الرصيد</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.YOUR_BALANCE_IS">
+    <Value>
+      رصيد محفظتك هو {0} انضم إلى الأنشطة المثيرة...
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.GetGift">
+    <Value>
+      احصل على هدية بقيمة {0} عند التسجيل
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.LETS_GO">
+    <Value>لنبدأ</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.register">
+    <Value>سجل الآن</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.deals.badge.new">
+    <Value>جديد</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.DoJoinDeals">
+    <Value>DoJoin العروض</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.DoJoinwhatsappsupport">
+    <Value>DoJoin WhatsApp الدعم</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.Link.Home">
+    <Value>الصفحة الرئيسية</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.yourprofile">
+    <Value>ملفك الشخصي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Menu.Profile.Link.Support">
+    <Value>الدعم</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.ThisMonth">
+    <Value>هذا الشهر</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.ThisWeek">
+    <Value>هذا الأسبوع</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.Today">
+    <Value>اليوم</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Profile.Notif.YearPrefix">
+    <Value> منذ سنوات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.MonthPrefix">
+    <Value> منذ شهر</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.weekPrefix">
+    <Value> منذ اسبوع</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.dayPrefix">
+    <Value> منذ ايام</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.hourPrefix">
+    <Value> منذ ساعات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.minPrefix">
+    <Value> منذ دقائق</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.secPrefix">
+    <Value> منذ ثواني</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.Profile">
+    <Value>Profile</Value>
+  </LocaleResource>
+  <LocaleResource Name="PageTitle.BecomeVendor">
+    <Value>كن بائعًا</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.ShoppingCart">
+		<Value>عربة التسوق</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.ChangeProfilePhoto">
+    <Value>تغيير صورة الملف الشخصي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.Remove">
+    <Value>إزالة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.ProfileInformation">
+    <Value>معلومات الحساب</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.SavedCards">
+    <Value>Saved Cards</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.PhoneandEmail">
+    <Value>Phone and Email</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.ChangePassword">
+    <Value>تغيير كلمة المرور</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.gender">
+    <Value>الجنس</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.Birthdate">
+    <Value>تاريخ الميلاد</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.save">
+    <Value>حفظ</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.OldPassword">
+    <Value>كلمة المرور</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.profile.Birthdate.hint">
+    <Value>أدخل تاريخ ميلادك لتلقي هدية من فريق DoJoin.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.Processing">
+    <Value>يتم معالجة طلب استرداد الأموال الخاص بك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.WillBeRefunded">
+    <Value>سيتم استرداد أموالك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.Refunded">
+    <Value>تم استرداد المبلغ</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.NotIncluded">
+    <Value>لا يشمل الاسترداد</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Modal.CompleteYourProfile">
+    <Value>قم بإكمال ملف التعريف الخاص بك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.continue">
+    <Value>استمر</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.CompleteYourProfile.desc">
+    <Value>لاستخدام الخدمة المحددة، يجب عليك إكمال المعلومات التالية.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.email">
+    <Value>البريد الإلكتروني</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.city">
+    <Value>المدينة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.address">
+    <Value>العنوان</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.zip">
+    <Value>الرمز البريدي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Price">
+    <Value>السعر الإجمالي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Cart">
+    <Value>عربة التسوق</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Minutes">
+    <Value>دقائق</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.More">
+    <Value>أكثر </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.YourOrder">
+    <Value>طلباتك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Complete.Button">
+    <Value>اكتمال</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Refunds">
+    <Value>طلبات استرداد الأموال</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Title">
+    <Value>الطلبات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.NotFound.text">
+    <Value>هنا ستجد طلباتك لجميع الأنشطة المثيرة التي حجزتها.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.FindActivity.Button">
+    <Value>ابحث عن نشاطك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Title">
+    <Value>طلبات معلقة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Unpaid">
+    <Value>غير مدفوع</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Total">
+    <Value>السعر الإجمالي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.OrderNumber">
+    <Value>رقم الطلب </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Pay.Button">
+    <Value>ادفع الآن</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Ticket.Title">
+    <Value>تذاكر 7 أيام قادمة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.Title">
+    <Value>طلباتك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.TotalPrice">
+    <Value>السعر الإجمالي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.NotFound">
+    <Value>هنا ستجد طلباتك لجميع الأنشطة المثيرة التي حجزتها.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.FindActivity.Button">
+    <Value>ابحث عن نشاطك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.TaxInvoice">
+    <Value>فاتورة ضريبية</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.OrderNumber">
+    <Value>رقم الطلب </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.OrderDetail.Button">
+    <Value>شاهد جميع العناصر في طلبك </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TRN">
+    <Value>TRN</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Subtotal">
+    <Value>الإجمالي الفرعي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.OrderNumber">
+    <Value>رقم الطلب </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TotalDiscount">
+    <Value>الخصم الإجمالي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.UsePoints">
+    <Value>استخدم النقاط</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Order.TaxInvoice.TotalAmount">
+    <Value>المبلغ الإجمالي بدون VAT</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TRN.Text">
+    <Value>1234567890</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.OrderNumber">
+    <Value> رقم الطلب </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Duration">
+    <Value> المدة: </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Ticket.Button">
+    <Value> تذكرتك </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Cansel.Button">
+    <Value> إلغاء </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Review.Button">
+    <Value> اكتب مراجعة </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Refresh">
+    <Value>
+      قم بتحديث الصفحة الخاصة بك. إذا لم تتم تحديث التذكرة بعد، اتصل بالدعم.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Success.Pending">
+    <Value>
+      تم تقديم طلبك بنجاح.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Success.Placed">
+    <Value>
+      تم تقديم طلبك بنجاح.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Success.Uploaded">
+    <Value>
+      تم تحميل تذكرتك بنجاح.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.YourOrders">
+    <Value>طلباتك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TotalExcl.Vat">
+    <Value>المبلغ الإجمالي بدون VAT</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Vat">
+    <Value>VAT 5%</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TotalIncl">
+    <Value>الإجمالي شاملة VAT</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Wallet">
+    <Value>مدفوع بواسطة المحفظة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.OrderDetails">
+    <Value>تفاصيل الطلب</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.Order">
+    <Value>الطلبات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="YourOrder.Review.Button">
+    <Value> Write a Review </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Submit">
+    <Value> Submit </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.YourReview">
+    <Value> اكتب مراجعة </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.WriteReview">
+    <Value> كيف تقيم تجربتك؟ </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="YourOrder.Ticket.Button">
+    <Value> تذكرتك </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Download">
+    <Value> تنزيل</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="pagecart.empty">
+    <Value>سلة التسوق الخاصة بك فارغة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="pagecart.empty.desc">
+    <Value>
+      كل DoJoin في متناول يديك.<br /> ابدأ الانضمام...
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="pagecart.total">
+    <Value> الإجمالي ({0}):</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="tabby.Learn-more">
+    <Value>تعرف على المزيد</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="common.checkout">
+    <Value>إكمال الطلب</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="tabby.desc">
+    <Value>أو 4 دفعات بدون فوائد بقيمة {0}</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Vouchers">
+    <Value>بطاقات الهدايا، القسائم وأكواد الترويج</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="page.checkout.EnterCode">
+    <Value>أدخل الكود</Value>
+  </LocaleResource>
+  
+
+  <LocaleResource Name="common.apply">
+    <Value>تطبيق</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="page.checkout.DiscountCode">
+    <Value>كود الخصم:</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.DiscountCode.desc">
+    <Value>تم تطبيق الخصم على طلبك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.AvailablePoints">
+    <Value>النقاط المتاحة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.PointsValue">
+    <Value>قيمة النقاط</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.UsethePoints">
+    <Value>استخدم النقاط</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.UsetheWallet">
+    <Value>استخدم المحفظة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalAmount">
+    <Value>المبلغ الإجمالي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Paywith">
+    <Value>ادفع بـ</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.ApplePay">
+    <Value>Apple Pay</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Debit">
+    <Value>Debit/Credit Card</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Payin4">
+    <Value>تابي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Useanycard">
+    <Value>استخدم أي بطاقة.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Splitin4payments">
+    <Value>تمارا</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Nolatefees">
+    <Value>بدون رسوم تأخير</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.XXXX-5690">
+    <Value>XXXX-XXXX-XXXX-{0}</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Expiresin">
+    <Value>ينتهي في: {0}/{1}</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.willbeearned">
+    <Value>سيتم كسب النقاط لهذا الحجز.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.addedtoyourwalletbalance">
+    <Value>سيتم إضافتها إلى رصيد محفظتك عند استخدام هذه التذكرة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.instantcashback">
+    <Value>كاش باك فوري</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.submit">
+    <Value>اتمام الشراء والدفع</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Summary">
+    <Value>ملخص</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Discount">
+    <Value>خصم</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Subtotal">
+    <Value>الإجمالي الفرعي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalDiscount">
+    <Value>الخصم الإجمالي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalAmountExclVAT">
+    <Value>المبلغ الإجمالي بدون VAT</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.VAT">
+    <Value>VAT 5%</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalInclVAT">
+    <Value>الاجمالي شامل ضريبة VAT</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="page.checkout.ToBePaid">
+    <Value>المبلغ المطلوب دفعه</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Price">
+    <Value>السعر</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.TotalAssets">
+    <Value>تحديد الجدول الزمني</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.AvailableFunds">
+    <Value>الأموال المتاحة</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.AvailablePoints">
+    <Value>النقاط المتاحة</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.PointsValue">
+    <Value>قيمة النقاط</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.GiftCode.Title">
+    <Value>بطاقات الهدايا، القسائم وأكواد الترويج</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.GiftCode.label">
+    <Value>تطبيقها على رصيدك</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.ApplyButton">
+    <Value>تطبيقها على رصيدك</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.Terms.Title">
+    <Value>من خلال استرداد القسيمة، أنت توافق </Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.Terms.Link">
+    <Value>شروط بطاقة الهدية من DoJoin.</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.SpecialDiscount.Title">
+    <Value>خصمك الخاص</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.ExpireDate">
+    <Value>تاريخ الانتهاء:</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.CopyButton">
+    <Value>نسخ</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.Title">
+    <Value>الرصيد</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.Gift.text">
+    <Value>
+      بمجرد تطبيقه على حساب DoJoin الخاص بك، سيتم إضافة المبلغ الكامل إلى رصيد بطاقة الهدايا. رصيد بطاقة الهدية الخاص بك، بما في ذلك إعادة التحميل من أمازون، لا ينتهي ولا يمكن نقله إلى حسابات أخرى أو استخدامه لشراء بطاقات هدايا أخرى، ولا يمكن استرداده نقدًا إلا كما يُشترط طبقًا للقانون. إذا دفعت مؤخرًا جزءًا من عملية شراء باستخدام بطاقة هدية، ولم يتم شحن هذا العنصر بعد، سيتم تطبيق الأموال الجديدة المضافة إلى رصيد بطاقة الهدية على هذا الطلب بمجرد شحنه
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentSuccessfulTitle">
+    <Value>تم الدفع بنجاح!</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.payment.page.balance.Redeemed">
+    <Value>تم استبداله</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentSuccess.description">
+    <Value>تم ترتيب طلبك. سنقوم بإرسال إشعار يحتوي على تفاصيل طلبك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentSuccess.SeeOrderButton">
+    <Value>رؤية الطلب</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentFailedTitle">
+    <Value>فشل الدفع!</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentFailed.description">
+    <Value>نأسف، حدث خطأ أثناء معالجة الدفعة الخاصة بك. يرجى المحاولة مرة أخرى.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentFailed.TryAgainButton">
+    <Value>حاول مرة أخرى</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="PageTitle.Checkout">
+    <Value>إكمال الطلب</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.Title">
+    <Value>استرداد التذكرة</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.description.redemption">
+    <Value>أدخل رمز الحجز الذي قدمه العميل. لاحظ أنه إذا تم قبول العميل ، يجب استرداد التذكرة ، وإلا ستظل التذكرة قابلة للتقديم والاسترداد دائمًا.</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.reservation.placeholder.input">
+    <Value>أدخل كود الحجز</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.button.check">
+    <Value>تحقق</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.alert.ticket">
+    <Value>لم يتم تأكيد هذه التذكرة بعد</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.orderNumber.label">
+    <Value>رقم الطلب:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.reservationCode.label">
+    <Value>كود الحجز:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.packageName.label">
+    <Value>اسم الباقة:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.pickupAddress.label">
+    <Value>عنوان الاستلام:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.button.redeem">
+    <Value>تم استبداله</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.alert.warning">
+    <Value>تحذير</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.alert.warning.description">
+    <Value>الرمز غير معترف به</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.title.result.search">
+    <Value>نتائج البحث</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.title.orders">
+    <Value>الطلبات</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.createdFrom">
+    <Value>تم إنشاؤها من</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.createdTo">
+    <Value>تم إنشاؤها إلى</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.scheduleFrom">
+    <Value>الجدول الزمني إلى</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.scheduleTo">
+    <Value>حالة الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.orderNumber">
+    <Value>رقم الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.reservationCode">
+    <Value>كود الحجز</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.activity">
+    <Value>النشاط</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.clearFilters">
+    <Value>مسح المرشحات</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.export">
+    <Value>استخرج</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.table.orderNumber">
+    <Value>رقم الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.activityName">
+    <Value>اسم النشاط</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.amount">
+    <Value>المبلغ</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.unit">
+    <Value>وحدة</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.status">
+    <Value>حالة</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.creationTime">
+    <Value>وقت الإنشاء</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.scheduleTime">
+    <Value>وقت الجدول الزمني</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.table.status.success">
+    <Value>نجاح</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.status.redeemed">
+    <Value>تم استبداله</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.status.canceled">
+    <Value>تم الإلغاء</Value>
+  </LocaleResource>
+  
+<LocaleResource Name="page.wishlist.create.title">
+    <Value>إنشاء قائمة الرغبات الأولى الخاصة بك</Value>
+  </LocaleResource>  
+  
+<LocaleResource Name="page.blog">
+    <Value>مدونة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Homepage.from">
+    <Value>يبدأ من</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="common.all">
+    <Value>الكل</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="product.detail.text.outofstock">
+    <Value>غير متوفر</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Page.Order.YourReview.Tellusmore">
+    <Value>أخبرنا المزيد.</Value>
+  </LocaleResource>
+      
+  <LocaleResource Name="common.Order.Submit">
+    <Value>إرسال</Value>
+  </LocaleResource>
+   
+  <LocaleResource Name="Page.Activity.Deals.Title">
+    <Value>العروض</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.Activity.Deals.Button">
+    <Value>استبدال</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.Activity.Deals.Code">
+    <Value>الكود:</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.Activity.Deals.Discount">
+    <Value>خصم إضافي</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.Activity.Deals.Text">
+    <Value>إذا قمت باستبدال القسيمة وواصلت التسوق، سيتم تطبيق الخصم تلقائيًا على عمليتك</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="product.detail.text.date">
+    <Value>تاريخ</Value>
+  </LocaleResource>
+  <LocaleResource Name="PageTitle.Wishlist">
+    <Value>قائمة التفضيلات</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="requestToCancel.title">
+    <Value>طلب إلغاء</Value>
+  </LocaleResource>
+  <LocaleResource Name="requestToCancel.description">
+    <Value>أخبرنا بسبب إلغاء هذا النشاط الخاص بك.</Value>
+  </LocaleResource>
+  <LocaleResource Name="requestToCancel.your.feedback">
+    <Value>
+      آراؤك تهمنا.<br/> هل هناك أي شيء آخر ترغب في إخبارنا به؟
+    </Value>
+  </LocaleResource>
+  <LocaleResource Name="requestRefund.cancel.link">
+    <Value>إلغاء</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.next">
+    <Value>التالي</Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.title">
+    <Value>خيار الاسترداد</Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.question-description">
+    <Value>كيف تفضل استرداد المبلغ المدفوع عبر الإنترنت؟</Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.note.text">
+    <Value>ملاحظة: </Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.description">
+    <Value>
+      "وفقًا لشروط الاسترداد ، سيتم إعادة أي جزء من المبلغ المدفوع من خلال المحفظة أو النقاط إلى المحفظة فقط.<br />
+      أيضًا ، إذا تم استخدام رمز خصم ، فسيتم اعتبار رمز الخصم المسترد مستخدمًا."
+    </Value>
+  </LocaleResource>
+  <LocaleResource Name="requestRefund.submit.button">
+    <Value>إرسال</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="field.name">
+    <Value>اسم</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="inquiry.welcome">
+    <Value>نحن سعداء جدًا لتمكننا من تقديم الخدمات لك. أرسل استفسارك، وسنتواصل معك في أقرب وقت ممكن.</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="inquiry.hint">
+    <Value>إذا وصفت ما تحتاجه، يمكننا خدمتك بشكل أسرع وأفضل.</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="enquiry.Send">
+    <Value>إرسال استفسار</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="product.detail.text.nothanks">
+    <Value>ًلا شكرا</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="pagetitle.deals">
+    <Value>العروض</Value>
+  </LocaleResource>
+  
+  
+  <LocaleResource Name="page.wishlist.Exlopre.Text">
+    <Value>ابدأ بالتخطيط لما هو قادم: أثناء البحث ، اضغط على أيقونة القلب لحفظ أنشطتك أو الأشياء المفضلة لديك لتجربتها أو القيام بها.</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.wishlist.Exlopre.button">
+    <Value>لنستكشف</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="orderdetail.orderdetails">
+    <Value>تفاصيل الطلب</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="orderdetail.orderdetails">
+    <Value>تفاصيل الطلب</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="PageTitle.OrderNumber">
+    <Value>رقم الطلب</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="pagetitle.ticketdetails">
+    <Value>تذكرة</Value>
+  </LocaleResource>
+  <LocaleResource Name="Order.TaxInvoice.PaidBy">
+    <Value>مدفوع بواسطة البطاقة الائتمانية/الخصم</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Order.TicketDetail.RefreshText">
+    <Value>قم بتحديث تذكرتك. إذا لم يتم تحديث تذكرتك بعد ، فاتصل بالدعم</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Activity.Text.SelectAdditionalOption">
+    <Value>حدد خيار إضافي</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Ticket.Status.Success.TicketWillbBeUploadedAt">
+    <Value>سيتم تحميل التذكرة  08:30 صباحًا</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Ticket.Status.Success.TicketWillbBeUploadedIn">
+    <Value>سيتم تحميل التذكرة في </Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Ticket.Status.Success.TicketContact">
+    <Value>800 36 56 46</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Ticket.Status.Success.SeeTicket">
+    <Value>انظر التذكرة</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="OrderItem.Modal.HeyWait">
+    <Value>انتظر !!!</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="OrderItem.Modal.HeyWait.desc">
+    <Value>
+      لا يحق لك الحصول على أي استرداد لأن النشاط غير قابل للاسترداد ، يمكنك الاتصال بخدمة العملاء
+    </Value>
+  </LocaleResource>   
+  
+  <LocaleResource Name="common.ok">
+    <Value>نعم</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Page.Order.TaxInvoice">
+    <Value>فاتورة ضريبية</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="Page.ActivitiesDetails.RelatedActivities">
+    <Value>الأنشطة ذات الصلة</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts">
+    <Value>خصومات اضافية</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts.desc">
+    <Value>إذا قمت باستبدال القسيمة وواصلت التسوق، سيتم تطبيق الخصم تلقائيًا على عمليتك</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts.Redeem">
+    <Value>استبدال</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts.seeall">
+    <Value>رؤية جميع الخصومات الإضافية</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="account.login.fields.email">
+    <Value>البريد الإلكتروني</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="account.login.fields.password">
+    <Value>كلمة المرور</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="account.login.fields.rememberme">
+    <Value>تذكرنى</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="account.login.loginbutton">
+    <Value>إرسال</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="common.showall">
+    <Value>إظهار الكل</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ScheduleNotSelected">
+    <Value>لم يتم تحديد وقت الجدول</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="PageTitle.Notfound">
+    <Value>لم يتم العثور عليه</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="common.days">
+    <Value>أيام</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="common.mins">
+    <Value>دقائق</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="common.hours">
+    <Value>ساعات</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.Buyitnow">
+    <Value>شراء الآن</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.Addtocart">
+    <Value>إضافة إلى السلة</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="home.ProbleminLoading">
+    <Value>مشكلة في التحميل</Value>
+  </LocaleResource>
+      
+  <LocaleResource Name="Page.ComboDetails.SelectSchedule">
+    <Value>تحديد الجدول الزمني</Value>
+  </LocaleResource>      
+  
+  <LocaleResource Name="Page.ComboDetails.GetTicket">
+    <Value>احصل على تذكرة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.ComboDetails.ScheduleSelected">
+    <Value> <![CDATA[الجدول الزمني <strong> {0}</strong > تم اختيار. لنذهب إلى النشاط التالي..]]></Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Schedule.Available">
+    <Value>متاح</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Common.For">
+    <Value>ل</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="Common.Select">
+    <Value>تحديد</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Common.Selected">
+    <Value>مختار</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Common.addtocartsuccess">
+    <Value><![CDATA[لقد تم إضافة العنصر الخاص بك  <br/><strong><a href="/cart">إلى سلة التسوق بنجاح</a></strong>]]></Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Remove">
+    <Value>إزالة</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Sample_Seo_Image">
+    <Value>/</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.SuggestionsForYou">
+    <Value>اقتراحات لك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="tamara.desc">
+    <Value>قسمها على 4 دفعات ب {0}. بدون فوائد أو رسوم تأخير.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.changenumber">
+    <Value>تغيير الرقم</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Schedule.Left">
+    <Value>{0} متبقيًا</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.EmailUpdated">
+    <Value>تم تحديث البريد الإلكتروني. يرجى التحقق من خلال الرابط المرسل إلى عنوانك الجديد.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Unverified">
+    <Value>غير موثق</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="pagetitle.balance">
+    <Value>الرصيد</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Deals.Endsin">
+    <Value>Заканчивается на</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Package.ExtraDiscountMessage">
+    <Value><![CDATA[<strong>{0}</strong> سيتم استرداد الخصم الإضافي عند الدفع.]]></Value>
+  </LocaleResource>
+
+  <LocaleResource Name="schedule.promoted.title">
+    <Value>عرض الجداول المروجة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="scheduletime.nextday">
+    <Value>اليوم التالي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="profile.VerificationFailed">
+    <Value>فشل التحقق من البريد الإلكتروني</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Home.categories.Allcategories">
+    <Value>جميع الفئات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.CustomerPickupLocation">
+    <Value>موقع الاستلام موقعك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.PickUpFrom">
+    <Value>موقع الاستلام </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.Locations">
+    <Value>المواقع</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Requests.received.message">
+    <Value>لقد تلقينا طلبك. سيتواصل معك أحد مندوبي المبيعات لدينا قريبًا.</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Activity.RatingsAndReviews">
+    <Value>التقييمات والآراء</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Rates">
+    <Value>{0} تقييمات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews">
+    <Value>{0} تقييمات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews.Outof">
+    <Value>{0} من {1}</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews.star">
+    <Value>{0} نجمة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews.Noreviews">
+    <Value>لم يتم إضافة أي تقييمات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews.FilteredBy">
+    <Value>تصفية حسب</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews.SeeAllReviews">
+    <Value>رؤية جميع التقييمات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.Business">
+    <Value>الأعمال التجارية</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.Facilities">
+    <Value>المرافق</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Page.Activity.Enquirysubmitted">
+    <Value>تم تقديم الاستفسار</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.ActivitiesDetails.MoreDates">
+    <Value>مزيد من التواريخ</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.ActivitiesDetails.BestPrice">
+    <Value>افضل سعر</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.ActivitiesDetails.Promotion">
+    <Value>ترقية</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.ActivitiesDetails.SelectDate">
+    <Value>حدد التاريخ</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.ActivitiesDetails.Change">
+    <Value>يتغير</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="page.checkout.ServiceFee">
+    <Value>رسوم الخدمة</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Common.Free">
+    <Value>مجانًا</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="payment.splitpay">
+    <Value>قَسِّم المبلغ على دفعات</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Page.ActivitiesDetails.requirement.Extrainformation">
+    <Value>معلومات إضافية مطلوبة</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.ActivitiesDetails.requirement.LeadGuestDetails">
+    <Value>تفاصيل الشخص الرئيسي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.info.pickupaddress.creditpaid">
+    <Value>مدفوع على الائتمان</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Product.Detail.Text.MobileTicketsAccepted">
+    <Value>يمكن إظهار التذكرة من الهاتف عن الدخول</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Home.categories.categories">
+    <Value>الاقسام</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="activity.SelectYourLocation">
+    <Value>حدد موقع الاستلام الخاص بك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="activity.Searchforyourlocation">
+    <Value>إبحث عن موقعك</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="activity.Noresultsfound">
+    <Value>لا توجد نتائج</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="common.Readless">
+    <Value>اقرأ أقل</Value>
+  </LocaleResource>
+  
+  
+  <LocaleResource Name="activity.Packages">
+    <Value>الباقات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="activity.Points">
+    <Value>{0} نقطة</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Close">
+    <Value>يغلق</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Warning">
+    <Value>تحذير</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Error">
+    <Value>خطأ</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Notification">
+    <Value>إشعار</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.NotFound">
+    <Value>لا توجد إشعارات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.filter.search">
+    <Value>بحث</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.bookingdate">
+    <Value>تاريخ الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.scheduleDate">
+    <Value>تاريخ الجدولة</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.PackageName">
+    <Value>اسم الباقة</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.vendororder.PickupLocation">
+    <Value>موقع الحضور</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.vendororder.Customersdetails">
+    <Value>تفاصيل العملاء</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.vendororder.Customerphonenumber">
+    <Value>رقم هاتف العميل</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.vendororder.CopyLocation">
+    <Value>نسخ الموقع</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Common.ImageAlt">
+    <Value>التنقل إلى {0}</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="PageTitle.Deals.Description">
+    <Value>وفر ما يصل إلى 70% على الأشياء التي تحتاجها كل يوم مع تذاكر Dojoin، والتي تقدم خصومات إضافية لا تصدق.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Admin.DT.Info">
+    <Value>_START_-_END_ of _TOTAL_ أغراض</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Admin.DT.Paginate.Next">
+    <Value>التالي</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Admin.DT.Paginate.Previous">
+    <Value>سابق</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Admin.DT.EmptyTable">
+    <Value>لا توجد بيانات متاحة في الجدول</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Admin.DT.InfoEmpty">
+    <Value>لا يوجد سجلات</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Product.Detail.Text.Saved">
+    <Value>تم الحفظ</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Product.Detail.non-Refundable">
+    <Value>غير قابلة للإسترداد</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Product.Detail.Refundable">
+    <Value>قابلة للإسترداد</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Page.Activity.CancellationPolicy">
+    <Value>
+      <![CDATA[
+<li>يمكن استرداد المدفوعات عبر الإنترنت إلى الحساب المصرفي أو المحفظة، بينما لا يمكن استرداد مدفوعات المحفظة أو النقاط إلا إلى رصيد المحفظة.</li>
+<li>قد يستغرق معالجة عمليات رد الأموال المباشرة إلى حساب مصرفي ما بين 10 إلى 15 يوم عمل.</li>
+<li>سيتم تحويل المبالغ المستردة إلى رصيد المحفظة على الفور ولا يمكن استخدامها إلا في تطبيق DoJoin أو موقع الويب.</li>
+<li>لن يتم إصدار المبالغ المستردة في حالة وجود مشكلات تتعلق بجودة النشاط أو رضا العملاء عنه.</li>
+  ]]>
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.CancellationPolicy.Title">
+    <Value>سياسة الإلغاء</Value>
+  </LocaleResource>
+  
+</Language>

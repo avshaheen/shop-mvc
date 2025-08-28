@@ -1,0 +1,26 @@
+﻿@model ProductDetailsModel
+
+@using DoJoin.Core.Domain.Catalog
+@using DoJoin.Core.Domain.Vendors
+
+
+    @*SKU*@
+    @if ((!string.IsNullOrWhiteSpace(Model.Sku) || Model.ManageInventoryMethod == ManageInventoryMethod.ManageStockByAttributes) && Model.ShowSku)
+    {
+        <li class="mb-5">@T("Products.Sku"): <span id="sku-@Model.Id">@Model.Sku</span></li>
+    }
+    @*Manufacturer part number*@
+    @if ((!string.IsNullOrWhiteSpace(Model.ManufacturerPartNumber) || Model.ManageInventoryMethod == ManageInventoryMethod.ManageStockByAttributes) && Model.ShowManufacturerPartNumber)
+    {
+        <li class="mb-5">@T("Products.ManufacturerPartNumber"): <span id="mpn-@Model.Id">@Model.ManufacturerPartNumber</span></li>
+    }
+    @*GTIN*@
+    @if ((!string.IsNullOrWhiteSpace(Model.Gtin) || Model.ManageInventoryMethod == ManageInventoryMethod.ManageStockByAttributes) && Model.ShowGtin)
+    {
+        <li class="mb-5">@T("Products.GTIN"): <span id="gtin-@Model.Id">@Model.Gtin</span></li>
+    }
+    @*Vendor*@
+    @if (Model.ShowVendor)
+    {
+        <li class="mb-5">@T("Products.Vendor"): <a href="@(Url.RouteUrl<Vendor>(new { SeName = Model.VendorModel.SeName }))">@Model.VendorModel.Name</a></li>
+    }

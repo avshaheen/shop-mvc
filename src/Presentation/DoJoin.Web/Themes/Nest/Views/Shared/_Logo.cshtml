@@ -1,0 +1,8 @@
+﻿@inject ICommonModelFactory _commonModelFactory
+@{
+    var Model = await _commonModelFactory.PrepareLogoModelAsync();
+}
+
+<a class="MenuLogo" href="@Url.RouteUrl("HomePage")">
+    <img alt="@Model.StoreName" src="@Model.LogoPath">
+</a>

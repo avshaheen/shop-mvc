@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Widgets",
+  "FriendlyName": "Address Location Marker",
+  "SystemName": "Widgets.AddressLocationMarker",
+  "Version": "1.0",
+  "SupportedVersions": [ "4.80" ],
+  "Author": "DoJoin team",
+  "DisplayOrder": 2,
+  "FileName": "DoJoin.Plugin.Widgets.AddressLocationMarker.dll",
+  "Description": "pickup customer location on map"
+}

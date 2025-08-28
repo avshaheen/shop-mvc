@@ -1,0 +1,45 @@
+﻿@model CatalogProductsModel
+
+@if (!string.IsNullOrEmpty(Model.WarningMessage))
+{
+    <div class="warning">
+        @Model.WarningMessage
+    </div>
+}
+
+@if (Model.Products.Count > 0)
+{
+    <div class="@(Model.ViewMode == "list" ? "product-list mb-50" : "row product-grid")">
+        @foreach (var product in Model.Products)
+        {
+            <div class="@(Model.ViewMode == "list" ? "product-list mb-50" : "col-lg-1-5 col-md-4 col-6")">
+                @await Html.PartialAsync("_ProductBox", product)
+            </div>
+        }
+
+    </div>
+
+    var pager = Html.Pager(Model)
+        .QueryParam("pagenumber")
+        // for search page
+        .BooleanParameterName("advs")
+        .BooleanParameterName("isc")
+        .BooleanParameterName("sid")
+        .RenderEmptyParameters(true);
+
+    @if (!await pager.IsEmpty())
+    {
+        <div class="pagination-area mt-20 mb-20">
+            <nav aria-label="Page navigation example">
+                @pager
+            </nav>
+        </div>
+    }
+
+}
+else if (!string.IsNullOrEmpty(Model.NoResultMessage))
+{
+    <div class="no-result">
+        @Model.NoResultMessage
+    </div>
+}

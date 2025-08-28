@@ -1,0 +1,95 @@
+﻿
+    <input type="hidden" class="otp_id" />
+    <div class="col-md-12">
+        <div class="mb-4">@T("popup.verifycode.sent")</div>
+    </div>
+    <div class="col-md-12">
+        <div id="otp" class="verifycodebox inputs d-flex flex-row justify-content-center mt-2">
+            <input class="m-2 text-center rounded first fos-xs-26" name="chars[1]" type="number" maxlength="1" />
+            <input class="m-2 text-center rounded second fos-xs-26" name="chars[2]" type="number" maxlength="1" />
+            <input class="m-2 text-center rounded third fos-xs-26" name="chars[3]" type="number" maxlength="1" />
+            <input class="m-2 text-center rounded fourth fos-xs-26" name="chars[4]" type="number" maxlength="1" />
+            <input class="m-2 text-center rounded fifth fos-xs-26" name="chars[5]" type="number" maxlength="1" />
+            <input class="m-2 text-center rounded sixth fos-xs-26" name="chars[6]" type="number" maxlength="1" />
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="havenntreceivedsms pb-4 otp_timer_box">
+            <div>@Html.Raw(T("popup.verifycode.Havenntreceivedsms"))<a class="sendagain" href="#">@T("popup.verifycode.sendagain")</a><div class="timer"></div></div>
+        </div>
+    </div>
+
+
+    <script asp-location="Footer">
+        var $inputs = $('#otp.verifycodebox input[type="number"]');
+        var intRegex = /^\d+$/;
+
+    // Prevents user from manually entering non-digits.
+    $inputs.on("input.fromManual", function () {
+        if (!intRegex.test($(this).val())) {
+            $(this).val("");
+        }
+    });
+
+    // Prevents pasting non-digits and if value is 6 characters long will parse each character into an individual box.
+    $inputs.on("paste", function () {
+        var $this = $(this);
+        var originalValue = $this.val();
+
+        $this.val("");
+
+        $this.one("input.fromPaste", function () {
+            $currentInputBox = $(this);
+
+            var pastedValue = $currentInputBox.val();
+
+            if (intRegex.test(pastedValue)) {
+                pasteValues(pastedValue);
+            }
+            else {
+                $this.val(originalValue);
+            }
+
+            $inputs.attr("maxlength", 1);
+        });
+
+        $inputs.attr("maxlength", 6);
+    });
+
+        // Parses the individual digits into the individual boxes.
+        function pasteValues(element) {
+            var values = element.split("");
+
+            $(values).each(function (index) {
+                var $inputBox = $('#otp.verifycodebox input[name="chars[' + (index + 1) + ']"]');
+                $inputBox.val(values[index]);
+            });
+        };
+
+        document.addEventListener("DOMContentLoaded", function (event) {
+
+            function OTPInput() {
+                const inputs = document.querySelectorAll('#otp > *[class]');
+                for (let i = 0; i < inputs.length; i++) {
+                    inputs[i].addEventListener('keydown', function (event) {
+                        if (event.key === "Backspace") {
+                            inputs[i].value = '';
+                            if (i !== 0) inputs[i - 1].focus();
+                        } else {
+                            if (i === inputs.length - 1 && inputs[i].value !== '') {
+                                return true;
+                            } else if ((event.keyCode >= 48 && event.keyCode <= 57) || (event.keyCode >= 96 && event.keyCode <= 105)) {
+                                inputs[i].value = event.key;
+
+                                if (i !== inputs.length - 1) inputs[i + 1].focus();
+                                event.preventDefault();
+
+                            }
+                        }
+                    });
+                }
+            }
+            OTPInput();
+        });
+    </script>

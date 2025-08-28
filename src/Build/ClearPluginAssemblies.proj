@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Copyright>Copyright © DoJoin Solutions, Ltd</Copyright>
+    <Company>DoJoin Solutions, Ltd</Company>
+    <Authors>DoJoin Solutions, Ltd</Authors>
+    <PackageLicenseUrl>https://www.dojoinweb.com/license</PackageLicenseUrl> 
+    <PackageProjectUrl>http://www.dojoinweb.com/</PackageProjectUrl> 
+    <RepositoryUrl>https://github.com/dojoinSolutions/dojoinWeb</RepositoryUrl> 
+    <RepositoryType>Git</RepositoryType>
+
+    <OutputPath>$(MSBuildProjectDirectory)\..\Presentation\DoJoin.Web\bin\$(Configuration)</OutputPath>
+  </PropertyGroup> 
+
+  <Target Name="DoJoinClear">
+    
+    <!-- When .NET Core builds a project, it copies all referenced libraries to the output folder.
+    For plugins it creates too many unnecessary files that just take up space.
+    At the moment you can't disable this behavior. That's why we have to manually delete all unnecessary libraries from plugin output directories. -->  
+    <Exec Command='dotnet "ClearPluginAssemblies.dll" "OutputPath=$(OutputPath)|PluginPath=$(PluginPath)|SaveLocalesFolders=$(SaveLocalesFolders)"' />
+  </Target> 
+      
+</Project>

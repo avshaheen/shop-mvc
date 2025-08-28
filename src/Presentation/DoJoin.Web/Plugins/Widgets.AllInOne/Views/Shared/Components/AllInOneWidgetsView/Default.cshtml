@@ -1,0 +1,4 @@
+﻿@model List<AllInOneViewModel>
+
+@foreach (var widget in Model)
+    @(await Html.PartialAsync(widget.ViewName, widget))

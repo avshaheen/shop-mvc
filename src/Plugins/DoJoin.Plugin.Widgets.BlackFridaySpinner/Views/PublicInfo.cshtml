@@ -1,0 +1,7 @@
+﻿<script asp-location="Head">
+    if ((Number)(localStorage.campaignPrizeId) > 0) {
+        let campaignPrizeId = localStorage.campaignPrizeId;
+        localStorage.campaignPrizeId = 0;
+        location.replace(`@Url.RouteUrl("CampainPagePrize")/?id=${campaignPrizeId}`);
+    }
+</script>

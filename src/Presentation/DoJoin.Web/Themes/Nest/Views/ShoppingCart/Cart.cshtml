@@ -1,0 +1,44 @@
+﻿@model ShoppingCartModel
+@{
+    Layout = "_ShopColumnsOne";
+
+    //title
+    DoJoinHtml.AddTitleParts(T("PageTitle.ShoppingCart").Text);
+    //page class
+    DoJoinHtml.AppendPageCssClassParts("html-shopping-cart-page");
+
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/rendered/shop.min.css");
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/rendered/invoice.min.css");
+}
+
+@if (!Model.OnePageCheckoutEnabled)
+{
+    @await Component.InvokeAsync(typeof(CheckoutProgressViewComponent), new { step = CheckoutProgressStep.Cart })
+}
+
+<div class="page-header breadcrumb-wrap">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="@Url.RouteUrl("HomePage")" rel="nofollow"><i class="fi-rs-home mr-5"></i>@T("Products.Breadcrumb.Top")</a>
+            <span></span> @T("ShoppingCart")
+        </div>
+    </div>
+</div>
+
+
+<div class="container mb-80 mt-50">
+    <div class="row">
+        <div class="col-lg-8 mb-40">
+            <h1 class="heading-2 mb-10">@T("ShoppingCart")</h1>
+            @if (Model.Items.Any())
+            {
+                <div class="d-flex justify-content-between">
+                    <h6 class="text-body">There are <span class="text-brand">@Model.Items.Count()</span> products in your cart</h6>
+                </div>
+            }
+        </div>
+    </div>
+    @await Component.InvokeAsync(typeof(OrderSummaryViewComponent), new { overriddenModel = Model })
+</div>

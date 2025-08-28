@@ -1,0 +1,41 @@
+﻿@model ProductDetailsModel
+@{
+
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+    var supportRtl = await Html.ShouldUseRtlThemeAsync();
+
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/plugins/slick.css");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"/Themes/{themeName}/Content/Shop/assets/js/plugins/slick.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"/Themes/{themeName}/Content/Shop/assets/js/plugins/jquery.elevatezoom.js");
+
+}
+
+<div class="col-md-6 col-sm-12 col-xs-12 mb-md-0 mb-sm-5">
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsBeforePictures, additionalData = Model })
+    <div class="detail-gallery">
+        <span class="zoom-icon"><i class="fi-rs-search"></i></span>
+        <!-- MAIN SLIDES -->
+        <div class="product-image-slider">
+            @foreach (var picture in Model.PictureModels)
+            {
+                <figure class="border-radius-10">
+                    <img src="@picture.FullSizeImageUrl" alt="@(picture.AlternateText??Model.Name)" title="@(picture.Title??Model.Name)" />
+                </figure>
+            }
+
+        </div>
+        <!-- THUMBNAILS -->
+        <div class="slider-nav-thumbnails">
+            @foreach (var picture in Model.PictureModels)
+            {
+                <div>
+                    <img src="@picture.ThumbImageUrl" alt="@(picture.AlternateText??Model.Name)" title="@(picture.Title??Model.Name)" />
+                </div>
+            }
+        </div>
+    </div>
+    <!-- End Gallery -->
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsAfterPictures, additionalData = Model })
+
+</div>
+

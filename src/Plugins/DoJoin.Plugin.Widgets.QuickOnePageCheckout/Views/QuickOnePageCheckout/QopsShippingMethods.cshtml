@@ -1,0 +1,89 @@
+﻿<div id="shippingmethodsection" class="d-none">
+    <div class="section-title">
+        <h2 class="title">@T("checkout.shippingmethod")</h2>
+    </div>
+    <div class="method-list d-flex flex-wrap"></div>
+    <div class="message-error"></div>
+</div>
+
+<script asp-location="Footer">
+    setTimeout(
+        function () {
+            $.ajax({
+                url: "/QuickOnePageCheckout/QopcShippingMethodList",
+                type: "Post",
+                data: { __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
+                dataType: "json",
+                cache: false,
+                success: function (dataResult) {
+
+                    var shipping_methods = "";
+                    var warnings = "";
+
+                    if (dataResult.success == 1 && dataResult.item != null) {
+                        if (dataResult.item.hasOwnProperty('Warnings'))
+                            if (dataResult.item.Warnings.length > 0) {
+
+                                $.each(dataResult.item.Warnings, function (index) {
+                                    warnings += '<li>' + dataResult.item.Warnings[index] + '</li>';
+                                });
+
+                                $('#shippingmethodsection .message-error').html('<ul>' + warnings + '</ul>');
+                            }
+
+                        if (dataResult.item.ShippingMethods.length > 1) {
+                            $.each(dataResult.item.ShippingMethods, function (index) {
+                                var Selected = "";
+                                var Disabled = ""
+                                var ShippingItem = dataResult.item.ShippingMethods[index];
+
+                                if (ShippingItem.Selected) {
+                                    Selected = "checked";
+                                    Disabled = "Disabled";
+                                }
+                                //<label for="shippingoption_' + ShippingItem.Id + '" class="justify-content-between">
+                                shipping_methods += '<div data-val="' + ShippingItem.Name + '___' + ShippingItem.ShippingRateComputationMethodSystemName + '" onclick="new QOpc().SelectShippingMethod(this)" class="' + Disabled + " " + Selected + '">';
+                                shipping_methods += '<div class="method-name custom-control custom-radio"><input class="custom-control-input" id="shippingoption_' + ShippingItem.Id + '" type="radio" name="shippingoption" value="' + ShippingItem.Name + '___' + ShippingItem.ShippingRateComputationMethodSystemName + '" ' + Selected + ' />';
+                                shipping_methods += '<label for="shippingoption_' + ShippingItem.Id + '" class="font-weight-bold mb-0 ml-2 custom-control-label">' + ShippingItem.Name + "(" + ShippingItem.Fee + ")" + '</label>';
+                                shipping_methods += '</div>';
+                                shipping_methods += '<div class="method-description">' + ShippingItem.Description + '</div>';
+                                shipping_methods += '</div>';
+                            });
+
+                            $('#shippingmethodsection').removeClass("d-none");
+
+                            $('#shippingmethodsection .method-list').prepend(shipping_methods);
+                        }
+
+                    }
+                    else if (dataResult.hasOwnProperty('message')) {
+                        alert(dataResult.message);
+                    }
+                    else if (dataResult.hasOwnProperty('redirect')) {
+                        window.location.replace(dataResult.redirect);
+                    }
+                    else {
+                        $("#shippingmethodsection").parent().addClass("d-none")
+                    }
+                }
+            });
+        }, 800);
+
+
+    QOpc.prototype.SelectShippingMethod = function (attr) {
+        $.ajax({
+            url: "/QuickOnePageCheckout/QopcSelectShippingMethod",
+            type: "json",
+            data: {
+                shippingoption: $(attr).data("val"),
+                __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val()
+            },
+            cache: false,
+            success: function (dataResult) {
+                if (dataResult.hasOwnProperty('redirect')) {
+                    window.location.replace(dataResult.redirect);
+                }
+            }
+        });
+    }
+</script>

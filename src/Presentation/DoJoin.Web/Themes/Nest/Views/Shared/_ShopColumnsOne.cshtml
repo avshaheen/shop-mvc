@@ -1,0 +1,9 @@
+﻿@{
+    Layout = "_ShopRoot";
+}
+
+@await RenderSectionAsync("Breadcrumb", false)
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.MainColumnBefore })
+    @RenderBody()
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.MainColumnAfter })

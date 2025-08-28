@@ -1,0 +1,35 @@
+﻿@using DoJoin.Services.Helpers
+@using DoJoin.Web.Framework.UI
+@using DoJoin.Core
+
+@inject IThemeContext themeContext
+@inject IUserAgentHelper userAgentHelper
+
+@{
+    Layout = "";
+
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+    var supportRtl = await Html.ShouldUseRtlThemeAsync();
+}
+
+@{
+
+    <!-- layout Css-->
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/rendered/shopLayout.min.css");
+
+
+    <!-- Plugins Css-->
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/plugins/perfect-scrollbar.css");
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/plugins/animate.min.css");
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/plugins/select2.min.css");
+
+    <!-- Vendor Css-->
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/vendors/uicons-regular-straight.css");
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/vendors/bootstrap{(supportRtl ? ".rtl" : "")}.min.css");
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/vendors/normalize.css");
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/vendors/jquery-ui.min.css");
+
+    <!-- responsive Css-->
+    DoJoinHtml.AddCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/rendered/responsive.min.css");
+
+}

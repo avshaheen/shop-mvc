@@ -1,0 +1,56 @@
+﻿@model HeaderModel
+
+@if (Model.IsLogedIn)
+{
+    <div class="bg"></div>
+}
+<div class="AvatarBox">
+
+    <div class="ItemsContainer">
+        @if (Model.IsLogedIn)
+        {
+            <div class="InfoBar d-flex">
+                <div class="Img HeadItem text-start col-2">
+                    <img id="MenuAvatarBtn" src="@Model.AvatarImage" alt="Avatar" class="BtnAction" />
+                </div>
+                <div class="Fullname HeadItem text-center col-8">
+                    @{
+                        await Html.RenderPartialAsync("_InfoBox", Model);
+                    }
+                </div>
+                <div class="Notify HeadItem text-end col-2">
+                    <div class="position-relative">
+                        <a href="#" class="Link" data-bs-toggle="modal"  aria-label="@T("PageTitle.Profile")" data-bs-target="#_NotificationModalBody">
+                            <i class="Icon c-icon" data-icon="F"></i>
+                            @if (Model.NotifBubbleNumber > 0)
+                            {
+                                <div class="badge">@Model.NotifBubbleNumber</div>
+                            }
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="ProfileMobileHeader mt-3">
+                @{
+                    await Html.RenderPartialAsync("_BalanceBox", Model);
+                }
+            </div>
+            <div class="Title mt-3">@T("Menu.Profile.MyAccount")</div>
+            await Html.RenderPartialAsync("_MyAccountItems", Model);
+
+        }
+        else
+        {
+            await Html.RenderPartialAsync("_GuestMobileProfileHeader", Model);
+            <div class="mt-3">
+                @{
+                    await Html.RenderPartialAsync("_MyAccountItems", Model);
+                }
+            </div>
+        }
+
+    </div>
+</div>

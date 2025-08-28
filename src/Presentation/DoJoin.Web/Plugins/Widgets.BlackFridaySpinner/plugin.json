@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Widgets",
+  "FriendlyName": "BlackFridaySpinner",
+  "SystemName": "Widgets.BlackFridaySpinner",
+  "Version": "1.0",
+  "SupportedVersions": [ "4.80" ],
+  "Author": "dojoin team",
+  "DisplayOrder": 1,
+  "FileName": "DoJoin.Plugin.Widgets.BlackFridaySpinner.dll",
+  "Description": "This plugin provide a page with spinner for Black Friday "
+}

@@ -1,0 +1,41 @@
+﻿@model AllInOneViewModel
+@{
+    var supportRtl = (await workContext.GetWorkingLanguageAsync()).Rtl;
+    DoJoinHtml.AddCssFileParts($"~/Plugins/Widgets.AllInOne/Content/css/main-style.css");
+    //add main CSS file
+    if (supportRtl)
+    {
+        DoJoinHtml.AddCssFileParts($"~/Plugins/Widgets.AllInOne/Content/css/main-style-rtl.css");
+        DoJoinHtml.AddScriptParts(ResourceLocation.Footer, $"~/Plugins/Widgets.AllInOne/Content/js/main-js-rtl.js");
+    }
+    else
+    {
+        DoJoinHtml.AddScriptParts(ResourceLocation.Footer, $"~/Plugins/Widgets.AllInOne/Content/js/main-js.js");
+
+    }
+}
+@if (Model.ProductsList.Count() > 0)
+{
+    <section class="AllInOneImage-section my-5">
+        <div class="container-fluid custom-container">
+            <div class="row">
+                <div class="col-lg-4 p-0 info">
+                    <div class="picture">
+                        <img src="@Model.PictureModel.ImageUrl" class="img-fluid" alt="@Model.PictureModel.AlternateText" />
+                    </div>
+                    <div class="title">@Model.Title</div>
+                </div>
+                <div class="col-lg-8 py-3 products-list">
+                    <div class="owl-carousel owl-theme carousel">
+                        @foreach (var item in Model.ProductsList)
+                        {
+                            <div class="item-box">
+                                @await Html.PartialAsync("_ProductBox", item)
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}

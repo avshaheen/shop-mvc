@@ -1,0 +1,86 @@
+﻿
+<div class="h2">@T("popup.welcome")</div>
+<p class="pb-4">@T("popup.desc")</p>
+
+<form id="login-with-pass" name="login-with-pass" action="/account/login" method="post">
+    @await Html.PartialAsync("_PopUpLoginRegister", nameof(LoginWithPasswordViewComponent))
+
+    @await Html.PartialAsync("_ErrorBox")
+
+    @await Html.PartialAsync("_RecaptchaV2", nameof(LoginWithPasswordViewComponent))
+
+    <!-- Submit button -->
+    <button type="submit" data-mdb-ripple-init class="btn btn-primary btn-block mb-3" disabled>@T("popup.login")</button>
+</form>
+<p class="forget-password-link">
+    <a href="#" data-bs-toggle="modal" data-bs-target="#@nameof(ForgetPasswordViewComponent)">@T("popup.forgetpass")</a>
+</p>
+
+@await Html.PartialAsync("_PopUpLoginFooter")
+
+
+<script asp-location="Footer">
+    function @(nameof(LoginWithPasswordViewComponent))() {
+        let modal = "#@nameof(LoginWithPasswordViewComponent)";
+
+
+        $(modal + " .firstname_box").addClass("d-none");
+        $(modal + " .lastname_box").addClass("d-none");
+
+        $(modal + " .phonenumber").on("keyup", function () { checkSubmitAllow() });
+        $(modal + " .phonenumber").on("keydown", function () { checkSubmitAllow() });
+        $(modal + " .password").on("keyup", function () { checkSubmitAllow() });
+        $(modal + " .password").on("keydown", function () { checkSubmitAllow() });
+        $(modal + " .country").on("change", function () { checkSubmitAllow() });
+
+        function checkSubmitAllow() {
+            if ((!$(modal + " .phonenumber").val().trim().length) || (!$(modal + " .password").val().trim().length) || (!$(modal + " .country").val().trim().length)) {
+                $(modal + " button[type=submit]").prop("disabled", true);
+            } else {
+                $(modal + " button[type=submit]").prop("disabled", false);
+            }
+        }
+
+        $(modal + " #login-with-pass").on("submit", async function (e) {
+            e.preventDefault();
+
+            $(modal + " .error-container").removeClass("d-flex");
+            $(modal + " .error-text").html("");
+
+            // Get the URLSearchParams object
+            const params = new URLSearchParams(window.location.search.toLowerCase());
+            // Get the value of 'returnUrl'
+            const returnUrl = params.get('returnurl');
+
+            let response = await GetLoginResultAsync(modal, returnUrl ?? window.location.href);
+
+            if (!response.Success) {
+                $(modal + " .error-container").addClass("d-flex");
+                $(modal + " .error-text").html(response.Message);
+            } else {
+                //continues until redirecting
+                $(modal + " button[type=submit]").addClass("loading");
+                $(modal + " button[type=submit]").prop("disabled", true);
+            }
+            async function GetLoginResultAsync(modalelm, redirectUrl) {
+                return HandleApiAsync({
+                    Type: "POST",
+                    Url: "/account/login",
+                    LoadingElement: $(modalelm + ' button[type=submit]'),
+                    AddClassToLoadingElement: "loading",
+                    ElementToBeDisabled: $(modalelm + ' button[type=submit]'),
+                    RouteData: {
+                        "countryId": $(modalelm + " .country").val(),
+                        "phoneNumber": $(modalelm + " .phonenumber").val(),
+                        "password": $(modalelm + " .password").val(),
+                        "redirectUrl": redirectUrl,
+                        "captcha": RecaptchaV2Call(modalelm)
+                    },
+                    HandleMessages: false,
+                });
+            }
+        });
+    }
+    @(nameof(LoginWithPasswordViewComponent))();
+
+</script>

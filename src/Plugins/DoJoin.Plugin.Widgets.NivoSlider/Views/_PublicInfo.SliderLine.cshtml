@@ -1,0 +1,49 @@
+﻿@model DoJoin.Plugin.Widgets.NivoSlider.Models.PublicInfoModel
+
+@{
+    var pictureUrl = ViewData["pictureUrl"]?.ToString() ?? "";
+    var link = ViewData["link"]?.ToString() ?? "";
+    var dataTransition = ViewData["dataTransition"]?.ToString() ?? "";
+    var text = ViewData["text"]?.ToString() ?? "";
+    var alttext = ViewData["alttext"]?.ToString() ?? "";
+
+    if (!string.IsNullOrEmpty(pictureUrl))
+    {
+        if (!string.IsNullOrEmpty(link))
+        {
+            <a href="@link" aria-label="Silder">
+                <div class="single-hero-slider single-animation-wrap" style="background-image: url(@pictureUrl)">
+                    <div class="slider-content">
+                        @if (!string.IsNullOrWhiteSpace(alttext))
+                        {
+                            <h1 class="display-2 mb-40">
+                                @Html.Raw(alttext)
+                            </h1>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(text))
+                        {
+                            <p class="mb-65">@Html.Raw(text)</p>
+                        }
+                    </div>
+                </div>
+            </a>
+        }
+        else
+        {
+            <div class="single-hero-slider single-animation-wrap" style="background-image: url(@pictureUrl)">
+                <div class="slider-content">
+                    @if (!string.IsNullOrWhiteSpace(alttext))
+                    {
+                        <h1 class="display-2 mb-40">
+                            @Html.Raw(alttext)
+                        </h1>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(text))
+                    {
+                        <p class="mb-65">@Html.Raw(text)</p>
+                    }
+                </div>
+            </div>
+        }
+    }
+}

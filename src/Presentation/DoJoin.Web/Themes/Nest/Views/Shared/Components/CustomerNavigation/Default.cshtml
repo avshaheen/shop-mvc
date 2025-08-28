@@ -1,0 +1,16 @@
+﻿@model CustomerNavigationModel
+
+<div class="dashboard-menu">
+    <ul class="nav flex-column" role="tablist">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.AccountNavigationBefore, additionalData = Model })
+        @foreach (var item in Model.CustomerNavigationItems)
+        {
+            <li class="nav-item">
+                <a class="nav-link @item.ItemClass @(Model.SelectedTab == item.Tab ? "active" : "inactive")" href="@Url.RouteUrl(item.RouteName)">@(item.Title)</a>
+            </li>
+        }
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.AccountNavigationAfter, additionalData = Model })
+
+
+    </ul>
+</div>

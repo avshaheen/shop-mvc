@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Seo",
+  "FriendlyName": "Smart SiteMap",
+  "SystemName": "Widgets.SmartSitemap",
+  "Version": "1.0",
+  "SupportedVersions": [ "4.80" ],
+  "Author": "faraPayam team",
+  "DisplayOrder": 1,
+  "FileName": "DoJoin.Plugin.Seo.SmartSitemap.dll",
+  "Description": "Create a smartmap with uniq url"
+}

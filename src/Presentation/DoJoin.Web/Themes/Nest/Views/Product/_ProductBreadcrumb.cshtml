@@ -1,0 +1,43 @@
+@model ProductDetailsModel.ProductBreadcrumbModel
+
+@using DoJoin.Core.Domain.Catalog
+@using DoJoin.Core.Domain.Common
+@using DoJoin.Core.Domain.Seo
+
+@inject CommonSettings commonSettings
+@inject SeoSettings seoSettings
+
+@{
+    var breadcrumbDelimiter = commonSettings.BreadcrumbDelimiter;
+}
+
+
+@if (Model.Enabled)
+{
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductBreadcrumbBefore, additionalData = Model })
+
+    <div class="page-header breadcrumb-wrap">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="@Url.RouteUrl("HomePage")" rel="nofollow"><i class="fi-rs-home mr-5"></i>@T("Products.Breadcrumb.Top")</a>
+
+                @foreach (var category in Model.CategoryBreadcrumb)
+                {
+                    <span></span>
+                    <a href="@(Url.RouteUrl<Category>(new { SeName = category.SeName }))">@category.Name</a>
+                }
+                <span></span>@Model.ProductName
+                <span class="d-none" id="@(Url.RouteUrl<Product>(new { SeName = Model.ProductSeName }))"></span>
+            </div>
+        </div>
+        @if (seoSettings.MicrodataEnabled)
+        {
+            <script type="application/ld+json">
+                @Html.Raw(Model.JsonLd)
+            </script>
+        }
+    </div>
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductBreadcrumbAfter, additionalData = Model })
+
+}

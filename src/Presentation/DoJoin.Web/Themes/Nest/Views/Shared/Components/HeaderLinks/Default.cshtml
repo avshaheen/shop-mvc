@@ -1,0 +1,64 @@
+﻿@using DoJoin.Core.Domain.Customers
+
+@model HeaderLinksModel
+
+@inject DoJoin.Core.IWebHelper webHelper
+
+@{ 
+    var returnUrl = Context.Request.Query.TryGetValue("returnUrl", out var url) && !StringValues.IsNullOrEmpty(url)
+                ? url.ToString()
+                : webHelper.GetRawUrl(Context.Request);
+}
+
+<a href="#" aria-label="@T("PageTitle.Account")">
+    <img class="svgInject" alt="icon-user" src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-user.svg">
+</a>
+
+<a href="@Url.RouteUrl("CustomerInfo")" aria-label="@T("PageTitle.Account")"><span class="lable ml-0">@T("PageTitle.Profile")</span></a>
+
+<div class="cart-dropdown-wrap cart-dropdown-hm2 account-dropdown">
+    <ul>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksBefore, additionalData = Model })
+        @if (Model.IsAuthenticated)
+        {
+            <li><a href="@Url.RouteUrl("CustomerOrders")"><i class="fi-rs-shopping-bag mr-10"></i>@T("Account.CustomerOrders")</a></li>
+            @*<li><a href="@Url.RouteUrl("CustomerAddresses")"><i class="fi-rs-marker mr-10"></i>@T("Account.CustomerAddresses")</a></li>*@
+            <li><a href="@Url.RouteUrl("Logout", new { returnUrl=Url.RouteUrl("HomePage")})"><i class="fi fi-rs-sign-out mr-10"></i>@T("Account.Logout")</a></li>
+        }
+        else
+        {
+
+            @if (Model.RegistrationType != UserRegistrationType.Disabled)
+            {
+                <li><a href="@*@Url.RouteUrl("Login", new { returnUrl, popup = nameof(SignUpViewComponent) })*@" class="ico-register"><i class="fi fi-rs-user mr-10"></i>@T("Account.Register")</a></li>
+            }
+            <li><a href="@*@Url.RouteUrl("Login",  new { returnUrl, popup = nameof(LoginWithPasswordViewComponent) })*@" class="ico-login"><i class="fi fi-rs-user mr-10"></i>@T("Account.Login")</a></li>
+        }
+
+        @if (Model.WishlistEnabled)
+        {
+            <li>
+                <a href="@Url.RouteUrl("ShopWishList")">
+                    <i class="fi fi-rs-heart mr-10"></i>
+                    <span class="wishlist-label">@T("Wishlist")</span>
+                    <span class="wishlist-qty">@T("Wishlist.HeaderQuantity", Model.WishlistItems)</span>
+                </a>
+            </li>
+        }
+        @* <li><a href="page-account.html"><i class="fi fi-rs-settings-sliders mr-10"></i>Setting</a></li> *@
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksAfter, additionalData = Model })
+    </ul>
+    @if (Model.AllowPrivateMessages && !string.IsNullOrEmpty(Model.AlertMessage))
+    {
+        //new private message notification
+        <script asp-location="Footer">
+            $(function() {
+                displayPopupNotification('@Html.Raw(JavaScriptEncoder.Default.Encode(Model.AlertMessage))', 'success', false);
+            });
+        </script>
+    }
+    <script asp-location="Footer">
+        var QTYWishlist = $(".wishlist-qty").text().replace(/[()]/g, '');
+        $(".header-action-2 .pro-count.qty-wishlist").text(QTYWishlist);
+    </script>
+</div>

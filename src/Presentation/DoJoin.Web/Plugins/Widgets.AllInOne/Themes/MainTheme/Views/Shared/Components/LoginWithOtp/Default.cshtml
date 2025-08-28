@@ -1,0 +1,100 @@
+﻿<div class="h2">@T("popup.welcome")</div>
+<p class="pb-4">@T("popup.desc")</p>
+
+<form id="Login-With-Otp-Form" name="Login-With-Otp-Form"  action="/account/RequestLoginCode" method="post" autocomplete="off">
+
+    @await Html.PartialAsync("_PopUpLoginRegister", nameof(LoginWithOtpViewComponent))
+
+    @await Html.PartialAsync("_ErrorBox")
+
+    @await Html.PartialAsync("_RecaptchaV2", nameof(LoginWithOtpViewComponent))
+
+    <!-- Submit button -->
+    <button type="submit" data-mdb-ripple-init class="btn btn-primary btn-block mb-3" disabled>@T("popup.verifycode.continue")</button>
+  </form>
+
+    <p class="agreement">@Html.Raw(string.Format(T("popup.agreement").Text, $"<a href='{@Url.RouteTopicUrl("conditionsofuse")}'>{T("popup.termsoftervices").Text}</a>", $"<a href='{@Url.RouteTopicUrl("privacypolicy")}'>{T("popup.privacypolicy").Text}</a>"))</p>
+
+    <div class="or-sign"><span>@T("popup.or")</span></div>
+
+    <button data-bs-toggle="modal" data-bs-target="#@nameof(LoginWithPasswordViewComponent)" class="change-login light-btn">@T("popup.loginwithpassword")</button>
+
+    <p class="have-not-account text-center">
+        @T("popup.signup.question")<a href="#" data-bs-toggle="modal" class="signup" aria-label="@T("popup.signup")" data-bs-target="#@nameof(SignUpViewComponent)">@T("popup.signup")</a>
+    </p>
+
+
+    <script asp-location="Footer">
+    function @(nameof(LoginWithOtpViewComponent))(){
+        let modal = "#@nameof(LoginWithOtpViewComponent)";
+
+        $(modal + " .password_box").hide();
+        $(modal + " .firstname_box").hide();
+        $(modal + " .lastname_box").hide();
+
+        $(modal + " .phonenumber").on("keyup", function () { checkSubmitAllow() });
+        $(modal + " .phonenumber").on("keydown", function () { checkSubmitAllow() });
+        $(modal + " .country").on("change", function () { checkSubmitAllow() });
+
+
+
+        function checkSubmitAllow() {
+            if ((!$(modal + " .phonenumber").val().trim().length)) {
+                $(modal + " button[type=submit]").prop("disabled", true);
+            } else {
+                $(modal + " button[type=submit]").prop("disabled", false);
+            }
+        }
+
+        $(modal + " #Login-With-Otp-Form").on("submit", async function (e) {
+            e.preventDefault();
+
+            $(modal + " .error-container").removeClass("d-flex");
+            $(modal + " .error-text").html("");
+
+            let response = await RequestLoginCodeAsync();
+            if (!response.Success) {
+                $(modal + " .error-container").addClass("d-flex");
+                $(modal + " .error-text").html(response.Message);
+            } else {
+                $('.modal').modal("hide");
+                $('#@nameof(LoginWithOtpVerifyCodeViewComponent) .error-container').removeClass("d-flex");
+                $('#@nameof(LoginWithOtpVerifyCodeViewComponent) .error-text').html("");
+                ResetOtpVerifyModal("#@nameof(LoginWithOtpVerifyCodeViewComponent)")
+                $('#@nameof(LoginWithOtpVerifyCodeViewComponent)').modal('show');
+                $('#@nameof(LoginWithOtpVerifyCodeViewComponent) .phonenumber').html("+" + $(modal + " .countrycode ").val() + $(modal + " .phonenumber").val());
+                otp.InitialTimer('#@nameof(LoginWithOtpVerifyCodeViewComponent) .otp_timer_box', response.Result.NextSendAgainTime);
+                $('#@nameof(LoginWithOtpVerifyCodeViewComponent) .otp_id').val(response.Result.Id);
+
+            }
+
+        });
+
+        async function RequestLoginCodeAsync() {
+            $(modal + ' button[type=submit]').prop("disabled", true);
+
+            // Get the URLSearchParams object
+            const params = new URLSearchParams(window.location.search.toLowerCase());
+            // Get the value of 'returnUrl'
+            const returnUrl = params.get('returnurl');
+
+            return HandleApiAsync({
+                Type: "POST",
+                Url: "/account/RequestLoginCode",
+                LoadingElement: $(modal + ' button[type=submit]'),
+                AddClassToLoadingElement: "loading",
+                ElementToBeDisabled: $(modal + ' button[type=submit]'),
+                RouteData: {
+                    "countryId": $(modal + " .country").val(),
+                    "phoneNumber": $(modal + " .phonenumber").val(),
+                    "captcha": RecaptchaV2Call(modal),
+                    "redirectUrl": returnUrl ?? window.location.href
+                },
+                HandleMessages: false,
+            });
+        }
+
+    }
+
+    @(nameof(LoginWithOtpViewComponent))();
+    </script>

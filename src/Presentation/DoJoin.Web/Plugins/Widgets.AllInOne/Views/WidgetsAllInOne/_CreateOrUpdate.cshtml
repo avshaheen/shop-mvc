@@ -1,0 +1,24 @@
+﻿@model AllInOneModel
+
+@{
+    const string hidetabinfoBlockName = "AllInOnePage.HideTabInfoBlock";
+    var hidetabinfoBlock = await genericAttributeService.GetAttributeAsync<bool>(await workContext.GetCurrentCustomerAsync(), hidetabinfoBlockName);
+
+    const string hideTabCssScriptsName = "AllInOnePage.HideTabCssScriptBlock";
+    var hideTabCssScripts = await genericAttributeService.GetAttributeAsync<bool>(await workContext.GetCurrentCustomerAsync(), hideTabCssScriptsName, defaultValue: true);
+}
+
+<div asp-validation-summary="All"></div>
+<input asp-for="Id" type="hidden" />
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <doJoin-cards id="AllInOne-tabs">
+                <doJoin-card asp-name="tab-info" asp-icon="fas fa-info" asp-title="@T("Plugins.Widgets.AllInOne.Info")" asp-hide-block-attribute-name="@hidetabinfoBlockName" asp-hide="@hidetabinfoBlock" asp-advanced="false">@await Html.PartialAsync("_CreateOrUpdate.Info", Model)</doJoin-card>
+            </doJoin-cards>
+        </div>
+    </div>
+</section>
+
+

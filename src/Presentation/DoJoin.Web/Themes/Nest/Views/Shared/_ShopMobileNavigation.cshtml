@@ -1,0 +1,69 @@
+﻿@{
+    var currectStore = _storeContext.GetCurrentStore();
+}
+@using DoJoin.Core.Domain.Customers
+@inject DoJoin.Core.IWebHelper webHelper
+@inject DoJoin.Web.Factories.ICommonModelFactory _commonModelFactory
+@{
+    var Model = await _commonModelFactory.PrepareHeaderLinksModelAsync();
+    var returnUrl = Context.Request.Query.TryGetValue("returnUrl", out var url) && !StringValues.IsNullOrEmpty(url)
+                    ? url.ToString()
+                    : webHelper.GetRawUrl(Context.Request);
+
+}
+
+<div class="mobile-header-active mobile-header-wrapper-style">
+    <div class="mobile-header-wrapper-inner">
+        <div class="mobile-header-top">
+            <div class="mobile-header-logo">
+                @await Html.PartialAsync("_Logo")
+            </div>
+            <div class="mobile-menu-close close-style-wrap close-style-position-inherit">
+                <button class="close-style search-close">
+                    <i class="icon-top"></i>
+                    <i class="icon-bottom"></i>
+                </button>
+            </div>
+        </div>
+        <div class="mobile-header-content-area">
+            <div class="mobile-search search-style-3 mobile-header-border">
+                @await Html.PartialAsync("_ShopSearchBox")
+            </div>
+
+            @await Html.PartialAsync("_ShopMobileTopMenu")
+
+            <div class="mobile-header-info-wrap">
+                <div class="single-mobile-header-info">
+                    @if (Model.IsAuthenticated)
+                    {
+                        <a href="@Url.RouteUrl("CustomerOrders")"><i class="fi-rs-shopping-bag mr-10"></i>@T("Account.CustomerOrders")</a>
+                       @*<a href="@Url.RouteUrl("CustomerAddresses")"><i class="fi-rs-marker mr-10"></i>@T("Account.CustomerAddresses")</a>*@
+                        <a href="@Url.RouteUrl("Logout",new { returnUrl })"><i class="fi fi-rs-sign-out mr-10"></i>@T("Account.Logout")</a>
+                    }
+                    else
+                    {
+
+                        @if (Model.RegistrationType != UserRegistrationType.Disabled)
+                        {
+                            <a href="@*@Url.RouteUrl("Login", new { returnUrl, popup = nameof(SignUpViewComponent) })*@" class="ico-register"><i class="fi fi-rs-user mr-10"></i>@T("Account.Register")</a>
+                        }
+                        <a href="@*@Url.RouteUrl("Login",  new { returnUrl, popup = nameof(LoginWithPasswordViewComponent) })*@" class="ico-login"><i class="fi fi-rs-user mr-10"></i>@T("Account.Login")</a>
+                    }
+                </div>
+            </div>
+
+            <div class="mobile-header-info-wrap">
+                <div class="single-mobile-header-info">
+                    @await Html.PartialAsync("_ShopContactBox")
+                </div>
+            </div>
+
+
+            <div class="mobile-social-icon mb-50">
+                <h6 class="mb-15">@T("Footer.FollowUs")</h6>
+                @await Component.InvokeAsync(typeof(SocialButtonsViewComponent))
+            </div>
+            <div class="site-copyright"> @T("Content.CopyrightNotice", DateTime.Now.Year, currectStore.Name)</div>
+        </div>
+    </div>
+</div>

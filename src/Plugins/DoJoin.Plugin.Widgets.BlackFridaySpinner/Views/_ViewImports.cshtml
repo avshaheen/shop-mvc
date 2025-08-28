@@ -1,0 +1,17 @@
+﻿@using DoJoin.Web.Framework.Themes
+@using DoJoin.Services.Helpers
+
+@inherits DoJoin.Web.Framework.Mvc.Razor.DoJoinRazorPage<TModel>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, DoJoin.Web.Framework
+@inject IDoJoinHtmlHelper DoJoinHtml
+@inject IThemeContext themeContext
+@inject IUserAgentHelper userAgentHelper
+
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using DoJoin.Web.Areas.Admin.Components
+@using DoJoin.Web.Framework.UI
+@using DoJoin.Web.Framework.Extensions
+@using System.Text.Encodings.Web
+@using DoJoin.Web.Extensions
+@using DoJoin.Web.Components

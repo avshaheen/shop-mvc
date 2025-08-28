@@ -1,0 +1,87 @@
+﻿@model ProductDetailsModel.ProductPriceModel
+
+@using DoJoin.Core
+@using DoJoin.Core.Domain.Tax
+
+@inject IWorkContext workContext
+@inject DoJoin.Services.Catalog.IProductService _productService
+@*<div class="product-price primary-color float-left">
+        <span class="current-price text-brand">$38</span>
+        <span>
+            <span class="save-price font-md color3 ml-15">26% Off</span>
+            <span class="old-price font-md ml-15">$52</span>
+        </span>
+    </div>*@
+
+
+@if (!Model.CustomerEntersPrice)
+{
+    <div class="clearfix product-price-cover">
+        <div class="product-price primary-color float-left">
+            @if (Model.CallForPrice)
+            {
+                @*call for price*@
+                <span class="current-price text-brand">@T("Products.CallForPrice")</span>
+            }
+            else
+            {
+                if (Model.IsRental)
+                {
+                    <div class="rental-price">
+                        <span>@T("Products.Price.RentalPrice"):</span>
+                        <span>@Model.RentalPrice</span>
+                    </div>
+                }
+
+
+                @if (string.IsNullOrWhiteSpace(Model.PriceWithDiscount))
+                {
+                    @*render price*@
+                    <span class="current-price text-brand price-value-@(Model.ProductId)" id="price-value-@(Model.ProductId)">@Html.Raw(Model.Price)</span>
+
+                    if (!string.IsNullOrWhiteSpace(Model.OldPrice))
+                    {
+                        @*old price*@
+                        <span>
+                            <span class="old-price font-md ml-15">@Html.Raw(Model.OldPrice)</span>
+                        </span>
+                    }
+                }
+                else
+                {
+                    var product = await _productService.GetProductByIdAsync(Model.ProductId);
+                    decimal discountPercent = 0;
+                    if (Model.PriceWithDiscountValue.HasValue)
+                        if (product.Price > 0 && Model.PriceWithDiscountValue.Value > 0)
+                            discountPercent = ((product.Price - Model.PriceWithDiscountValue.Value) / product.Price) * 100;
+
+                    @*render price*@
+                    <span class="current-price text-brand price-value-@(Model.ProductId)">@Html.Raw(Model.Price)</span>
+                    <span>
+                        <span class="save-price font-md color3 ml-15">@string.Format("{0}% Off", @Math.Round(discountPercent, 0))</span>
+                        <span class="old-price font-md ml-15">@Html.Raw(Model.PriceWithDiscount)</span>
+                    </span>
+
+
+                }
+
+
+                if (!string.IsNullOrEmpty(Model.BasePricePAngV))
+                {
+                    <div class="base-price-pangv" id="base-price-pangv-@Model.ProductId">
+                        @Model.BasePricePAngV
+                    </div>
+                }
+                if (Model.DisplayTaxShippingInfo)
+                {
+                    var inclTax = await workContext.GetTaxDisplayTypeAsync() == TaxDisplayType.IncludingTax;
+                    //tax info is already included in the price (incl/excl tax). that's why we display only shipping info here
+                    //of course, you can modify appropriate locales to include VAT info there
+                    <div class="tax-shipping-info">
+                        @T(inclTax ? "Products.Price.TaxShipping.InclTax" : "Products.Price.TaxShipping.ExclTax", Url.RouteTopicUrl("shippinginfo"))
+                    </div>
+                }
+            }
+        </div>
+    </div>
+}

@@ -1,0 +1,270 @@
+﻿@model ProductDetailsModel
+
+@using DoJoin.Core
+@using DoJoin.Core.Domain.Catalog
+@using DoJoin.Core.Domain.Seo
+@using DoJoin.Services.Html
+
+@inject IHtmlFormatter htmlFormatter
+@inject IWebHelper webHelper
+@inject SeoSettings seoSettings
+
+@{
+    Layout = "_ShopColumnsOne";
+
+    //title
+    DoJoinHtml.AddTitleParts(!string.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Name);
+    //meta
+    DoJoinHtml.AddMetaDescriptionParts(Model.MetaDescription);
+    DoJoinHtml.AddMetaKeywordParts(Model.MetaKeywords);
+    //page class
+    DoJoinHtml.AppendPageCssClassParts("html-product-details-page");
+
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+    var supportRtl = await Html.ShouldUseRtlThemeAsync();
+
+    //canonical URL
+    if (seoSettings.CanonicalUrlsEnabled)
+    {
+        var productUrl = Url.RouteUrl<Product>(new { SeName = Model.SeName }, webHelper.GetCurrentRequestProtocol()).ToLowerInvariant();
+        DoJoinHtml.AddCanonicalUrlParts(productUrl, seoSettings.QueryStringInCanonicalUrlsEnabled);
+    }
+
+    //open graph META tags
+    if (seoSettings.OpenGraphMetaTags)
+    {
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"og:type\" content=\"product\" />");
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"og:title\" content=\"" + Html.Encode(Model.Name) + "\" />");
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"og:description\" content=\"" + Html.Encode(htmlFormatter.StripTags(Model.MetaDescription)) + "\" />");
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"og:image\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"og:image:url\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"og:url\" content=\"" + webHelper.GetThisPageUrl(false) + "\" />");
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"og:site_name\" content=\"" + Html.Encode(Model.CurrentStoreName) + "\" />");
+    }
+
+    //Twitter META tags
+    if (seoSettings.TwitterMetaTags)
+    {
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"twitter:card\" content=\"summary\" />");
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"twitter:site\" content=\"" + Html.Encode(Model.CurrentStoreName) + "\" />");
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"twitter:title\" content=\"" + Html.Encode(Model.Name) + "\" />");
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"twitter:description\" content=\"" + Html.Encode(htmlFormatter.StripTags(Model.MetaDescription)) + "\" />");
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"twitter:image\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+        DoJoinHtml.AddHeadCustomParts("<meta property=\"twitter:url\" content=\"" + webHelper.GetThisPageUrl(false) + "\" />");
+    }
+
+    DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/rendered/shop.css");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"/Themes/{themeName}/Content/Shop/assets/js/rendered/product.min.js");
+}
+<!--product breadcrumb-->
+@section Breadcrumb
+{
+    @await Html.PartialAsync("_ProductBreadcrumb", Model.Breadcrumb)
+}
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsAfterBreadcrumb, additionalData = Model })
+
+<div class="container mb-30">
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsTop, additionalData = Model })
+
+    <div class="row">
+        <div class="col-xl-10 col-lg-12 m-auto">
+            <form asp-route="Product" asp-route-sename="@Model.SeName" method="post" id="product-details-form">
+                @if (seoSettings.MicrodataEnabled)
+                {
+                    <script type="application/ld+json">
+                    @Html.Raw(Model.JsonLd)
+                    </script>
+                }
+                <div class="product-detail accordion-detail" data-productid="@Model.Id">
+                    <div class="row mb-50 mt-30 product-essential">
+                        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsEssentialTop, additionalData = Model })
+                        <!--product pictures-->
+                        @await Html.PartialAsync("_ProductDetailsPictures", Model)
+                        <!--product videos-->
+                        @await Html.PartialAsync("_ProductDetailsVideos", Model)
+
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            <div class="detail-info pr-30 pl-30">
+                                @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsOverviewTop, additionalData = Model })
+
+                                @await Html.PartialAsync("_Discontinued", Model)
+                                <h2 class="title-detail">@Model.Name</h2>
+
+                                <!--product reviews-->
+                                @await Html.PartialAsync("_ProductReviewOverview", Model.ProductReviewOverview)
+
+                                @{
+                                    var dataDictPrice = new ViewDataDictionary(ViewData);
+                                    dataDictPrice.TemplateInfo.HtmlFieldPrefix = $"price_{Model.Id}";
+                                    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductPriceTop, additionalData = Model })
+                                    @await Html.PartialAsync("_ProductPrice", Model.ProductPrice, dataDictPrice)
+                                    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductPriceBottom, additionalData = Model })
+                                }
+
+
+                                @if (!string.IsNullOrEmpty(Model.ShortDescription))
+                                {<div class="short-desc mb-30">
+                                        <p class="font-lg">
+                                            @Html.Raw(Model.ShortDescription)
+                                        </p>
+                                    </div>
+
+                                }
+
+                                <!--manufacturers-->
+                                @await Html.PartialAsync("_ProductManufacturers", Model.ProductManufacturers)
+
+                                <!--sample download-->
+                                @await Html.PartialAsync("_DownloadSample", Model)
+
+
+                                <!--attributes-->
+                                @{
+                                    var dataDictAttributes = new ViewDataDictionary(ViewData);
+                                    dataDictAttributes.TemplateInfo.HtmlFieldPrefix = $"attributes_{Model.Id}";
+                                    @await Html.PartialAsync("_ProductAttributes", Model, dataDictAttributes)
+                                }
+                                <!--gift card-->
+                                @{
+                                    var dataDictGiftCard = new ViewDataDictionary(ViewData);
+                                    dataDictGiftCard.TemplateInfo.HtmlFieldPrefix = $"giftcard_{Model.Id}";
+                                    @await Html.PartialAsync("_GiftCardInfo", Model.GiftCard, dataDictGiftCard)
+                                }
+                                <!--rental info-->
+                                @{
+                                    var dataDictRental = new ViewDataDictionary(ViewData);
+                                    dataDictRental.TemplateInfo.HtmlFieldPrefix = $"rental_{Model.Id}";
+                                    @await Html.PartialAsync("_RentalInfo", Model, dataDictRental)
+                                }
+
+                                <!--delivery-->
+                                @await Html.PartialAsync("_DeliveryInfo", Model)
+
+                                <div class="detail-extralink mb-50">
+                                    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsInsideOverviewButtonsBefore, additionalData = Model })
+
+                                    <!--price & add to cart & estimate shipping-->
+                                    @{
+
+                                        @await Html.PartialAsync("_ProductTierPrices", Model.TierPrices)
+
+                                        var dataDictAddToCart = new ViewDataDictionary(ViewData);
+                                        dataDictAddToCart.TemplateInfo.HtmlFieldPrefix = $"addtocart_{Model.Id}";
+                                        @await Html.PartialAsync("_AddToCart", Model.AddToCart, dataDictAddToCart)
+
+                                        <div class="product-extra-link2">
+                                            @{
+                                                var dataDictAddToWishlist = new ViewDataDictionary(ViewData);
+                                                dataDictAddToWishlist.TemplateInfo.HtmlFieldPrefix = $"addtocart_{Model.Id}";
+                                                @await Html.PartialAsync("_AddToWishlist", Model.AddToCart, dataDictAddToWishlist)
+                                            }
+
+                                            @await Html.PartialAsync("_CompareProductsButton", Model)
+
+                                        </div>
+
+                                        @*@await Html.PartialAsync("_ProductEstimateShipping", Model.ProductEstimateShipping)*@
+                                    }
+                                    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsInsideOverviewButtonsAfter, additionalData = Model })
+
+                                </div>
+
+                                @await Html.PartialAsync("_ProductEmailAFriendButton", Model)
+
+                                <div class="font-xs">
+                                    <ul class="mr-50 float-start">
+                                        <!--SKU, MAN, GTIN, vendor-->
+                                        @await Html.PartialAsync("_SKU_Man_GTIN_Ven", Model)
+
+                                    </ul>
+                                    <ul class="float-start">
+                                        <!--availability-->
+                                        @await Html.PartialAsync("_Availability", Model)
+                                        @await Html.PartialAsync("_ProductTags", Model.ProductTags)
+                                    </ul>
+                                </div>
+                                @await Html.PartialAsync("_ShareButton", Model)
+
+                                @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsOverviewBottom, additionalData = Model })
+
+
+                            </div>
+                            <!-- Detail Info -->
+                        </div>
+
+                        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsEssentialBottom, additionalData = Model })
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.FullDescription) ||
+                 (Model.ProductReviewOverview.AllowCustomerReviews) ||
+                 (Model.ProductSpecificationModel.Groups.Any() && !string.IsNullOrWhiteSpace(Model.ProductSpecificationModel.Groups.FirstOrDefault().Name)))
+                    {
+                        <div class="product-info">
+                            <div class="tab-style3">
+                                <ul class="nav nav-tabs text-uppercase">
+                                    @if (!string.IsNullOrEmpty(Model.FullDescription))
+                                    {
+                                        <li class="nav-item">
+                                            <a class="nav-link active" id="Description-tab" data-bs-toggle="tab" href="#Description">@T("Products.Compare.FullDescription")</a>
+                                        </li>
+                                    }
+                                    @if (Model.ProductSpecificationModel.Groups.Any())
+                                        @if (!string.IsNullOrWhiteSpace(Model.ProductSpecificationModel.Groups.FirstOrDefault().Name))
+
+                                        {
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="Additional-info-tab" data-bs-toggle="tab" href="#Additional-info">@T("Products.Specs")</a>
+                                            </li>
+                                        }
+                                        @if (Model.ProductReviewOverview.AllowCustomerReviews)
+                                        {
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="Reviews-tab" data-bs-toggle="tab" href="#Reviews">@T("Reviews")</a>
+                                            </li>
+                                        }
+                                    </ul>
+                                    <div class="tab-content shop_info_tab entry-main-content">
+                                        @if (!string.IsNullOrEmpty(Model.FullDescription))
+                                        {
+                                            <div class="tab-pane fade show active" id="Description">
+                                                @Html.Raw(Model.FullDescription)
+                                            </div>
+                                        }
+
+                                        @if (Model.ProductSpecificationModel.Groups.Any())
+                                            @if (!string.IsNullOrWhiteSpace(Model.ProductSpecificationModel.Groups.FirstOrDefault().Name))
+                                            {
+                                                <div class="tab-pane fade" id="Additional-info">
+                                                    @await Html.PartialAsync("_ProductSpecifications", Model.ProductSpecificationModel)
+                                                </div>
+                                            }
+                                            <!--product reviews-->
+                                            @if (Model.ProductReviewOverview.AllowCustomerReviews)
+                                            {
+                                                <div class="tab-pane fade" id="Reviews">
+                                                    @await Html.PartialAsync("_ProductReviews", Model.ProductReviews)
+                                                </div>
+
+                                            }
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            }
+
+                    @await Component.InvokeAsync(typeof(RelatedProductsViewComponent), new { productId = Model.Id })
+
+                    @await Component.InvokeAsync(typeof(ProductsAlsoPurchasedViewComponent), new { productId = Model.Id })
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsBottom, additionalData = Model })
+
+</div>
+
+
+
+

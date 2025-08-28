@@ -1,0 +1,111 @@
+﻿@model DiscountBoxModel
+
+@if (Model.Display)
+{
+    <div class="coupon-box card">
+        <div class="card-header position-relative">
+            <h6 class="font-weight-bold text-secondary m-0">@T("ShoppingCart.DiscountCouponCode")</h6>
+        </div>
+        <div class="card-body">
+            <div class="hint">
+                @T("ShoppingCart.DiscountCouponCode.Tooltip")
+            </div>
+
+            <div class="coupon-code d-md-flex mt-3 text-right">
+                <input id="discountcouponcode" name="discountcouponcode" type="text" class="discount-coupon-code form-control flex-grow-1 mr-2" />
+                <input onclick="ApplyDiscountCoupon()" type="submit" name="applydiscountcouponcode" value="@T(" ShoppingCart.DiscountCouponCode.Button")" class="btn btn-code button-2 secondary-btn apply-discount-coupon-code-button" />
+            </div>
+
+
+            <div id="discount-message" class="@(Model.IsApplied ? " msg message-success text-success" : "msg message-failure text-danger" )"></div>
+            @foreach (var message in Model.Messages)
+            {
+                <div class="@(Model.IsApplied ? " msg message-success text-success" : "msg message-failure text-danger" )">
+                    @message
+                </div>
+            }
+
+
+            @foreach (var discount in Model.AppliedDiscountsWithCodes)
+            {
+                <div class="current-code">
+                    <span id="discount-currentCode" class="applied-discount-code">@string.Format(T("ShoppingCart.DiscountCouponCode.CurrentCode").Text, discount.CouponCode)</span>
+                    <a class="removediscountcouponcode" href="javascript:void(0)" name="removediscountcouponcode" data-id="@discount.Id">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <script asp-location="Footer">
+    $(".removediscountcouponcode").on("click",function() {
+        RemoveDiscountCoupon();
+    });
+
+    function RemoveDiscountCoupon() {
+        $.ajax({
+            url: "/QuickOnePageCheckout/QopcRemoveDiscountCoupon",
+            type: "Post",
+            data: { __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
+            dataType: "json",
+            contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+            cache: false,
+            success: function (dataResult) {
+                if (dataResult.hasOwnProperty('redirect')) {
+                    window.location.replace(dataResult.redirect);
+                }
+                else {
+                    alert(dataResult.message);
+                }
+            }
+        });
+    }
+
+    function ApplyDiscountCoupon() {
+        var formdata = "&__RequestVerificationToken=" + $('input[name=__RequestVerificationToken]').val() + "&discountcouponcode=" + $("#discountcouponcode").val();
+
+        $.ajax({
+            url: "/QuickOnePageCheckout/QopcApplyDiscountCoupon",
+            type: "POST",
+            dataType: 'json',
+            contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+            data: formdata,
+            cache: false,
+            success: function (dataResult) {
+                if (dataResult.success == 1) {
+
+                    if (dataResult.message.CurrentCode && dataResult.message.CurrentCode.length > 0) {
+                        $("#discount-currentCode").show();
+                        $("#discount-currentCode").html("@T("ShoppingCart.DiscountCouponCode.CurrentCode").Text".f(dataResult.CurrentCode));
+                    }
+                    if (dataResult.message.Messages && dataResult.message.Messages.length > 0) {
+                        //  console.log(dataResult.message.Message);
+
+                        $("#discount-message").html("");
+                        dataResult.message.Messages.forEach((message) => {
+                            $("#discount-message").show();
+                            $("#discount-message").append(message);
+                        });
+
+
+                        if (dataResult.message.IsApplied) {
+                            $("#discount-message").removeClass("msg message-failure text-danger");
+                            $("#discount-message").addClass("msg message-success text-success");
+                            window.location.reload();
+                        }
+                        else {
+                            $("#discount-message").removeClass("msg message-success text-success");
+                            $("#discount-message").addClass("msg message-failure text-danger")
+                        }
+                    }
+                }
+                else {
+                    alert(dataResult.message.Messages);
+                }
+            }
+        });
+    }
+    </script>
+}

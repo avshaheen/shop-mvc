@@ -1,0 +1,23 @@
+﻿<div class="SideButtons">
+    <div class="Link">
+        <a href="@store.WhatsAppLink" title="whatsapp">
+            <img src="~/images/uploaded/Menu/WhatsappFill.svg" alt="@T("MobileMenu.DoJoinwhatsappsupport")" />
+        </a>
+    </div>
+    <div class="Link Deals">
+        <a href="@Url.RouteUrl("deals")">
+            <div class="position-relative">
+                <div class="deals-badge d-none">
+                    <i class="Icon c-icon" data-icon="Ġ"></i>
+                    <div class="timer"></div>
+                    <span class="sendagain">@T("MobileMenu.deals.badge.new")</span>
+                </div>
+                <img src="~/images/uploaded/Menu/Deals.svg" alt="@T("MobileMenu.DoJoinDeals")" />
+                <span class="Caption">@T("SideButtons.Deals")</span>
+            </div>
+        </a>
+    </div>
+    <button id="GoToTopBtn" class="GoToTopButton">
+        <i class="c-icon" data-icon="q" title="@T("SideButtons.BackToTop")"></i>
+    </button>
+</div>

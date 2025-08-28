@@ -1,0 +1,12 @@
+﻿@model ProductDetailsModel
+
+
+    @if (!string.IsNullOrWhiteSpace(Model.StockAvailability) || Model.DisplayBackInStockSubscription)
+    {
+            @if (!string.IsNullOrWhiteSpace(Model.StockAvailability))
+            {
+                <li>@T("Products.Availability"):<span id="stock-availability-value-@Model.Id" class="in-stock text-brand ml-5">@Model.StockAvailability</span></li>
+            }
+            @await Html.PartialAsync("_BackInStockSubscription", Model)
+      
+    }

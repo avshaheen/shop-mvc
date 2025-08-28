@@ -1,0 +1,152 @@
+﻿<div id="paymentmethodsection" class="d-none">
+    <div class="section-title">
+        <h2 class="title">@T("Checkout.SelectPaymentMethod")</h2>
+    </div>
+    <div id="use-reward-points-box" class="text-left my-3"> </div>
+
+    <div id="payment-method-list" class="method-list payment-list d-flex flex-wrap"></div>
+
+    <form id="Payment-info-box"> </form>
+
+</div>
+
+<script asp-location="Footer">
+    setTimeout(
+        function () {
+              $.ajax({
+                  url: "/QuickOnePageCheckout/QopcPaymentMethodList",
+                  type: "Post",
+                  data: { __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
+                        dataType: "json",
+                        cache: false,
+            success: function (dataResult) {
+
+                var payment_methods = "";
+                var UseRewardPoints = "";
+
+                if (dataResult.success == 1 && dataResult.item != null) {
+                    $("#paymentmethodsection").removeClass("d-none");
+                    if (dataResult.item.UseRewardPoints) {
+                        $("#payment-method-list").removeClass("d-flex");
+                        $("#payment-method-list").addClass("d-none");
+                    }
+
+
+                    $("#paymentmethodsection").parent().addClass("d-none")
+                    if (dataResult.item.PaymentMethods.length > 1) {
+                        $.each(dataResult.item.PaymentMethods, function (index) {
+                            var Selected = "";
+                            var Disabled = "";
+                            var SelectItem = "";
+                            var PaymentItem = dataResult.item.PaymentMethods[index];
+
+                            if (PaymentItem.Selected) {
+                                Selected = "checked";
+                                SelectItem = "select";
+                            }
+                            if (PaymentItem.Disabled) {
+                                Disabled = "Disabled";
+                            }
+
+                            payment_methods += '<div data-val="' + PaymentItem.PaymentMethodSystemName + '" onclick="new QOpc().SelectPaymentMethod(this)" class="' + Disabled + " " + SelectItem + " " + Selected + '"><div class="d-md-flex flex-wrap align-items-center"><div class="payment-logo"><img src="' + PaymentItem.LogoUrl + '" class="img-fluid" /></div>';
+                            payment_methods += '<div class="payment-details custom-control custom-radio"><input class="custom-control-input" id="paymentoption_' + PaymentItem.Id + '" type="radio" name="paymentoption" value="' + PaymentItem.PaymentMethodSystemName + '" ' + Selected + ' />';
+                            payment_methods += '<label for="paymentmethod_' + PaymentItem.PaymentMethodSystemName + '" class="font-weight-bold mb-0 ml-2 custom-control-label ' + '">' + PaymentItem.Name + '</label>';
+                            payment_methods += '</div></div>';
+
+                            if (PaymentItem.Fee !== null && PaymentItem.Fee !== '') {
+                                payment_methods += '<div class="d-sm-flex flex-sm-column" ><span class="font-weight-bold mt-1">' + PaymentItem.Fee + ' هزینه اضافی این نوع پرداخت </span></div>';
+                            }
+                            payment_methods += '</div></div>';
+                        });
+                        $('#paymentmethodsection').removeClass("d-none");
+                        $('#payment-method-list').prepend(payment_methods);
+                        new QOpc().PreparePaymentInfo();
+                        $("#paymentmethodsection").parent().removeClass("d-none")
+                    }
+                    if (dataResult.item.DisplayRewardPoints == true) {
+
+                        if (dataResult.item.UseRewardPoints == true) {
+                            UseRewardPoints = "checked";
+                        }
+                        var RewardPointsStr = "@T("Checkout.UseRewardPoints").Text".format(dataResult.item.RewardPointsBalance, dataResult.item.RewardPointsAmount);
+                        $("#use-reward-points-box").html('<input type="checkbox" onchange="new QOpc().SelectPaymentMethod(this)" name="UseRewardPoints" ' + UseRewardPoints + ' id="UseRewardPoints" /><span class="reward-points-message text-info font-weight-bold mx-2">' + RewardPointsStr + '</span>');
+                        $("#paymentmethodsection").parent().removeClass("d-none");
+
+                    }
+                }
+
+                else if (dataResult.hasOwnProperty('message')) {
+                    if (dataResult.message.length > 0) {
+                        alert(dataResult.message);
+                    }
+                }
+                else if (dataResult.hasOwnProperty('redirect')) {
+                    window.location.replace(dataResult.redirect);
+                } 
+            }
+            });
+        }, 2000);
+
+    QOpc.prototype.SelectPaymentMethod = function (attr) {
+        $.ajax({
+            url: "/QuickOnePageCheckout/QopcSelectPaymentMethod",
+            type: "json",
+            data: {
+                paymentmethod: $(attr).data("val"),
+                UseRewardPoints: $("#UseRewardPoints").length ? $("#UseRewardPoints").prop("checked") : false,
+                __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val()
+            },
+            cache: false,
+            success: function (dataResult) {
+                if (dataResult.hasOwnProperty('redirect')) {
+                    window.location.replace(dataResult.redirect);
+                }
+            }
+        });
+    }
+    QOpc.prototype.SavePaymentInfo = function () {
+        var formData = $("#Payment-info-box");
+        $.ajax({
+            url: "/QuickOnePageCheckout/QOpcSavePaymentInfo",
+            type: "POST",
+            dataType: 'json',
+            data: formData.serialize() + "&__RequestVerificationToken=" + $('input[name=__RequestVerificationToken]').val(),
+            cache: false,
+            success: function (dataResult) {
+                if (dataResult.hasOwnProperty('redirect')) {
+                    window.location.replace(dataResult.redirect);
+                }
+                else if (dataResult.success == 1) {
+                    new QOpc().ConfirmOrder();
+                    $("#Payment-info-box").html(dataResult.message);
+                }
+                else if (dataResult.success == 0) {
+                    $("#Payment-info-box").html(dataResult.message);
+                    $("#divSuccessMessage").addClass("d-none");
+                }
+            }
+        });
+    };
+    QOpc.prototype.PreparePaymentInfo = function () {
+        $.ajax({
+            url: "/QuickOnePageCheckout/QOpcPreparePaymentInfo",
+            type: "POST",
+            data: { __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
+            dataType: 'json',
+            cache: false,
+            success: function (dataResult) {
+                if (dataResult.hasOwnProperty('redirect')) {
+                    window.location.replace(dataResult.redirect);
+                }
+                else if (dataResult.success == 1) {
+                    $("#Payment-info-box").html(dataResult.message);
+                    $("#divSuccessMessage").addClass("d-none");
+                }
+                else if (dataResult.success == 0) {
+                    alert(dataResult.message);
+                }
+            }
+        });
+    }
+
+</script>

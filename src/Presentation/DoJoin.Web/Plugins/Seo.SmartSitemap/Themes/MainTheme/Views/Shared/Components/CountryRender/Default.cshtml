@@ -1,0 +1,46 @@
+﻿@model string
+
+@{ 
+    var countryBox = "CountryBox_" + new Random().Next(10000, 99999).ToString();
+}
+<div class="form-outline mb-3 select country_box">
+    <select data-mdb-select-init class="form-control country active px-2" name="country" autocomplete="country" id="@countryBox"></select>
+    <label class="form-label select-label" for="country">@T("popup.country")</label>
+    <div class="form-notch">
+        <div class="form-notch-leading"></div>
+        <div class="form-notch-middle"></div>
+        <div class="form-notch-trailing"></div>
+    </div>
+</div>
+
+<script asp-location="Footer">
+    async function LoadCountries_@(countryBox)() {
+            var box = "#@countryBox";
+
+        var countryList = await LoadCountriesResultAsync();
+        if (countryList.length > 0) {
+            if ($(box + ' option').length == 0) {
+                $.each(countryList, function (key, value) {
+                    $(box).append(`<option data-phonecode="${value["PhoneCode"]}" value="${value["Id"]}" ${value["IsPreSelected"] == true ? "selected" : ""}>${value["Name"]} (+${value["PhoneCode"]})</option>`);
+                });
+                    $(box).trigger("change");
+
+            }
+        }
+        async function LoadCountriesResultAsync() {
+            return HandleApiAsync({
+                Type: "GET",
+                Url: `/profile/Country/@(string.IsNullOrWhiteSpace(Model)?"":$"?code={Model}")`,
+                LoadingElement: $(box),
+                AddClassToLoadingElement: "loading",
+                ElementToBeDisabled: $(box),
+                HandleMessages: false,
+            });
+    }
+    };
+
+
+    setTimeout(function () { LoadCountries_@(countryBox)(); }, 3000);
+
+
+</script>

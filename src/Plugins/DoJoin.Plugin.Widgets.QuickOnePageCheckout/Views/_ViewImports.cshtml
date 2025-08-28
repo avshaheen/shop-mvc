@@ -1,0 +1,29 @@
+﻿@inherits DoJoin.Web.Framework.Mvc.Razor.DoJoinRazorPage<TModel>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, DoJoin.Web.Framework
+
+@inject IGenericAttributeService genericAttributeService
+@inject IWorkContext workContext
+@inject IDoJoinHtmlHelper DoJoinHtml
+
+@using DoJoin.Plugin.Widgets.QuickOnePageCheckout
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using DoJoin.Web.Framework.UI
+@using DoJoin.Web.Framework.Extensions
+@using System.Text.Encodings.Web
+@using DoJoin.Services.Common
+@using DoJoin.Core
+@using DoJoin.Core.Infrastructure
+@using DoJoin.Web.Framework.Models.DataTables
+@using DoJoin.Core.Domain.Catalog
+@using DoJoin.Core.Domain.Common
+@using DoJoin.Web.Areas.Admin.Models.Catalog
+@using DoJoin.Services
+@using DoJoin.Services.Directory
+@using DoJoin.Core.Domain.Directory
+@using Microsoft.AspNetCore.Routing
+@using Microsoft.AspNetCore.Html
+@using DoJoin.Plugin.Widgets.QuickOnePageCheckout.Models
+@using DoJoin.Web.Models.Checkout
+@using DoJoin.Web.Models.ShoppingCart
+@using DoJoin.Web.Framework.Infrastructure

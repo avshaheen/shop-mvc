@@ -1,0 +1,19 @@
+﻿@model ProductModel
+
+<div class="card-body">
+    @if (Model.Id > 0)
+    {
+		<dojoin-tabs id="productmultimedia-edit" asp-tab-name-to-select="tab-pictures" asp-render-selected-tab-input="false">
+			<dojoin-tab asp-name="tab-pictures" asp-title="@T("Admin.Catalog.Products.Multimedia.Pictures")" asp-default="true">@await Html.PartialAsync("_CreateOrUpdate.Multimedia.Pictures", Model)</dojoin-tab>
+			<dojoin-tab asp-name="tab-videos" asp-title="@T("Admin.Catalog.Products.Multimedia.Videos")">@await Html.PartialAsync("_CreateOrUpdate.Multimedia.Videos", Model)</dojoin-tab>
+		</dojoin-tabs>
+    }
+    else
+    {
+        <div class="card card-default">
+            <div class="card-body">
+                @T("Admin.Catalog.Products.Multimedia.SaveBeforeEdit")
+            </div>
+        </div>
+    }    
+</div>

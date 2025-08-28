@@ -1,0 +1,100 @@
+﻿@using DoJoin.Core.Configuration
+@using DoJoin.Core.Domain.Common
+@using DoJoin.Core.Domain.Seo
+@using DoJoin.Services.Security
+@using DoJoin.Core.Domain.Catalog
+@using DoJoin.Core.Events
+@using DoJoin.Core
+@using System.Threading
+@using System
+@using DoJoin.Services.Localization
+
+@inject CommonSettings commonSettings
+@inject IEventPublisher eventPublisher
+@inject IPermissionService permissionService
+@inject SeoSettings seoSettings
+@inject AppSettings appSettings
+@inject IWorkContext workContext
+@inject IStoreContext storeContext
+@inject ILocalizationService localizationService
+@inject CatalogSettings catalogSettings
+
+@{
+    if (catalogSettings.DisplayAllPicturesOnCatalogPages)
+    {
+        DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, "~/lib_npm/swiper/swiper-bundle.min.js");
+    }
+
+    //custom tag(s);
+    if (!string.IsNullOrEmpty(seoSettings.CustomHeadTags))
+    {
+        DoJoinHtml.AppendHeadCustomParts(seoSettings.CustomHeadTags);
+    }
+
+    //Thread.CurrentThread.CurrentCulture = new CultureInfo((await workContext.GetWorkingLanguageAsync()).LanguageCulture);
+    //Thread.CurrentThread.CurrentUICulture = new CultureInfo((await workContext.GetWorkingLanguageAsync()).LanguageCulture);
+
+    //event
+    await eventPublisher.PublishAsync(new PageRenderingEvent(DoJoinHtml));
+
+    var title = await DoJoinHtml.GenerateTitleAsync();
+    var description = await @DoJoinHtml.GenerateMetaDescriptionAsync();
+    var keywords = await DoJoinHtml.GenerateMetaKeywordsAsync();
+
+    var supportRtl = await Html.ShouldUseRtlThemeAsync();
+
+    //event
+    await eventPublisher.PublishAsync(new PageRenderingEvent(DoJoinHtml));
+}
+
+
+@await Html.PartialAsync("ShopLayoutStyles")
+@await Html.PartialAsync("ShopLayoutScripts")
+
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@Html.GetUIDirection(!await Html.ShouldUseRtlThemeAsync())" class="@DoJoinHtml.GeneratePageCssClasses()">
+<head>
+    <title>@title</title>
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
+    <meta name="description" content="@description" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    @DoJoinHtml.GenerateHeadCustom()
+    @DoJoinHtml.GenerateCanonicalUrls()
+
+
+    @*This is used so that themes can inject content into the header*@
+    @await Html.PartialAsync("Head")
+
+    @DoJoinHtml.GenerateCssFiles()
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeadHtmlTag })
+    @await Component.InvokeAsync(typeof(NewsRssHeaderLinkViewComponent))
+    @await Component.InvokeAsync(typeof(BlogRssHeaderLinkViewComponent))
+    @*Insert favicon and app icons head code*@
+    @await Component.InvokeAsync(typeof(FaviconViewComponent))
+    @DoJoinHtml.GenerateScripts(ResourceLocation.Head)
+    @DoJoinHtml.GenerateInlineScripts(ResourceLocation.Head)
+
+    @Html.Raw(commonSettings.HeaderCustomHtml)
+
+    <meta property="og:locale" content="@((await workContext.GetWorkingLanguageAsync()).LanguageCulture)" />
+    <meta property="og:site_name" content="@(storeContext.GetCurrentStore().Name)" />
+    <meta property="og:title" content="@title" />
+
+    @RenderSection("Styles", false)
+
+</head>
+
+<body>
+
+    <dojoin-antiforgery-token />
+    @RenderBody()
+
+    @DoJoinHtml.GenerateScripts(ResourceLocation.Footer)
+    @DoJoinHtml.GenerateInlineScripts(ResourceLocation.Footer)
+
+    @Html.Raw(commonSettings.FooterCustomHtml)
+
+</body>
+</html>

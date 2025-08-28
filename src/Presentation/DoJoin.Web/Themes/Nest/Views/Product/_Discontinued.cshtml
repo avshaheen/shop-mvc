@@ -1,0 +1,5 @@
+﻿@model ProductDetailsModel
+@if (Model.DisplayDiscontinuedMessage)
+{
+    <span class="stock-status out-stock"> @T("Products.Discontinued") </span>
+}

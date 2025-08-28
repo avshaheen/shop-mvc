@@ -1,0 +1,1786 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language Name="Russian" IsDefault="false" IsRightToLeft="false">
+  <LocaleResource Name="Menu.Search">
+    <Value>поиск</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Search.SeeAllResultFor">
+    <Value>Посмотреть все результаты для</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Cart">
+    <Value>Корзина</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Orders">
+    <Value>Заказы</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Business">
+    <Value>Бизнес</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.BecomeAVendor">
+    <Value>Продать на DoJoin</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Notification">
+    <Value>Уведомления</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.DownloadAppTitle">
+    <Value>Скачать приложение</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.DownloadAppSubTitle">
+    <Value>Загрузите приложение, чтобы легко и быстро присоединиться к любимым занятиям.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.AppleStore">
+    <Value>https://apps.apple.com/us/app/dojoin/id1543208115</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.AppleStore.Alt">
+    <Value>Apple Store</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.GooglePlayStore">
+    <Value>https://play.google.com/store/apps/details?id=com.dojoin</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.GooglePlayStore.Alt">
+    <Value>Google Play Store</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Instagram">
+    <Value>https://www.instagram.com/dojoinapp/</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Instagram.Alt">
+    <Value>DoJoin Instagram account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.LinkedIn">
+    <Value>https://www.linkedin.com/company/dojoin/mycompany/</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.LinkedIn.Alt">
+    <Value>DoJoin LinkedIn account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Twitter">
+    <Value>https://twitter.com/dojoinapp</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Twitter.Alt">
+    <Value>DoJoin Twitter account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Facebook">
+    <Value>https://www.facebook.com/dojoinapp</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Facebook.Alt">
+    <Value>DoJoin Facebook account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.PaymentMethods.Title">
+    <Value>Способы оплаты</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.Start">
+    <Value>Dojoin.com все права защищены</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.Center.Title">
+    <Value>При поддержке DoJoin</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.Center.Link.Title">
+    <Value>Программное обеспечение</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.End">
+    <Value>DoJoin Marketing Services LLC</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.BookNow">
+    <Value>Забронируйте сейчас</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.UserNameSubTitle">
+    <Value>Спасибо, что являетесь клиентом DoJoin</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Balance">
+    <Value>Balance</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Balance.Title">
+    <Value>Выберите расписание</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Balance.AvailablePoints">
+    <Value>Доступные баллы</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.MyAccount">
+    <Value>Мой счет</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Language">
+    <Value>Язык</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Currency">
+    <Value>Валюта</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.PersonalInformation">
+    <Value>Персональная информация</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.Wishlist">
+    <Value>список желаний</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.PrivacyAndSecurity">
+    <Value>политика конфеденциальности</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.Help">
+    <Value>помощь</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.AboutUs">
+    <Value>про нас</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.DownloadApp">
+    <Value>Скачать приложение</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.LogOut">
+    <Value>Выйти</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.Login">
+    <Value>Логин</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Explore">
+    <Value>исследовать</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Profile">
+    <Value>профиль</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Orders">
+    <Value>Заказы</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Wishlist">
+    <Value>список желаний</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Deals">
+    <Value>сделки</Value>
+  </LocaleResource>
+  <LocaleResource Name="SideButtons.Deals">
+    <Value>сделки</Value>
+  </LocaleResource>
+  <LocaleResource Name="SideButtons.BackToTop">
+    <Value>Back To Top</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.ServerError">
+    <Value>Sorry, we encountered an issue while loading the data,PLease Contact with Operator"</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.ResultNot200">
+    <Value>Sorry, we encountered an issue while loading the data. Please try again."</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.Result.Unauthorized">
+    <Value>Unauthorized</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.ExploreSearchEmpty">
+    <Value>Извините, мы ничего не нашли.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.Filters">
+    <Value>Фильтры</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.ClearFilters">
+    <Value>Очистить фильтры</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.AbuDhabi">
+    <Value>Абу Даби</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.Dubai">
+    <Value>Дубай</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.Sharjah">
+    <Value>Шарджа</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.Ajman">
+    <Value>Аджман</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.RasAlKhaimah">
+    <Value>Рас Аль Хайма</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Price.UpTo100">
+    <Value>До 100</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Price.100To200">
+    <Value>100 - 200</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Price.200To300">
+    <Value>200 - 300</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.From">
+    <Value>От</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.To">
+    <Value>К</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.Go">
+    <Value>Идти</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Date.Text">
+    <Value>Дата</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Morning">
+    <Value>Утро</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Afternoon">
+    <Value>Полдень</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Evening">
+    <Value>Вечер</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Night">
+    <Value>Ночь</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.05AMTo12PM">
+    <Value>05:00 утреннее время - 12:00 PM</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.12PMTo05PM">
+    <Value>12:00 вечернее время - 05:00 вечернее время</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.05PMTo09PM">
+    <Value>05:00 вечернее время - 09:00 вечернее время</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.09PMTo05AM">
+    <Value>09:00 вечернее время - 05:00 утреннее время</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.LessThan1Hour">
+    <Value>Менее 1 часа</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.1To4Hours">
+    <Value>от 1 до 4 часов</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.4HoursTo1Day">
+    <Value>от 4 часов до 1 дня</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.MoreThan1Day">
+    <Value>Более 1 дня</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Button.ShowResults">
+    <Value>Показать результаты</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.City">
+    <Value>город</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Time">
+    <Value>Время</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Price">
+    <Value>Цена</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Duration">
+    <Value>Продолжительность</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Date">
+    <Value>Дата</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.CategoryTypes">
+    <Value>Типы категорий</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.Clear">
+    <Value>Прозрачный</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Product.Detail.Text.Save">
+    <Value>сохранить</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.DetailsAndHighlights">
+    <Value>Подробности и основные моменты</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.Overview">
+    <Value>Обзор</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.Location">
+    <Value>Расположение</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.From">
+    <Value>От</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.Upgrade">
+    <Value>Обновление</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.welcome">
+    <Value>Добро пожаловать в DoJoin</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.desc">
+    <Value>пожалуйста потвердите код вашей страны и введите ваш телефонный номер</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.password">
+    <Value>Пароль</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="popup.phonenumber">
+    <Value>Мобильный номер телефона</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.login">
+    <Value>Логин</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.forgetpass">
+    <Value>
+      сброс пароля
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.country">
+    <Value>Страна/Регион</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.or">
+    <Value>или</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.loginotp">
+    <Value>продолжить с ОТП</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup">
+    <Value>Зарегистрироваться</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup.question">
+    <Value>У вас нет учетной записи?</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="header.signup">
+    <Value>Зарегистрироваться</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.firstname">
+    <Value>Имя</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.lastname">
+    <Value>фамилия</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup.haveanaccount">
+    <Value>Иметь аккаунт ?</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup.pointtext">
+    <Value><![CDATA[Получите {1} точка заполнив профиль]]></Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.agreement">
+    <Value>
+      продолжая вы соглашаетесь к нашим {0} и {1}
+    </Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="popup.termsoftervices">
+    <Value>условие обслуживания</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.privacypolicy">
+    <Value>политика конфеденциальности</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.rememberyourpassword">
+    <Value>помните свой пароль?</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.rememberyourpassword.dec">
+    <Value>
+      Введите номер телефона  связанный с вашей учетной записью.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.sent">
+    <Value>
+      <![CDATA[Мы отправили в <span class="fw-bold phonenumber"></span> СМС с кодом]]>
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.Havenntreceivedsms">
+    <Value>не получили смс</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.sendagain">
+    <Value>повторить снова</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.continue">
+    <Value>продолжать</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.loginotp">
+    <Value>продолжить с ОТП</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.loginwithpassword">
+    <Value>войти с паролем</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.confirm">
+    <Value>Подтверждать</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.newpassword">
+    <Value>новый пароль</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.Enterpassword">
+    <Value>Введите новый пароль и подтвердите его.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.LetsExplore">
+    <Value>Давайте исследуем</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.thumbnailsAlt">
+    <Value>Добро пожаловать в DoJoin</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.UserAvatar">
+    <Value>../../Images/Public/UserAvatar.svg</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.READ_MORE">
+    <Value>Читать далее</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.BOOK_NOW">
+    <Value>Забронируйте сейчас</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.all">
+    <Value>Смотреть все</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.doJoinBalance">
+    <Value>DoJoin Баланс</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Homepage.YOUR_BALANCE_IS">
+    <Value>Баланс вашего кошелька составляет {0} Присоединяйтесь к увлекательным занятиям...</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.GetGift">
+    <Value>
+      Получите в подарок {0} при регистрации
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.LETS_GO">
+    <Value>Пойдем</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.register">
+    <Value>Зарегистрироваться</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.deals.badge.new">
+    <Value>Новый</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.DoJoinDeals">
+    <Value>DoJoin сделки</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.DoJoinwhatsappsupport">
+    <Value>DoJoin WhatsApp Поддерживать</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.Link.Home">
+    <Value>Дом</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.yourprofile">
+    <Value>Ваш профиль</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Menu.Profile.Link.Support">
+    <Value>Поддерживать</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Profile.Notif.ThisMonth">
+    <Value>этот месяц</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.ThisWeek">
+    <Value>это неделя</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.Today">
+    <Value>сегодня</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Profile.Notif.YearPrefix">
+    <Value> много лет назад</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.MonthPrefix">
+    <Value> месяц назад</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.weekPrefix">
+    <Value> неделю назад</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.dayPrefix">
+    <Value> дней назад</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.hourPrefix">
+    <Value> часов назад</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.minPrefix">
+    <Value> минут назад</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.secPrefix">
+    <Value> секунд назад</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.Profile">
+    <Value>профиль</Value>
+  </LocaleResource>
+  <LocaleResource Name="PageTitle.BecomeVendor">
+    <Value>Стать продавцом</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.ShoppingCart">
+		<Value>Корзина</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.ChangeProfilePhoto">
+    <Value>Изменить фото профиля</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.Remove">
+    <Value>Удалять</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.ProfileInformation">
+    <Value>информация профиля</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.SavedCards">
+    <Value>Saved Cards</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.PhoneandEmail">
+    <Value>Phone and Email</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.ChangePassword">
+    <Value>поменять пароль</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.gender">
+    <Value>Пол</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.Birthdate">
+    <Value>дата рождения</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.save">
+    <Value>сохранить</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.OldPassword">
+    <Value>Пароль</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.profile.Birthdate.hint">
+    <Value>Введите дату своего рождения, чтобы получить подарок от команды DoJoin.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.Processing">
+    <Value>Ваш запрос на возврат средств обрабатывается.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.WillBeRefunded">
+    <Value>оно будет возвращено</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.Refunded">
+    <Value>возвращен</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.NotIncluded">
+    <Value>Не включает возврат средств</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Modal.CompleteYourProfile">
+    <Value>Заполните свой профиль</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.continue">
+    <Value>продолжать</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.CompleteYourProfile.desc">
+    <Value>Чтобы воспользоваться выбранной услугой, вам необходимо заполнить следующую информацию.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.email">
+    <Value>электронный адрес</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.city">
+    <Value>город</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.address">
+    <Value>адрес</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.zip">
+    <Value>Почтовый индекс</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Price">
+    <Value>Итоговая цена</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Cart">
+    <Value>Корзина</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Minutes">
+    <Value>Минуты</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.More">
+    <Value>Более </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.YourOrder">
+    <Value>Ваши заказы</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Complete.Button">
+    <Value>Полный</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Refunds">
+    <Value>Запросы на возврат средств</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Title">
+    <Value>Заказы</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.NotFound.text">
+    <Value>Здесь вы найдете заказы на все интересные мероприятия, которые вы забронировали.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.FindActivity.Button">
+    <Value>Найдите свою деятельность</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Title">
+    <Value>Заказы в ожидании</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Unpaid">
+    <Value>Неоплачиваемый</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Total">
+    <Value>Итоговая цена</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.OrderNumber">
+    <Value>Номер заказа </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Pay.Button">
+    <Value>Заплатить сейчас</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Ticket.Title">
+    <Value>Билеты на следующие 7 дней</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.Title">
+    <Value>Ваши заказы</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.TotalPrice">
+    <Value>Итоговая цена</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.NotFound">
+    <Value>Здесь вы найдете заказы на все интересные мероприятия, которые вы забронировали.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.FindActivity.Button">
+    <Value>Найдите свою деятельность</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.TaxInvoice">
+    <Value>Налоговая накладная</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.OrderNumber">
+    <Value>Номер заказа </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.OrderDetail.Button">
+    <Value>Посмотреть все товары в вашем заказе </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TRN">
+    <Value>TRN</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Subtotal">
+    <Value>Промежуточный итог</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.OrderNumber">
+    <Value>Номер заказа </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TotalDiscount">
+    <Value>Общая скидка</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.UsePoints">
+    <Value>Используйте очки</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Order.TaxInvoice.TotalAmount">
+    <Value>Общая сумма без НДС</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TRN.Text">
+    <Value>1234567890</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.OrderNumber">
+    <Value> Номер заказа </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Duration">
+    <Value> Продолжительность: </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Ticket.Button">
+    <Value> ваш билет </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Cansel.Button">
+    <Value> отмена </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Review.Button">
+    <Value> Написать обзор </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Refresh">
+    <Value>
+      Обновите свою страницу. Если ваш билет все еще не обновлен, обратитесь в службу поддержки.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Success.Pending">
+    <Value>
+      Ваш заказ успешно размещен.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Success.Placed">
+    <Value>
+      Ваш заказ успешно размещен.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Success.Uploaded">
+    <Value>
+      Ваш билет успешно загружен.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.YourOrders">
+    <Value>Ваши заказы</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TotalExcl.Vat">
+    <Value>Общая сумма без НДС</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Vat">
+    <Value>VAT 5%</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TotalIncl">
+    <Value>Всего вкл. НДС</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Wallet">
+    <Value>Оплачено через кошелек</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.OrderDetails">
+    <Value>Информация для заказа</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.Order">
+    <Value>Заказы</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="YourOrder.Review.Button">
+    <Value> Написать обзор </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Submit">
+    <Value>подавать</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.YourReview">
+    <Value> Ваш отзыв </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.WriteReview">
+    <Value> Как вы оцените свой опыт? </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="YourOrder.Ticket.Button">
+    <Value> Ваш билет </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Download">
+    <Value> Скачать</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="pagecart.empty">
+    <Value>Ваша корзина пуста</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="pagecart.empty.desc">
+    <Value>
+      Все возможности DoJoin у вас под рукой.<br />Начните присоединяться...
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="pagecart.total">
+    <Value>Итого ({0}):</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="tabby.Learn-more">
+    <Value>Узнать больше</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="common.checkout">
+    <Value>Проверить</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="tabby.desc">
+    <Value>или 4 беспроцентных платежа в размере {0}.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Vouchers">
+    <Value>Подарочные карты, ваучеры и промокоды</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="page.checkout.EnterCode">
+    <Value>Введите код</Value>
+  </LocaleResource>
+  
+
+  <LocaleResource Name="common.apply">
+    <Value>Применять</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="page.checkout.DiscountCode">
+    <Value>Код скидки::</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.DiscountCode.desc">
+    <Value>скидка была применена к вашему заказу</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.AvailablePoints">
+    <Value>Доступные баллы</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.PointsValue">
+    <Value>Стоимость баллов</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.UsethePoints">
+    <Value>Используйте очки</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.UsetheWallet">
+    <Value>Используйте кошелек</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalAmount">
+    <Value>Общая сумма</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Paywith">
+    <Value>Оплатить с помощью</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.ApplePay">
+    <Value>Apple Pay</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Debit">
+    <Value>Debit/Credit Card</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Payin4">
+    <Value>Tabby</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Useanycard">
+    <Value>Используйте любую карту.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Splitin4payments">
+    <Value>Tamara</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Nolatefees">
+    <Value>Никаких штрафов за просрочку платежа</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.XXXX-5690">
+    <Value>XXXX-XXXX-XXXX-{0}</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Expiresin">
+    <Value>Expires in: {0}/{1}</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.willbeearned">
+    <Value>За это бронирование будут начислены баллы.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.addedtoyourwalletbalance">
+    <Value>Он будет добавлен к балансу вашего кошелька, когда вы воспользуетесь этим билетом.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.instantcashback">
+    <Value>мгновенный кэшбэк</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.submit">
+    <Value>Оформить заказ и оплатить</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Summary">
+    <Value>Краткое содержание</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Discount">
+    <Value>скидка</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Subtotal">
+    <Value>Промежуточный итог</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalDiscount">
+    <Value>Общая скидка</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalAmountExclVAT">
+    <Value>Общая сумма без НДС</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.VAT">
+    <Value>VAT 5%</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalInclVAT">
+    <Value>Всего включая VAT</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="page.checkout.ToBePaid">
+    <Value>Быть оплаченным</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Price">
+    <Value>Цена</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.TotalAssets">
+    <Value>Выберите расписание</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.AvailableFunds">
+    <Value>Доступные средства</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.AvailablePoints">
+    <Value>Доступные баллы</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.PointsValue">
+    <Value>Стоимость баллов</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.GiftCode.Title">
+    <Value>Подарочные карты, ваучеры и промокоды</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.GiftCode.label">
+    <Value>Применить к своему балансу</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.ApplyButton">
+    <Value>Применить к своему балансу</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.Terms.Title">
+    <Value>Погашая, вы соглашаетесь с  </Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.Terms.Link">
+    <Value>Условия подарочной карты DoJoin.</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.SpecialDiscount.Title">
+    <Value>Ваша специальная скидка</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.ExpireDate">
+    <Value>Дата истечения срока действия:</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.CopyButton">
+    <Value>Копировать</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.Title">
+    <Value>Баланс</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.Gift.text">
+    <Value>
+      После применения к вашему счету DoJoin полная сумма подарочной карты будет добавлена ​​на баланс вашего кошелька. Баланс вашего кошелька не имеет срока действия и не может быть переведен на другие счета, погашен или конвертирован в наличные. Если вы совершаете покупку с помощью подарочной карты, сумма будет возвращена на ваш кошелек при подаче заявки на возврат.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentSuccessfulTitle">
+    <Value>Платеж успешен!</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.payment.page.balance.Redeemed">
+    <Value>искуплен</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentSuccess.description">
+    <Value>Ваш заказ был размещен. мы отправим вам уведомление с деталями вашего заказа.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentSuccess.SeeOrderButton">
+    <Value>Посмотреть заказ</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentFailedTitle">
+    <Value>Платеж не прошел!</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentFailed.description">
+    <Value>Извините, произошла ошибка при обработке вашего платежа. Попробуйте еще раз.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentFailed.TryAgainButton">
+    <Value>повторите попытку</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="PageTitle.Checkout">
+    <Value>Проверить</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.Title">
+    <Value>Выкуп билетов</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.description.redemption">
+    <Value>Введите код бронирования, предоставленный клиентом. Обратите внимание: если клиент принят, билет необходимо выкупить, в противном случае билет всегда можно будет предъявить и выкупить.</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.reservation.placeholder.input">
+    <Value>Введите код бронирования</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.button.check">
+    <Value>Проверять</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.alert.ticket">
+    <Value>Этот билет еще не подтвержден</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.orderNumber.label">
+    <Value>Номер заказа:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.reservationCode.label">
+    <Value>Код бронирования:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.packageName.label">
+    <Value>Имя пакета:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.pickupAddress.label">
+    <Value>Выберите адрес:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.button.redeem">
+    <Value>искуплен</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.alert.warning">
+    <Value>Предупреждение</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.alert.warning.description">
+    <Value>Код не распознан</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.title.result.search">
+    <Value>Результат поиска</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.title.orders">
+    <Value>Заказы</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.createdFrom">
+    <Value>Создано из</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.createdTo">
+    <Value>Создано, чтобы</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.scheduleFrom">
+    <Value>Расписание от</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.scheduleTo">
+    <Value>Запланируйте</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.orderNumber">
+    <Value>Номер заказа</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.reservationCode">
+    <Value>Код бронирования</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.activity">
+    <Value>Активность</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.clearFilters">
+    <Value>Очистить фильтры</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.export">
+    <Value>Экспорт</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.table.orderNumber">
+    <Value>Номер заказа</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.activityName">
+    <Value>Название действия</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.amount">
+    <Value>Количество</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.unit">
+    <Value>Единица</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.status">
+    <Value>Положение дел</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.creationTime">
+    <Value>Время создания</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.scheduleTime">
+    <Value>Запланировать время</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.table.status.success">
+    <Value>Успех</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.status.redeemed">
+    <Value>искуплен</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.status.canceled">
+    <Value>Отменено</Value>
+  </LocaleResource>
+  
+<LocaleResource Name="page.wishlist.create.title">
+    <Value>Создайте свой первый список желаний</Value>
+  </LocaleResource>  
+  
+<LocaleResource Name="page.blog">
+    <Value>Блог</Value>
+  </LocaleResource>
+  <LocaleResource Name="Homepage.from">
+    <Value>От</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="common.all">
+    <Value>Все</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="product.detail.text.outofstock">
+    <Value>Распродано</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Page.Order.YourReview.Tellusmore">
+    <Value>Расскажи нам больше.</Value>
+  </LocaleResource>
+      
+  <LocaleResource Name="common.Order.Submit">
+    <Value>подавать</Value>
+  </LocaleResource>
+   
+  <LocaleResource Name="Page.Activity.Deals.Title">
+    <Value>сделки</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.Activity.Deals.Button">
+    <Value>Выкупать</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.Activity.Deals.Code">
+    <Value>Код:</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.Activity.Deals.Discount">
+    <Value>Дополнительная скидка</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.Activity.Deals.Text">
+    <Value>Если вы активируете ваучер и продолжите покупки, скидка будет автоматически применена к вашей покупке.</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="product.detail.text.date">
+    <Value>Дата</Value>
+  </LocaleResource>
+  <LocaleResource Name="PageTitle.Wishlist">
+    <Value>список желаний</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="requestToCancel.title">
+    <Value>Запрос на отмену</Value>
+  </LocaleResource>
+  <LocaleResource Name="requestToCancel.description">
+    <Value>Сообщите нам причину отмены этого действия.</Value>
+  </LocaleResource>
+  <LocaleResource Name="requestToCancel.your.feedback">
+    <Value>
+      «Ваши отзывы имеют значение. Есть ли что-нибудь еще, что вы хотели бы, чтобы мы знали?<br/>
+      Есть ли что-нибудь еще, что вы хотели бы, чтобы мы знали?»
+    </Value>
+  </LocaleResource>
+  <LocaleResource Name="requestRefund.cancel.link">
+    <Value>отмена</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.next">
+    <Value>Следующий</Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.title">
+    <Value>Вариант возврата</Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.question-description">
+    <Value>Как бы вы предпочли, чтобы сумма, оплаченная онлайн, была вам возвращена?</Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.note.text">
+    <Value>Примечание: </Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.description">
+    <Value>
+      Согласно условиям возврата, любая часть суммы, уплаченной с помощью кошелька или баллов, будет возвращена только на кошелек.<br />
+      Также в случае использования кода скидки погашенный код скидки будет считаться израсходованным.
+    </Value>
+  </LocaleResource>
+  <LocaleResource Name="requestRefund.submit.button">
+    <Value>подавать</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="field.name">
+    <Value>Имя</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="inquiry.welcome">
+    <Value>Мы очень рады, что можем предоставить вам услуги. Отправьте запрос, мы свяжемся с вами как можно скорее.</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="inquiry.hint">
+    <Value>Если вы опишите, что вам нужно, мы сможем обслужить вас быстрее и лучше.</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="enquiry.Send">
+    <Value>Отправить запрос</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="product.detail.text.nothanks">
+    <Value>Нет, спасибо</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="pagetitle.deals">
+    <Value>сделки</Value>
+  </LocaleResource>
+  
+  
+  <LocaleResource Name="page.wishlist.Exlopre.Text">
+    <Value>Начните планировать свои дальнейшие действия: во время поиска коснитесь значка сердечка, чтобы сохранить любимые занятия или дела, которые стоит сделать.</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.wishlist.Exlopre.button">
+    <Value>Давайте исследуем</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="orderdetail.orderdetails">
+    <Value>Информация для заказа</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="orderdetail.orderdetails">
+    <Value>Информация для заказа</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="PageTitle.OrderNumber">
+    <Value>Номер заказа</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="pagetitle.ticketdetails">
+    <Value>Билет</Value>
+  </LocaleResource>
+  <LocaleResource Name="Order.TaxInvoice.PaidBy">
+    <Value>Оплачено кредитом/дебетом</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Order.TicketDetail.RefreshText">
+    <Value>Обновите свой билет. Если ваш билет все еще не обновлен, обратитесь в службу поддержки.</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Activity.Text.SelectAdditionalOption">
+    <Value>Выберите дополнительную опцию</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Ticket.Status.Success.TicketWillbBeUploadedAt">
+    <Value>Билет будет загружен на 08:30 утреннее время</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Ticket.Status.Success.TicketWillbBeUploadedIn">
+    <Value>Билет будет загружен в </Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Ticket.Status.Success.TicketContact">
+    <Value>800 36 56 46</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Ticket.Status.Success.SeeTicket">
+    <Value>Посмотреть билет</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="OrderItem.Modal.HeyWait">
+    <Value>Эй подожди !!!</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="OrderItem.Modal.HeyWait.desc">
+    <Value>
+      Вы не имеете права на возврат средств, так как действие не подлежит возврату,
+      вы можете позвонить в службу поддержки клиентов
+    </Value>
+  </LocaleResource>   
+  
+  <LocaleResource Name="common.ok">
+    <Value>Хорошо</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Page.Order.TaxInvoice">
+    <Value>Налоговая накладная</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="Page.ActivitiesDetails.RelatedActivities">
+    <Value>Связанные виды деятельности</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts">
+    <Value>Посмотреть все дополнительные скидки</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts.desc">
+    <Value>Если вы активируете ваучер и продолжите покупки, скидка будет автоматически применена к вашей покупке.</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts.Redeem">
+    <Value>Выкупать</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts.seeall">
+    <Value>Посмотреть все дополнительные скидки</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="account.login.fields.email">
+    <Value>электронный адрес</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="account.login.fields.password">
+    <Value>Пароль</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="account.login.fields.rememberme">
+    <Value>Запомнить меня</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="account.login.loginbutton">
+    <Value>подавать</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="common.showall">
+    <Value>Показать все</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ScheduleNotSelected">
+    <Value>Время расписания не выбрано</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="PageTitle.Notfound">
+    <Value>Не найдено</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="common.days">
+    <Value>Дни</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="common.mins">
+    <Value>Мин</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="common.hours">
+    <Value>Часы</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.Buyitnow">
+    <Value>Купить сейчас</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.Addtocart">
+    <Value>добавить в корзину</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="home.ProbleminLoading">
+    <Value>Проблема при загрузке</Value>
+  </LocaleResource>
+      
+  <LocaleResource Name="Page.ComboDetails.SelectSchedule">
+    <Value>Выберите расписание</Value>
+  </LocaleResource>      
+  
+  <LocaleResource Name="Page.ComboDetails.GetTicket">
+    <Value>Получить билет</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ComboDetails.ScheduleSelected"><Value> <![CDATA[Расписание <strong> {0}</strong > выбрано. Перейдем к следующему занятию...]]></Value></LocaleResource>  
+  
+  <LocaleResource Name="Schedule.Available">
+    <Value>Доступный</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Common.For">
+    <Value>Для</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="Common.Select">
+    <Value>Выбирать</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Common.Selected">
+    <Value>Выбрано</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Common.addtocartsuccess">
+    <Value><![CDATA[Ваш товар успешно добавлен в <br/><strong><a href="/cart">корзину.</a></strong>]]></Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Remove">
+    <Value>Удалять</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Sample_Seo_Image">
+    <Value>/</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.SuggestionsForYou">
+    <Value>Предложения для вас</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="tamara.desc">
+    <Value>Или разделить на 4 платежа по {0} - без штрафов за просрочку платежа</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.changenumber">
+    <Value>изменить номер</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Schedule.Left">
+    <Value>{0} осталось</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.EmailUpdated">
+    <Value>Email обновлен. Пожалуйста, проверьте по ссылке, отправленной на ваш новый адрес.</Value>
+  </LocaleResource>
+  
+
+  <LocaleResource Name="Profile.Unverified">
+    <Value>Непроверенный</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="pagetitle.balance">
+    <Value>Баланс</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Deals.Endsin">
+    <Value>ينتهي في</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Package.ExtraDiscountMessage">
+    <Value><![CDATA[<strong>{0}</strong> дополнительная скидка будет использована при оформлении заказа.]]></Value>
+  </LocaleResource>
+
+  <LocaleResource Name="schedule.promoted.title">
+    <Value>Показать продвигаемые расписания</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="scheduletime.nextday">
+    <Value>На следующий день</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="profile.VerificationFailed">
+    <Value>Проверка электронной почты не удалась</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Home.categories.Allcategories">
+    <Value>Все категории</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Page.Activity.CustomerPickupLocation">
+    <Value>Забрать из Ваше местоположение</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.PickUpFrom">
+    <Value>Забрать из</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.Locations">
+    <Value>локаций</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Requests.received.message">
+    <Value>Мы получили ваш запрос. Один из наших торговых представителей свяжется с вами в ближайшее время.</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Activity.RatingsAndReviews">
+    <Value>Рейтинги и обзоры</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Rates">
+    <Value>{0} ставки</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews">
+    <Value>{0} отзывы</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews.Outof">
+    <Value>{0} из {1}</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews.star">
+    <Value>{0} звезда</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews.Noreviews">
+    <Value>Ни один отзыв не был добавлен</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews.FilteredBy">
+    <Value>Отфильтровано по</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Reviews.SeeAllReviews">
+    <Value>Посмотреть все отзывы</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="PageTitle.Business">
+    <Value>Бизнес</Value>
+  </LocaleResource>
+
+  .  <LocaleResource Name="Page.Activity.Facilities">
+    <Value>Удобства</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.Enquirysubmitted">
+    <Value>Запрос отправлен</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.ActivitiesDetails.MoreDates">
+    <Value>Больше дат</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.ActivitiesDetails.BestPrice">
+    <Value>Лучшая цена</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.ActivitiesDetails.Promotion">
+    <Value>Повышение</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.ActivitiesDetails.SelectDate">
+    <Value>Выберите дату</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.ActivitiesDetails.Change">
+    <Value>Изменять</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="page.checkout.ServiceFee">
+    <Value>Платазаобслуживание</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Free">
+    <Value>Бесплатно</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="payment.splitpay">
+    <Value>Разделите ваш платеж</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Page.ActivitiesDetails.requirement.Extrainformation">
+    <Value>Требуется дополнительная информация</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.ActivitiesDetails.requirement.LeadGuestDetails">
+    <Value>Данные о главном госте</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.info.pickupaddress.creditpaid">
+    <Value>Оплачено в кредит</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Product.Detail.Text.MobileTicketsAccepted">
+    <Value>Принимаются мобильные билеты</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Home.categories.categories">
+    <Value>Категории</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="activity.SelectYourLocation">
+    <Value>Выберите свое местоположение</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="activity.Searchforyourlocation">
+    <Value>Поиск вашего местоположения</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="activity.Noresultsfound">
+    <Value>Не найдено</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="common.Readless">
+    <Value>Читать меньше</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="activity.Packages">
+    <Value>Пакеты</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="activity.Points">
+    <Value>{0} баллов</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Common.Close">
+    <Value>закрывать</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Warning">
+    <Value>Предупреждение</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Error">
+    <Value>Ошибка</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Notification">
+    <Value>Уведомление</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.NotFound">
+    <Value>Нет уведомлений для отображения.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.filter.search">
+    <Value>Поиск</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.filter.bookingdate">
+    <Value>Дата бронирования</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.filter.scheduleDate">
+    <Value>Дата расписания</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.table.PackageName">
+    <Value>Имя пакета</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.vendororder.PickupLocation">
+    <Value>Место получения</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.vendororder.Customersdetails">
+    <Value>Данные о клиентах</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.vendororder.Customerphonenumber">
+    <Value>Номер телефона клиента</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.vendororder.CopyLocation">
+    <Value>Копировать местоположение</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Common.ImageAlt">
+    <Value>Переход к {0}</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="PageTitle.Deals.Description">
+    <Value>Экономьте до 70% на вещах, которые вам нужны каждый день, с билетами Dojoin, которые предлагают невероятные дополнительные скидки.</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Admin.DT.Info">
+    <Value>_START_-_END_ of _TOTAL_ предметы</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Admin.DT.Paginate.Next">
+    <Value>Следующий</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Admin.DT.Paginate.Previous">
+    <Value>Предыдущий</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Admin.DT.EmptyTable">
+    <Value>Данные в таблице отсутствуют.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Admin.DT.InfoEmpty">
+    <Value>Нет записей</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Product.Detail.Text.Saved">
+    <Value>Сохранено</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Product.Detail.non-Refundable">
+    <Value>Не возмещается</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Product.Detail.Refundable">
+    <Value>Возвратный</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.Activity.CancellationPolicy">
+    <Value>
+      <![CDATA[
+<li>Онлайн-платежи можно вернуть на банковский счет или кошелек, тогда как платежи через кошелек или баллы можно вернуть только на баланс кошелька.</li>
+<li>Обработка прямого возврата средств на банковский счет может занять 10–15 рабочих дней.</li>
+<li>Возврат средств на баланс кошелька будет произведен немедленно и может быть использован только в приложении DoJoin или на веб-сайте.</li>
+<li>Возврат средств не производится в случае возникновения проблем, связанных с качеством или удовлетворенностью мероприятием.</li>
+  ]]>
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.CancellationPolicy.Title">
+    <Value>Политика отмены</Value>
+  </LocaleResource>
+
+</Language>

@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Copyright>Copyright © DoJoin Solutions, Ltd</Copyright>
+    <Company>DoJoin Solutions, Ltd</Company>
+    <Authors>DoJoin Solutions, Ltd</Authors>
+    <Version>4.80</Version>
+    <Description>The DoJoin.Data project contains a set of classes and functions for reading from and writing to a database or other data store. It helps separate data-access logic from your business objects.</Description>
+    <PackageProjectUrl>https://platform.dojoin.com/</PackageProjectUrl>
+    <RepositoryType>Git</RepositoryType>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Extend\Migrations\**" />
+    <EmbeddedResource Remove="Extend\Migrations\**" />
+    <None Remove="Extend\Migrations\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentMigrator" Version="5.2.0" />
+    <PackageReference Include="FluentMigrator.Runner" Version="5.1.0" />
+    <PackageReference Include="linq2db" Version="5.4.1" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.0" />
+    <PackageReference Include="MySqlConnector" Version="2.3.7" />
+    <PackageReference Include="Npgsql" Version="8.0.3" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+    <PackageReference Include="System.Net.NameResolution" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DoJoin.Core\DoJoin.Core.csproj" />
+  </ItemGroup>
+
+</Project>

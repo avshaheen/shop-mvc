@@ -1,0 +1,141 @@
+﻿@{
+    var currectStore = _storeContext.GetCurrentStore();
+}
+
+
+<header class="header-area header-style-1 header-height-2">
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderBefore })
+
+    <div class="header-top header-top-ptb-1 d-none d-lg-block">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12">
+                    <div class="header-info header-info-right">
+                        <ul>
+                            <li>Need help? Call Us: <strong class="text-brand"> @currectStore.CompanyPhoneNumber</strong></li>
+                            <li>
+                                @await Html.PartialAsync("_ShopLanguageSelector")
+                            </li>
+                            @*<li>
+                                @await Html.PartialAsync("_ShopCurrencySelector")
+                            </li>*@
+                            @* <li>
+                                @await Component.InvokeAsync(typeof(TaxTypeSelectorViewComponent))
+                            </li> *@
+                        </ul>
+                    </div>
+                </div>
+                @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderSelectors })
+            </div>
+        </div>
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderMiddle })
+    <div class="header-middle header-middle-ptb-1 d-none d-lg-block">
+        <div class="container">
+            <div class="header-wrap">
+                <div class="logo logo-width-1">
+                    @await Html.PartialAsync("_Logo")
+                </div>
+                <div class="header-right">
+                    @await Html.PartialAsync("_ShopSearchBox")
+                    <div class="header-action-right">
+                        <div class="header-action-2">
+
+                            <div class="header-action-icon-2">
+                                <a href="@Url.RouteUrl("ShopWishlist")">
+                                    <img class="svgInject" alt="icon-heart" src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-heart.svg">
+                                    <span class="pro-count qty-wishlist blue"></span>
+                                </a>
+                                <a href="@Url.RouteUrl("ShopWishlist")"><span class="lable">@T("Wishlist")</span></a>
+                            </div>
+                            <div class="header-action-icon-2">
+                                <a class="mini-cart-icon" href="@Url.RouteUrl("ShoppingCart")">
+                                    <img alt="icon cart" src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-cart.svg">
+                                    <span class="pro-count qty-cart blue"></span>
+                                </a>
+                                <a href="@Url.RouteUrl("ShoppingCart")"><span class="lable">@T("ShoppingCart")</span></a>
+
+                                @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+                            </div>
+                            <div class="header-action-icon-2">
+                                @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="header-bottom header-bottom-bg-color sticky-bar">
+        <div class="container">
+            <div class="header-wrap header-space-between position-relative">
+                <div class="logo logo-width-1 d-block d-lg-none">
+                    @await Html.PartialAsync("_Logo")
+                </div>
+                <div class="header-nav d-none d-lg-flex">
+                    @await Component.InvokeAsync(typeof(TopMenuViewComponent))
+                </div>
+                <div class="hotline d-none d-lg-flex">
+                    <img src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-headphone.svg" alt="hotline">
+                    <p>@currectStore.CompanyPhoneNumber<span>24/7 Support Center</span></p>
+                </div>
+                <div class="header-action-icon-2 d-block d-lg-none">
+                    <div class="burger-icon burger-icon-white">
+                        <span class="burger-icon-top"></span>
+                        <span class="burger-icon-mid"></span>
+                        <span class="burger-icon-bottom"></span>
+                    </div>
+                </div>
+                <div class="header-action-right d-block d-lg-none">
+                    <div class="header-action-2">
+                        <div class="header-action-icon-2">
+                            <a href="@Url.RouteUrl("ShopWishList")">
+                                <img alt="icon-heart" src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-heart.svg">
+                                <span class="pro-count qty-wishlist white"></span>
+                            </a>
+                        </div>
+                        @if (userAgentHelper.IsMobileDevice())
+                        {
+                            <div class="header-action-icon-2">
+                                <a class="mini-cart-icon" aria-label="@T("ShoppingCart")" href="@Url.RouteUrl("ShoppingCart")">
+                                    <img alt="icon-cart" src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-cart.svg">
+                                    <span class="pro-count qty-cart white"></span>
+                                </a>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="header-action-icon-2">
+                                <a class="mini-cart-icon" aria-label="@T("ShoppingCart")" href="#">
+                                    <img alt="icon-cart" src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-cart.svg">
+                                    <span class="pro-count qty-cart white"></span>
+                                </a>
+
+                                @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+                            </div>
+                        }
+
+
+
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderAfter })
+</header>
+
+ @await Html.PartialAsync("_ShopMobileNavigation")
+
+
+
+
+<script asp-location="Footer">
+    $(".search-style-2 form input").css("background-image" , "unset");
+    $(".btn-search").css("background-color","inherit !important");
+</script>

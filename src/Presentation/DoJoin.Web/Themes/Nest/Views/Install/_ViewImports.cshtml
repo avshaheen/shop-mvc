@@ -1,0 +1,13 @@
+﻿@*localization service for installation service
+    we do not use standard dojoinWeb localization because database is not installed yet
+    locale resources for installation process are stored into \App_Data\Localization\Installation directory*@
+@inject IInstallationLocalizationService ILS
+
+@removeTagHelper *, DoJoin.Web.Framework
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@using DoJoin.Data
+@using DoJoin.Services.Common
+@using static DoJoin.Services.Common.DoJoinLinksDefaults
+@using DoJoin.Web.Models.Install
+@using DoJoin.Web.Infrastructure.Installation

@@ -1,0 +1,127 @@
+﻿@model HeaderModel
+
+
+<ul class="list-unstyled">
+    @if (!Model.IsLogedIn)
+    {
+        <li class="ItemBox d-none d-md-flex ">
+            <a href="#" class="Link" data-bs-toggle="modal" aria-label="@T("popup.login")" data-bs-target="#@nameof(LoginWithPasswordViewComponent)">
+                <div class="d-flex align-items-center">
+                    <i class="Icon c-icon" data-icon="Ģ"></i>
+                    <span>@T("Menu.Profile.Link.login")</span>
+                </div>
+                <div><i class="c-icon" data-icon=")"></i> </div>
+            </a>
+        </li>
+    }
+
+    @if (Model.IsLogedIn)
+    {
+        <li class="ItemBox">
+            <a href="@Url.RouteUrl("CustomerProfile")" class="Link">
+
+                <div class="d-flex align-items-center">
+                    <i class="Icon c-icon" data-icon="P"></i>
+                    <span>@T("Menu.Profile.Link.PersonalInformation")</span>
+                </div>
+                <div><i class="c-icon" data-icon=")"></i> </div>
+
+            </a>
+        </li>
+    }
+    @if (Model.ShowCurrency)
+    {
+        <li class="ItemBox">
+            <a href="#" class="Link" data-bs-toggle="modal" aria-label="@T("Menu.Profile.Currency")" data-bs-target="#@nameof(CurrencySelectorViewComponent)">
+                <div class="d-flex align-items-center">
+                    <i class="Icon c-icon" data-icon="E"></i>
+                    <span>@T("Menu.Profile.Currency")</span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="SelectedItem">@Model.CurrencyName</span>
+                    <div><i class="c-icon" data-icon=")"></i> </div>
+
+                </div>
+
+            </a>
+        </li>
+}
+    @if (Model.ShowLanguage)
+    {
+        <li class="ItemBox">
+            <a href="#" class="Link" data-bs-toggle="modal" aria-label="@T("Menu.Profile.Language")" data-bs-target="#@nameof(LanguageSelectorViewComponent)">
+                <div class="d-flex align-items-center">
+                    <i class="Icon c-icon" data-icon="ģ"></i>
+                    <span>@T("Menu.Profile.Language")</span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="SelectedItem">@Model.LanguageName</span>
+                    <div><i class="c-icon" data-icon=")"></i> </div>
+                </div>
+
+
+            </a>
+        </li>
+    }
+    @if (Model.IsLogedIn)
+    {
+        if (!userAgentHelper.IsMobileDevice())
+        {
+            <li class="ItemBox">
+                <a href="@Url.RouteUrl("Wishlist")" class="Link">
+                    <div class="d-flex align-items-center">
+                        <i class="Icon c-icon" data-icon="A"></i>
+                        <span>@T("Menu.Profile.Link.Wishlist")</span>
+                    </div>
+                    <div><i class="c-icon" data-icon=")"></i> </div>
+
+                </a>
+            </li>
+        }
+    }
+    <li class="ItemBox">
+        <a href="@Url.RouteTopicUrl("help-center")" class="Link">
+            <div class="d-flex align-items-center">
+                <i class="Icon c-icon" data-icon="B"></i>
+                <span>@T("Menu.Profile.Link.Help")</span>
+            </div>
+            <i class="ArrowIcon c-icon" data-icon=")"></i>
+        </a>
+    </li>
+    <li class="ItemBox">
+        <a href="@Url.RouteTopicUrl("aboutus")" class="Link">
+            <div class="d-flex align-items-center">
+                <i class="Icon c-icon" data-icon="C"></i>
+                <span>@T("Menu.Profile.Link.AboutUs")</span>
+            </div>
+            <div><i class="c-icon" data-icon=")"></i> </div>
+
+        </a>
+    </li>
+    <li class="ItemBox">
+        <a href="@store.WhatsAppLink" class="Link">
+            <div class="d-flex align-items-center">
+                <img src="/Themes/MainTheme/Content/Images/Public/whatsapp_support.svg" alt="@T("Menu.Profile.Link.Support")" />
+                <span>@T("Menu.Profile.Link.Support")</span>
+            </div>
+        </a>
+    </li>
+    <li class="ItemBox">
+        <a href="@Url.RouteTopicUrl("ourapp")" class="Link DownloadLink">
+            <div class="d-flex align-items-center">
+                <i class="Icon c-icon" data-icon="e"></i>
+                <span>@T("Menu.Profile.Link.DownloadApp")</span>
+            </div>
+            <div><i class="c-icon" data-icon=")"></i> </div>
+
+        </a>
+    </li>
+    @if (Model.IsLogedIn)
+    {
+        <li class="ItemBox text-decoration-underline">
+            <a href="@Url.RouteUrl("LogOut")" class="Link">
+                @T("Menu.Profile.Link.LogOut")
+            </a>
+        </li>
+    }
+</ul>

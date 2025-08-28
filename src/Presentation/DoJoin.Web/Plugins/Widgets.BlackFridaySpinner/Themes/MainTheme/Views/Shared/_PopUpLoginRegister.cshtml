@@ -1,0 +1,78 @@
+﻿@model string
+  
+        <!-- fisrt name input -->
+        <div data-mdb-input-init class="form-outline mb-3 firstname_box">
+            <input type="text" name="firstname" class="form-control firstname" autocomplete="off" />
+            <label class="form-label" for="firstname">@T("popup.firstname")</label>
+        </div>
+
+
+        <!-- last name input -->
+        <div data-mdb-input-init class="form-outline mb-3 lastname_box">
+            <input type="text" name="lastname" class="form-control lastname" autocomplete="off" />
+            <label class="form-label" for="lastname">@T("popup.lastname")</label>
+        </div>
+
+        @await Component.InvokeAsync(typeof(CountryRenderViewComponent))
+
+        <!-- mobile input -->
+        <div data-mdb-input-init class="form-outline mb-3 d-inline-flex phone_box">
+            <div class="position-absolute countryprefix">+</div>
+            <input type="text" inputmode="numeric" class="form-control countrycode" name="countrycode" maxlength="3"  autocomplete="tel-country-code"/>
+            <input type="number" class="form-control phonenumber" name="phonenumber"/>
+            <label class="form-label select-label" for="phonenumber">@T("popup.phonenumber")</label>
+        </div>
+
+        <!-- password input -->
+        <div data-mdb-input-init class="form-outline mb-3 password_box">
+            <input type="password" name="password" class="form-control password" autocomplete="current-password" />
+            <label class="form-label" for="password">@T("popup.password")</label>
+        </div>
+  
+
+    <script asp-location="Footer">
+
+    function _PopUpLoginRegister() {
+        let modal = "#@Model";
+
+        $(modal + " .countrycode").on("click", function () {
+            $(this).select();
+        });
+
+        $(modal + " .country").on("change", function () {
+            var optionSelected = $("option:selected", this);
+            $(modal + " .countrycode").val(optionSelected.data("phonecode"));
+            $(modal + " .phonenumber").val("");
+            $(modal + " .password").val("");
+            $(modal + " .phonenumber").focus();
+        });
+
+        //setup before functions
+        let typingTimer;                //timer identifier
+        let doneTypingInterval = 5000;  //time in ms, 5 seconds for example
+        let $input = $(modal + " .countrycode");
+
+        //on keyup, start the countdown
+        $input.on('keyup', function () {
+            clearTimeout(typingTimer);
+            typingTimer = setTimeout(doneTyping($(this).val()), doneTypingInterval);
+        });
+
+        //on keydown, clear the countdown
+        $input.on('keydown', function () {
+            clearTimeout(typingTimer);
+        });
+
+        //user is "finished typing," do something
+        function doneTyping(selected) {
+            $(modal + " .country").find('option[data-phonecode="' + selected + '"]').prop('selected', 'selected').trigger('change');
+
+        }
+
+        $(modal + " .country").change();
+
+
+
+    }
+    _PopUpLoginRegister();
+    </script>

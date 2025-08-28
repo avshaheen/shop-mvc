@@ -1,0 +1,248 @@
+﻿@model string
+
+<div id="front-@(Model)-box" class="front">
+    <div class="section-title">
+        <h2 class="title">@T("Checkout." + Model)</h2>
+    </div>
+    <div class="d-flex flex-wrap my-2"><i class="far fa-map-marker-alt"></i><div class="address mx-2"></div></div>
+    <div class="d-flex flex-wrap my-2"><i class="far fa-user"></i><div class="name mx-2"></div></div>
+    <button type="button" class="btn" id="change-@(Model)-btn">@T("changeOrSetAddress") <i class="far fa-angle-right mx-2"></i></button>
+</div>
+
+<div id="back-@(Model)-box" class="d-none back">
+    <div class="head d-flex justify-content-between mb-4">
+        <h6 class="font-weight-bold">@T("Checkout.Select" + Model)</h6>
+        <a class="close" title="close"><i class="fal fa-times"></i></a>
+    </div>
+    <div class="d-flex flex-wrap justify-content-start address-list" id="@(Model)list">
+        <div class="items">
+            <div class="create-new-@(Model) create">
+                <i class="far fa-plus mb-2"></i>
+                @T("Account.CustomerAddresses.AddNew")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script asp-location="Footer">
+
+    $('.loading-site').removeClass();
+
+    $(document).ready(function () {
+        var name = "";
+        var email = "";
+        $.ajax({
+            url: "/QuickOnePageCheckout/Qopc@(Model)List",
+            type: "Post",
+            dataType: "json",
+            data: {
+                name: name,
+                email: email,
+                __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val()
+            },
+            cache: false,
+            success: function (dataResult) {
+                //var dataResult = JSON.parse(dataResult);
+                var addresses = "";
+                if (dataResult.success == 1) {
+                    if (dataResult.item != null) {
+                        if (dataResult.item.length > 0) {
+                            $.each(dataResult.item, function (index) {
+                                var Selected = "";
+                                var selectedText = "@T("Checkout.BillToThisAddress")";
+
+                                if (dataResult.item[index].Selected) {
+                                    $('#front-@(Model)-box .address').html(dataResult.item[index].Address.Address1);
+                                    $('#front-@(Model)-box .name').html(dataResult.item[index].Address.FirstName + ' ' + dataResult.item[index].Address.LastName);
+                                    Selected = "checked";
+                                    selectedText = "@T("Checkout.BillToThisAddress")";
+                                }
+                                addresses += '<div class="items" data-value=' + "'" + JSON.stringify(dataResult.item[index].Address) + "'" + '>';
+                                addresses += '<div class="checkBox custom-control custom-radio @(Model)-item"><input type="radio" class="item custom-control-input" name="@(Model)-item" value="' + dataResult.item[index].Address.Id + '"  ' + Selected + '><label class="pr-2 m-0 custom-control-label" for="@(Model)-item">' + selectedText + '</label></div>';
+                                addresses += '<p class="font-weight-bold">' + dataResult.item[index].Address.Address1 + '</p>';
+                                addresses += '<p class="mb-2 text-secondary"><i class="fal fa-envelope-open mr-2"></i>' + dataResult.item[index].Address.Email + '</p>';
+                                addresses += '<p class="mb-2 text-secondary"><i class="fal fa-phone mr-2"></i>' + dataResult.item[index].Address.MobileNumber + '</p>';
+                                addresses += '<p class="mb-2 text-secondary"><i class="fal fa-user mr-2"></i>' + dataResult.item[index].Address.FirstName + ' ' + dataResult.item[index].Address.LastName + '</p>';
+                                addresses += '<div class="text-right del-edit-btns"><button type="button" data-value="' + dataResult.item[index].Address.Id + '" class="remove-@(Model) delete-address-button">حذف</button> <button data-value="' + dataResult.item[index].Address.Id + '" type="button"  class="edit-@(Model) edit-address-button">ویرایش</button></div>';
+                                addresses += '</div></div>';
+
+                            });
+                            $('#@(Model)list').prepend(addresses);
+                        }
+
+                    }
+                     else {
+                        create_address_@(Model)();
+                        }
+
+                }
+                else if (dataResult.success == 1) {
+                    alert(dataResult.message);
+                }
+                else if (dataResult.hasOwnProperty('redirect')) {
+                    window.location.replace(dataResult.redirect);
+                }
+            }
+        });
+
+        $("#change-@(Model)-btn").on("click", function () {
+            $("#front-@(Model)-box").addClass("d-none");
+            $("#back-@(Model)-box").removeClass("d-none");
+            $(".item[checked]").each(function () {
+                $(".item[checked]").addClass("checked");
+                $(".item.checked").parents(".items").addClass("selected");
+            })
+            if ($(window).width() > 767) {
+                var maxHeight = Math.max.apply(null, $(".back .items").map(function () {
+                    return $(this).height();
+                }).get());
+                $(".back .items").height(maxHeight);
+            }
+        });
+        $("#back-@(Model)-box .close").on("click", function () {
+            $("#front-@(Model)-box").removeClass("d-none");
+            $("#back-@(Model)-box").addClass("d-none");
+        });
+    });
+
+    $(document).ready(function () {
+        //add addresss
+        $(".create-new-@(Model)").on("click", function () {
+            create_address_@(Model)();
+        });
+
+        //Set Address
+        $(document).on("click", ".@(Model)-item", function () {
+            Select@(Model)($(this).find('input').val());
+        });
+
+        //Edit Address
+        $(document).on("click", ".edit-@(Model)", function () {
+            var model = $(this).parent().parent().data('value');
+            $(".field-validation-valid").html("");
+            $(".field-validation-error").html("");
+            $.each(model, function (key, value) {
+                $("#" + key).val(value);
+            });
+            $.each(model.CustomAddressAttributes, function (key, value) {
+                $("#address_attribute_" + value.Id).val(value.DefaultValue);
+            });
+
+            setTimeout(
+                function () {
+
+                    if (model.CountryId > 0) {
+                        $("#CountryId").change();
+                    }
+
+                    setTimeout(
+                        function () {
+
+                            $("#StateProvinceId").val(model.StateProvinceId);
+
+                        }, 500);
+
+                }, 500);
+
+
+            setTimeout(
+                function () {
+                    if (model.CountryId > 0 && model.StateProvinceId > 0) {
+                        $("#StateProvinceId").change();
+                    }
+                    setTimeout(
+                        function () {
+
+                            $("#CityId").val(model.CityId);
+
+                        }, 100);
+                }, 2000);
+
+
+
+            $('#addressModal .modal-footer').html('<button onclick="CreateUpdate@(Model)()" id="submit-@(Model)" type="button" class="btn btn-red primary-btn button-1"><i class="far fa-check mr-2"></i>تایید و ثبت آدرس</button>');
+            $('#addressModal .modal-header h6').html(@T("Checkout.EditAddress")');
+            $('#addressModal').modal('show');
+        });
+
+        //Remove Address
+        $(document).on("click", ".remove-@(Model)", function () {
+            if (confirm("@T("Common.AreYouSure")")) {
+                QopcDelete@(Model)($(this).data('value'));
+            }
+            return false;
+        });
+    });
+
+    function create_address_@(Model)() {
+            $(".address-create-edit").trigger("reset");
+            $(".field-validation-valid").html("");
+            $(".field-validation-error").html("");
+        $('#addressModal .modal-footer').html('<button onclick="CreateUpdate@(Model)()" id="submit-@(Model)" type="button" class="btn btn-red primary-btn button-1"><i class="far fa-check mr-2"></i>تایید و افزودن آدرس</button>');
+            $('#addressModal .modal-header h6').html('@T("Checkout.NewAddress")');
+            $('#addressModal').modal('show');
+    }
+
+    function Select@(Model)(addressId) {
+        $.ajax({
+            url: "/QuickOnePageCheckout/QopcSelect@(Model)",
+            type: "json",
+            data: {
+                addressId: addressId,
+                __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val()
+            },
+            cache: false,
+            success: function (dataResult) {
+                if (dataResult.hasOwnProperty('redirect')) {
+                    window.location.replace(dataResult.redirect);
+                }
+            }
+        });
+    }
+
+    function QopcDelete@(Model)(addressId) {
+        var strdata = {
+            addressId: addressId,
+            __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val()
+        };
+        $.ajax({
+            url: "/QuickOnePageCheckout/QopcDeleteAddress",
+            type: "json",
+            data: strdata,
+            cache: false,
+            success: function (dataResult) {
+                if (dataResult.hasOwnProperty('redirect')) {
+                    window.location.replace(dataResult.redirect);
+                }
+            }
+        });
+    }
+
+    function CreateUpdate@(Model)() {
+        var formData = $("#address-create-edit");
+
+          $.ajax({
+              url: "/QuickOnePageCheckout/QopcCreateUpdate@(Model)",
+              type: "POST",
+              dataType: 'json',
+              contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+              data: formData.serialize(),
+              cache: false,
+            success: function (dataResult) {
+                if (dataResult.hasOwnProperty('redirect')) {
+                   window.location.replace(dataResult.redirect);
+                }
+                else {
+                    $.each(dataResult.message, function (key, value) {
+                       // console.log(dataResult.message[key].Name);
+                        $("[data-valmsg-for='" + dataResult.message[key].Name + "']").html("");
+                        $("[data-valmsg-for='" + dataResult.message[key].Name + "']").html(dataResult.message[key].Error);
+                        $("[data-valmsg-for='" + dataResult.message[key].Name + "']").removeClass("field-validation-valid");
+                        $("[data-valmsg-for='" + dataResult.message[key].Name + "']").addClass("field-validation-error");
+                    });
+
+                }
+            }
+        });
+    }
+</script>

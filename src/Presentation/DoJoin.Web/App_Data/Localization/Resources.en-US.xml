@@ -1,0 +1,1802 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language Name="English" IsDefault="true" IsRightToLeft="false">
+  <LocaleResource Name="Menu.Search">
+    <Value>Search</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Search.SeeAllResultFor">
+    <Value>See all results for</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Cart">
+    <Value>Cart</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Orders">
+    <Value>Orders</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Business">
+    <Value>Business</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.BecomeAVendor">
+    <Value>Sell On DoJoin</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Notification">
+    <Value>Notifications</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.DownloadAppTitle">
+    <Value>Download App</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.DownloadAppSubTitle">
+    <Value>Download the app to join your favorite activities more easily and quickly.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.AppleStore">
+    <Value>https://apps.apple.com/us/app/dojoin/id1543208115</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.AppleStore.Alt">
+    <Value>Apple Store</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.GooglePlayStore">
+    <Value>https://play.google.com/store/apps/details?id=com.dojoin</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Download.Link.GooglePlayStore.Alt">
+    <Value>Google Play Store</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Instagram">
+    <Value>https://www.instagram.com/dojoinapp/</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Instagram.Alt">
+    <Value>DoJoin Instagram account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.LinkedIn">
+    <Value>https://www.linkedin.com/company/dojoin/mycompany/</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.LinkedIn.Alt">
+    <Value>DoJoin LinkedIn account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Twitter">
+    <Value>https://twitter.com/dojoinapp</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Twitter.Alt">
+    <Value>DoJoin Twitter account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Facebook">
+    <Value>https://www.facebook.com/dojoinapp</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.SocialMedia.Link.Facebook.Alt">
+    <Value>DoJoin Facebook account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.PaymentMethods.Title">
+    <Value>Ways you can pay</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.Start">
+    <Value>2024 Dojoin.com all right reserved</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.Center.Title">
+    <Value>Powered by DoJoin</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.Center.Link.Title">
+    <Value>System &amp; Software</Value>
+  </LocaleResource>
+  <LocaleResource Name="Footer.Bottom.End">
+    <Value>DoJoin Marketing Services LLC</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.BookNow">
+    <Value>Book Now</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.UserNameSubTitle">
+    <Value>Thanks for being a DoJoin customer</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Balance">
+    <Value>Balance</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Balance.Title">
+    <Value>Your total assets</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Balance.AvailablePoints">
+    <Value>Available points</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.MyAccount">
+    <Value>My Account</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Language">
+    <Value>Language</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Currency">
+    <Value>Currency</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.PersonalInformation">
+    <Value>Personal information</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.Wishlist">
+    <Value>Wishlist</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.PrivacyAndSecurity">
+    <Value>Privacy &amp; security</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.Help">
+    <Value>Help</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.AboutUs">
+    <Value>About us</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.DownloadApp">
+    <Value>Download App</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.LogOut">
+    <Value>Log out</Value>
+  </LocaleResource>
+  <LocaleResource Name="Menu.Profile.Link.Login">
+    <Value>Log In</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Explore">
+    <Value>Explore</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Profile">
+    <Value>Profile</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Orders">
+    <Value>Orders</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Wishlist">
+    <Value>Wishlist</Value>
+  </LocaleResource>
+  <LocaleResource Name="MobileMenu.Link.Deals">
+    <Value>Deals</Value>
+  </LocaleResource>
+  <LocaleResource Name="SideButtons.Deals">
+    <Value>Deals</Value>
+  </LocaleResource>
+  <LocaleResource Name="SideButtons.BackToTop">
+    <Value>Back To Top</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.ServerError">
+    <Value>Sorry, we encountered an issue while loading the data,PLease Contact with Operator"</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.ResultNot200">
+    <Value>Sorry, we encountered an issue while loading the data. Please try again."</Value>
+  </LocaleResource>
+  <LocaleResource Name="Common.Result.Unauthorized">
+    <Value>Unauthorized</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.ExploreSearchEmpty">
+    <Value>Sorry, We couldn't find anything</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.Filters">
+    <Value>Filters</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.ClearFilters">
+    <Value>Clear Filters</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.AbuDhabi">
+    <Value>Abu Dhabi</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.Dubai">
+    <Value>Dubai</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.Sharjah">
+    <Value>Sharjah</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.Ajman">
+    <Value>Ajman</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.City.RasAlKhaimah">
+    <Value>Ras Al Khaimah</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Price.UpTo100">
+    <Value>Up to 100</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Price.100To200">
+    <Value>100 - 200</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Price.200To300">
+    <Value>200 - 300</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.From">
+    <Value>From</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.To">
+    <Value>To</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.Go">
+    <Value>Go</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Date.Text">
+    <Value>Date</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Morning">
+    <Value>Morning</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Afternoon">
+    <Value>Afternoon</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Evening">
+    <Value>Evening</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.Night">
+    <Value>Night</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.05AMTo12PM">
+    <Value>05:00 AM - 12:00 PM</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.12PMTo05PM">
+    <Value>12:00 PM - 05:00 PM</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.05PMTo09PM">
+    <Value>05:00 PM - 09:00 PM</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Time.09PMTo05AM">
+    <Value>09:00 PM - 05:00 AM</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.LessThan1Hour">
+    <Value>Less than 1 hour</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.1To4Hours">
+    <Value>1 to 4 hours</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.4HoursTo1Day">
+    <Value>4 hours to 1 day</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Duration.MoreThan1Day">
+    <Value>More than 1 day</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Button.ShowResults">
+    <Value>Show Results</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.City">
+    <Value>City</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Time">
+    <Value>Time</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Price">
+    <Value>Price</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Duration">
+    <Value>Duration</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.Date">
+    <Value>Date</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Title.CategoryTypes">
+    <Value>Category Types</Value>
+  </LocaleResource>
+  <LocaleResource Name="Explore.Filters.Text.Clear">
+    <Value>Clear</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Product.Detail.Text.Save">
+    <Value>Save</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.DetailsAndHighlights">
+    <Value>Details &amp; Highlights</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.Overview">
+    <Value>Overview</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.Location">
+    <Value>Location</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.From">
+    <Value>From</Value>
+  </LocaleResource>
+  <LocaleResource Name="Product.Detail.Text.Upgrade">
+    <Value>Upgrade</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.welcome">
+    <Value>Welcome to DoJoin</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.desc">
+    <Value>Please confirm your country code and enter your phone number.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.password">
+    <Value>Password</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="popup.phonenumber">
+    <Value>Phone Number</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.login">
+    <Value>Login</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.forgetpass">
+    <Value>
+      Reset Password
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.country">
+    <Value>Country</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.or">
+    <Value>or</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.loginotp">
+    <Value>Login with OTP</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup">
+    <Value>Sign Up</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup.question">
+    <Value>Don’t Have An Account?</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="header.signup">
+    <Value>Sign Up</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.firstname">
+    <Value>First name</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.lastname">
+    <Value>Last name</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup.haveanaccount">
+    <Value>Have An Account?</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.signup.pointtext">
+    <Value><![CDATA[Get <strong>{0} Points ({1})</strong> By completing the profile.]]></Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.agreement">
+    <Value>
+      By continuing you agree to our {0} &amp; {1}
+    </Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="popup.termsoftervices">
+    <Value>Terms of Services</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.privacypolicy">
+    <Value>Privacy Policy</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.rememberyourpassword">
+    <Value>Remember Your Password?</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.rememberyourpassword.dec">
+    <Value>
+      Enter the phone number associated with your account.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.sent">
+    <Value>
+      <![CDATA[We’ve sent to <span class="fw-bold phonenumber"></span> an SMS with the code.]]>
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.Havenntreceivedsms">
+    <Value>Haven’t received an SMS?</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.sendagain">
+    <Value>Send again</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.continue">
+    <Value>Continue</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.loginotp">
+    <Value>Login with OTP</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.loginwithpassword">
+    <Value>Login with Password</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.confirm">
+    <Value>Confirm</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.newpassword">
+    <Value>New password</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.verifycode.Enterpassword">
+    <Value>
+      Enter your new password and confirm it.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.LetsExplore">
+    <Value>Let’s Explore</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.thumbnailsAlt">
+    <Value>DoJoin Attractions Dubai</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.UserAvatar">
+    <Value>../../Images/Public/UserAvatar.svg</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.READ_MORE">
+    <Value>Read more</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.BOOK_NOW">
+    <Value>Book now</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.all">
+    <Value>See All</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.doJoinBalance">
+    <Value>DoJoin Balance</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.doJoinBalance">
+    <Value>DoJoin Balance</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.YOUR_BALANCE_IS">
+    <Value>
+      Your wallet balance is {0} Join the exciting activities...
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.GetGift">
+    <Value>
+      Get a gift of {0} by registration
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.LETS_GO">
+    <Value>Let’s Go</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Homepage.register">
+    <Value>Register Now</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.deals.badge.new">
+    <Value>New</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.DoJoinDeals">
+    <Value>DoJoin Deals</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.DoJoinwhatsappsupport">
+    <Value>DoJoin WhatsApp Support</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="MobileMenu.Link.Home">
+    <Value>Home</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.yourprofile">
+    <Value>Your Profile</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Menu.Profile.Link.Support">
+    <Value>Support</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Menu.Profile.Link.Support">
+    <Value>Support</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Profile.Notif.ThisMonth">
+    <Value>This Month</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.ThisWeek">
+    <Value>This Week</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.Today">
+    <Value>Today</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Profile.Notif.YearPrefix">
+    <Value> years ago</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.MonthPrefix">
+    <Value> month ago</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.weekPrefix">
+    <Value> week ago</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.dayPrefix">
+    <Value> days ago</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.hourPrefix">
+    <Value> hours ago</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.minPrefix">
+    <Value> minutes ago</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.secPrefix">
+    <Value> seconds ago</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.Profile">
+    <Value>Profile</Value>
+  </LocaleResource>
+  <LocaleResource Name="PageTitle.BecomeVendor">
+    <Value>Become a vendor</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.ShoppingCart">
+		<Value>Cart</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.ChangeProfilePhoto">
+    <Value>Change Profile Photo</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.Remove">
+    <Value>Remove</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.ProfileInformation">
+    <Value>Profile Information</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.SavedCards">
+    <Value>Saved Cards</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.PhoneandEmail">
+    <Value>Phone and Email</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Profile.ChangePassword">
+    <Value>Change Password</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.gender">
+    <Value>Gender</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.Birthdate">
+    <Value>Birthdate</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.save">
+    <Value>Save</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.OldPassword">
+    <Value>Old Password</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.profile.Birthdate.hint">
+    <Value>Enter your date of birth to receive a gift from DoJoin team.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.Processing">
+    <Value>Your refund request is being processed.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.WillBeRefunded">
+    <Value>It will be refunded</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.Refunded">
+    <Value>Refunded</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Refund.Status.NotIncluded">
+    <Value>Does not include refund</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Modal.CompleteYourProfile">
+    <Value>Complete your profile</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.continue">
+    <Value>Continue</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.CompleteYourProfile.desc">
+    <Value>To use the selected service, you need to complete the following information.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.email">
+    <Value>Email</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.city">
+    <Value>City</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.address">
+    <Value>Address</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.zip">
+    <Value>Zip</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Price">
+    <Value>Total Price</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Cart">
+    <Value>Cart</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Minutes">
+    <Value>Minutes</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.More">
+    <Value>More </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.YourOrder">
+    <Value>Your Orders</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Complete.Button">
+    <Value>Complete</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Items.Refunds">
+    <Value>Refund Requests</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Title">
+    <Value>Orders</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.NotFound.text">
+    <Value>Here you will find your orders for all the exciting activities you booked.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.FindActivity.Button">
+    <Value>Find Your Activity</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Title">
+    <Value>Pending Orders</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Unpaid">
+    <Value>Unpaid</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Total">
+    <Value>Total Price</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.OrderNumber">
+    <Value>Order Number </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Pending.Pay.Button">
+    <Value>Pay Now</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.Ticket.Title">
+    <Value>Next 7 Day Tickets</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.Title">
+    <Value>Your Orders</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.TotalPrice">
+    <Value>Total Price</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.NotFound">
+    <Value>Here you will find your orders for all the exciting activities you booked.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.FindActivity.Button">
+    <Value>Find Your Activity</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.TaxInvoice">
+    <Value>Tax Invoice</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.OrderNumber">
+    <Value>Order Number </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.YourOrder.OrderDetail.Button">
+    <Value>See all items in your order </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TRN">
+    <Value>TRN</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Subtotal">
+    <Value>Subtotal</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.OrderNumber">
+    <Value>Order Number </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TotalDiscount">
+    <Value>Total Discount</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.UsePoints">
+    <Value>Use the Points</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="Order.TaxInvoice.TotalAmount">
+    <Value>Total Amount Excl. VAT</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TRN.Text">
+    <Value>1234567890</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.OrderNumber">
+    <Value> Order Number </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Duration">
+    <Value> Duration: </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Ticket.Button">
+    <Value> Your Ticket </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Cansel.Button">
+    <Value> Cancel </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="OrderDetail.Review.Button">
+    <Value> Write a Review </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Refresh">
+    <Value>
+      Refresh your page. If your ticket is still
+      not updated, contact support.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Success.Pending">
+    <Value>
+      Your order successfully placed.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Success.Placed">
+    <Value>
+      Your order successfully placed.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Ticket.Status.Success.Uploaded">
+    <Value>
+      Your ticket successfully uploaded.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.YourOrders">
+    <Value>Your Orders</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TotalExcl.Vat">
+    <Value>Total Amount Excl. VAT</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Vat">
+    <Value>VAT 5%</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.TotalIncl">
+    <Value>Total Incl. VAT</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Wallet">
+    <Value>Paid by Wallet</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.OrderDetails">
+    <Value>Order Details</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="PageTitle.Order">
+    <Value>Order</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="YourOrder.Review.Button">
+    <Value> Write a Review </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.Submit">
+    <Value> Submit </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.YourReview">
+    <Value> Your Review </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Order.WriteReview">
+    <Value> How would you rate your experience? </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="YourOrder.Ticket.Button">
+    <Value> Your Ticket </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Order.TaxInvoice.Download">
+    <Value> Download</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="pagecart.empty">
+    <Value>Your cart is empty</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="pagecart.empty.desc">
+    <Value>
+      All of DoJoin is at your fingertips.<br />
+      Start joining...
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="pagecart.total">
+    <Value>Total({0} items):</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="tabby.Learn-more">
+    <Value>Learn more</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="common.checkout">
+    <Value>Checkout</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="tabby.desc">
+    <Value>or 4 interest-free payments of {0}</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Vouchers">
+    <Value>Vouchers &amp; Promotional Codes</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="page.checkout.EnterCode">
+    <Value>Enter Code</Value>
+  </LocaleResource>
+  
+
+  <LocaleResource Name="common.apply">
+    <Value>Apply</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="page.checkout.DiscountCode">
+    <Value>Discount Code:</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.DiscountCode.desc">
+    <Value>discount was applied to your order</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.AvailablePoints">
+    <Value>Available Points</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.PointsValue">
+    <Value>Points Value</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.UsethePoints">
+    <Value>Use the Points</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.UsetheWallet">
+    <Value>Use the Wallet</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalAmount">
+    <Value>Total Amount</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Paywith">
+    <Value>Pay with</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.ApplePay">
+    <Value>Apple Pay</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Debit">
+    <Value>Debit/Credit Card</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Payin4">
+    <Value>Tabby</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Useanycard">
+    <Value>Use any card.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Splitin4payments">
+    <Value>Tamara</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Nolatefees">
+    <Value>No late fees</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.XXXX-5690">
+    <Value>XXXX-XXXX-XXXX-{0}</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Expiresin">
+    <Value>Expires in: {0}/{1}</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.willbeearned">
+    <Value>Points will be earned for this reservation.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.addedtoyourwalletbalance">
+    <Value>It will be added to your wallet balance when you use this ticket</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.instantcashback">
+    <Value>instant cashback</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.submit">
+    <Value>Checkout &amp; Pay</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Summary">
+    <Value>Summary</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Discount">
+    <Value>Discount</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Subtotal">
+    <Value>Subtotal</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalDiscount">
+    <Value>Total Discount</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalAmountExclVAT">
+    <Value>Total Amount Excl. VAT</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.VAT">
+    <Value>VAT 5%</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.TotalInclVAT">
+    <Value>Total Include Vat</Value>
+  </LocaleResource>
+
+
+  <LocaleResource Name="page.checkout.ToBePaid">
+    <Value>To Be Paid</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.checkout.Price">
+    <Value>Price</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.TotalAssets">
+    <Value>Your Total Assets</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.AvailableFunds">
+    <Value>Available Funds</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.AvailablePoints">
+    <Value>Available Points</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.PointsValue">
+    <Value>Points Value</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.GiftCode.Title">
+    <Value>Gift Cards, Vouchers &amp; Promotional Codes</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.GiftCode.label">
+    <Value>Apply to Your Balance</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.ApplyButton">
+    <Value>Apply to Your Balance</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.Terms.Title">
+    <Value>By redeeming, you agree to the </Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.Terms.Link">
+    <Value>DoJoin Gift Card Terms.</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.SpecialDiscount.Title">
+    <Value>Your Special Discounts</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.balance.ExpireDate">
+    <Value>Expiry Date:</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.CopyButton">
+    <Value>Copy</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.Title">
+    <Value>Balance</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.balance.Gift.text">
+    <Value>
+      Once applied to your DoJoin account, the full gift card amount will be added to your wallet balance. Your wallet
+      balance does not expire and cannot be transferred to other accounts, redeemed for or for cash. If you buy with a
+      gift card, the amount will be returned to your wallet when it's applied for refund.
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentSuccessfulTitle">
+    <Value>Payment successful!</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.payment.page.balance.Redeemed">
+    <Value>Redeemed</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentSuccess.description">
+    <Value>Your order has been placed. We’ll send you a notification with your order details.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentSuccess.SeeOrderButton">
+    <Value>See Order</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentFailedTitle">
+    <Value>Payment failed!</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentFailed.description">
+    <Value>We are sorry, there was an error processing your payment. Please try again.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.payment.PaymentFailed.TryAgainButton">
+    <Value>Try Again</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="PageTitle.Checkout">
+    <Value>Checkout</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.Title">
+    <Value>Ticket Redemption</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.description.redemption">
+    <Value>Enter the reservation code provided by the customer. Note that if the customer is accepted, the ticket must be redeemed, otherwise the ticket will always be able to be presented and redeemed.</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.reservation.placeholder.input">
+    <Value>Enter Reservation Code</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.button.check">
+    <Value>Check</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.alert.ticket">
+    <Value>This ticket has not been confirmed yet</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.orderNumber.label">
+    <Value>Order Number:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.reservationCode.label">
+    <Value>Reservation Code:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.packageName.label">
+    <Value>Package Name:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.info.pickupAddress.label">
+    <Value>Pickup address:</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.button.redeem">
+    <Value>Redeem</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.alert.warning">
+    <Value>Warning</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.alert.warning.description">
+    <Value>The code is not recognized</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.title.result.search">
+    <Value>Result Search</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.title.orders">
+    <Value>Orders</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.createdFrom">
+    <Value>Created from</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.createdTo">
+    <Value>Created to</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.scheduleFrom">
+    <Value>Schedule from</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.scheduleTo">
+    <Value>Schedule to</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.orderNumber">
+    <Value>Order number</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.reservationCode">
+    <Value>Reservation Code</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.activity">
+    <Value>Activity</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.clearFilters">
+    <Value>Reset</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.filter.export">
+    <Value>Export</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.table.orderNumber">
+    <Value>Order Number</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.activityName">
+    <Value>Activity Name</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.amount">
+    <Value>Amount</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.unit">
+    <Value>Unit</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.status">
+    <Value>Status</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.creationTime">
+    <Value>Creation Time</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.scheduleTime">
+    <Value>Schedule Time</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.table.status.success">
+    <Value>Success</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.status.redeemed">
+    <Value>Redeemed</Value>
+  </LocaleResource>
+  <LocaleResource Name="page.business.table.status.canceled">
+    <Value>Canceled</Value>
+  </LocaleResource>
+  
+<LocaleResource Name="page.wishlist.create.title">
+    <Value>Create your first wishlist</Value>
+  </LocaleResource>  
+  
+<LocaleResource Name="page.blog">
+    <Value>Blog</Value>
+  </LocaleResource>
+  <LocaleResource Name="Homepage.from">
+    <Value>From</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="common.all">
+    <Value>All</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="product.detail.text.outofstock">
+    <Value>Out Of Stock</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Page.Order.YourReview.Tellusmore">
+    <Value>Tell us more.</Value>
+  </LocaleResource>
+      
+  <LocaleResource Name="common.Order.Submit">
+    <Value>Submit</Value>
+  </LocaleResource>
+   
+  <LocaleResource Name="Page.Activity.Deals.Title">
+    <Value>Deals</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.Activity.Deals.Button">
+    <Value>Redeem</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.Activity.Deals.Code">
+    <Value>Code :</Value>
+  </LocaleResource>
+  <LocaleResource Name="Page.Activity.Deals.Discount">
+    <Value>Extra Discount</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.Activity.Deals.Text">
+    <Value>If you redeem the voucher and continue shopping, the discount will be automatically applied to your purchase</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="product.detail.text.date">
+    <Value>Date</Value>
+  </LocaleResource>
+  <LocaleResource Name="PageTitle.Wishlist">
+    <Value>Wishlist</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="requestToCancel.title">
+    <Value>Request to Cancel</Value>
+  </LocaleResource>
+  <LocaleResource Name="requestToCancel.description">
+    <Value>Tell us your reason for canceling this activity.</Value>
+  </LocaleResource>
+  <LocaleResource Name="requestToCancel.your.feedback">
+    <Value>
+      Your feedback matter.<br/>
+      Is there anything else you'd like us to know?
+    </Value>
+  </LocaleResource>
+  <LocaleResource Name="requestRefund.cancel.link">
+    <Value>Cancel</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.next">
+    <Value>Next</Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.title">
+    <Value>Refund Option</Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.question-description">
+    <Value>How would you prefer the amount paid online to be refunded to you?</Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.note.text">
+    <Value>Note: </Value>
+  </LocaleResource>
+  <LocaleResource Name="refundOption.description">
+    <Value>
+      According to the terms of the refund, any part of the amount paid with the wallet or points will only be returned to the wallet.<br />
+      Also if a discount code is used, the redeemed discount code will be considered consumed.
+    </Value>
+  </LocaleResource>
+  <LocaleResource Name="requestRefund.submit.button">
+    <Value>Submit</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="field.name">
+    <Value>Name</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="inquiry.welcome">
+    <Value>We are so glad to be able to provide you with services. Send your inquiry, we will contact you as soon as possible</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="inquiry.hint">
+    <Value>If you describe what you need, we can serve you sooner and better</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="enquiry.Send">
+    <Value>Send Enquiry</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="product.detail.text.nothanks">
+    <Value>No Thanks</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="pagetitle.deals">
+    <Value>Deals</Value>
+  </LocaleResource>
+  
+  
+  <LocaleResource Name="page.wishlist.Exlopre.Text">
+    <Value>Start planning what’s next: as you search, tap the heart icon to save your favorite activities to experience or things to do</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.wishlist.Exlopre.button">
+    <Value>Lets Explore</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="orderdetail.orderdetails">
+    <Value>Order Details</Value>
+  </LocaleResource>  
+  
+    
+  <LocaleResource Name="PageTitle.OrderNumber">
+    <Value>Order Number</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="pagetitle.ticketdetails">
+    <Value>Ticket</Value>
+  </LocaleResource>
+  <LocaleResource Name="Order.TaxInvoice.PaidBy">
+    <Value>Paid by Credit/Debit</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Order.TicketDetail.RefreshText">
+    <Value>Refresh your ticket. If your ticket is still not updated, contact support.</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Activity.Text.SelectAdditionalOption">
+    <Value>Select additional option</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Ticket.Status.Success.TicketWillbBeUploadedAt">
+    <Value>Ticket will be uploaded at 08:30 AM</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Ticket.Status.Success.TicketWillbBeUploadedIn">
+    <Value>Ticket will be uploaded in </Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Ticket.Status.Success.TicketContact">
+    <Value>800 36 56 46</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Ticket.Status.Success.SeeTicket">
+    <Value>See Ticket</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="OrderItem.Modal.HeyWait">
+    <Value>Hey, Wait!</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="OrderItem.Modal.HeyWait.desc">
+    <Value>
+      You are not eligible for any refunds since the activity is non-refundable,
+      you can call customer service
+    </Value>
+  </LocaleResource>   
+  
+  <LocaleResource Name="common.ok">
+    <Value>Ok</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Page.Order.TaxInvoice">
+    <Value>Tax Invoice</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="Page.ActivitiesDetails.RelatedActivities">
+    <Value>Related Activities</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts">
+    <Value>Extra Discounts</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts.desc">
+    <Value>If you redeem the voucher and continue shopping, the discount will be automatically applied to your purchase</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts.Redeem">
+    <Value>Redeem</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ExtraDiscounts.seeall">
+    <Value>See All Extra Discounts</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="account.login.fields.email">
+    <Value>Email</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="account.login.fields.password">
+    <Value>Password</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="account.login.fields.rememberme">
+    <Value>Remember Me</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="account.login.loginbutton">
+    <Value>Submit</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="common.showall">
+    <Value>Show All</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.ActivitiesDetails.ScheduleNotSelected">
+    <Value>Schedule time not selected</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="PageTitle.Notfound">
+    <Value>Not found</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="common.days">
+    <Value>Days</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="common.mins">
+    <Value>Mins</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="common.hours">
+    <Value>Hours</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.Buyitnow">
+    <Value>Buy it now</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ActivitiesDetails.Addtocart">
+    <Value>Add to cart</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="home.ProbleminLoading">
+    <Value>Problem in Loading</Value>
+  </LocaleResource>
+      
+  <LocaleResource Name="Page.ComboDetails.SelectSchedule">
+    <Value>Select Schedule</Value>
+  </LocaleResource>      
+  
+  <LocaleResource Name="Page.ComboDetails.GetTicket">
+    <Value>Get Ticket</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.ComboDetails.ScheduleSelected"><Value> <![CDATA[The schedule of <strong> {0}</strong > has been selected.Let’s go to the next activity...]]></Value></LocaleResource>  
+  
+  <LocaleResource Name="Schedule.Available">
+    <Value>Available</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Common.For">
+    <Value>For</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="Common.Select">
+    <Value>Select</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Common.Selected">
+    <Value>Selected</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Common.addtocartsuccess">
+    <Value><![CDATA[Your item has been successfully  <br/><strong><a href="/cart">Added to cart.</a></strong>]]></Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Remove">
+    <Value>Remove</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Sample_Seo_Image">
+    <Value>/</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Common.SuggestionsForYou">
+    <Value>Suggestions For You</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="tamara.desc">
+    <Value>Or split in 4 payments of {0} - No late fees</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="popup.changenumber">
+    <Value>Change Number</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="popup.changenumber">
+    <Value>Change Number</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Schedule.Left">
+    <Value>{0} Left</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Profile.EmailUpdated">
+    <Value>Email updated. Please verify via the link sent to your new address.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Unverified">
+    <Value>Unverfied</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="pagetitle.balance">
+    <Value>Balance</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Deals.Endsin">
+    <Value>Ends in</Value>
+  </LocaleResource>
+
+    
+  <LocaleResource Name="Package.ExtraDiscountMessage">
+    <Value><![CDATA[<strong>{0}</strong> Extra discount will be redeemed at checkout.]]></Value>
+  </LocaleResource>
+
+    
+  <LocaleResource Name="schedule.promoted.title">
+    <Value>Show promoted schedules</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="scheduletime.nextday">
+    <Value>Next day</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="profile.VerificationFailed">
+    <Value>Email Verification Failed!</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Home.categories.Allcategories">
+    <Value>All categories</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Page.Activity.CustomerPickupLocation">
+    <Value>Pick up from your location</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.PickUpFrom">
+    <Value>Pick up from</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.Locations">
+    <Value>Locations</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Requests.received.message">
+    <Value>We've received your request. One of our sales representative will be in touch with you shortly.</Value>
+  </LocaleResource>
+  
+  
+  <LocaleResource Name="Activity.RatingsAndReviews">
+    <Value>Ratings &amp; Reviews</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Activity.Rates">
+    <Value>{0} Rates</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Activity.Reviews">
+    <Value>{0} Reviews</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Activity.Reviews.Outof">
+    <Value>{0} Out of {1}</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="Activity.Reviews.star">
+    <Value>{0} star</Value>
+  </LocaleResource>    
+  
+  <LocaleResource Name="Activity.Reviews.Noreviews">
+    <Value>No reviews have been added.</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Activity.Reviews.FilteredBy">
+    <Value>Filtered By</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Activity.Reviews.SeeAllReviews">
+    <Value>See All Reviews</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="PageTitle.Business">
+    <Value>Business</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="Page.Activity.Facilities">
+    <Value>Facilities</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.Activity.Enquirysubmitted">
+    <Value>Enquiry submitted</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.ActivitiesDetails.MoreDates">
+    <Value>More Dates</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.ActivitiesDetails.BestPrice">
+    <Value>Best Price</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.ActivitiesDetails.Promotion">
+    <Value>Promotion</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.ActivitiesDetails.SelectDate">
+    <Value>Select Date</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.ActivitiesDetails.Change">
+    <Value>Change</Value>
+  </LocaleResource>
+  
+ 
+  <LocaleResource Name="page.checkout.ServiceFee">
+    <Value>Service Fee</Value>
+  </LocaleResource>  
+ 
+  <LocaleResource Name="Common.Free">
+    <Value>Free</Value>
+  </LocaleResource> 
+  
+  <LocaleResource Name="payment.splitpay">
+    <Value>Split your payment</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.ActivitiesDetails.requirement.Extrainformation">
+    <Value>Extra information is needed</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.ActivitiesDetails.requirement.LeadGuestDetails">
+    <Value>Lead Guest Details</Value>
+  </LocaleResource>  
+    
+  <LocaleResource Name="page.business.info.pickupaddress.creditpaid">
+    <Value>Paid On Credit</Value>
+  </LocaleResource>  
+      
+  <LocaleResource Name="Product.Detail.Text.MobileTicketsAccepted">
+    <Value>Mobile Tickets Accepted</Value>
+  </LocaleResource>        
+  
+  <LocaleResource Name="Home.categories.categories">
+    <Value>Categories</Value>
+  </LocaleResource>  
+    
+  <LocaleResource Name="activity.SelectYourLocation">
+    <Value>Select Your Location</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="activity.Searchforyourlocation">
+    <Value>Search for your location</Value>
+  </LocaleResource>  
+    
+  <LocaleResource Name="activity.Noresultsfound">
+    <Value>No results found</Value>
+  </LocaleResource>  
+      
+  <LocaleResource Name="common.Readless">
+    <Value>Read less</Value>
+  </LocaleResource>        
+  
+  <LocaleResource Name="activity.Packages">
+    <Value>Packages</Value>
+  </LocaleResource>  
+    
+  <LocaleResource Name="activity.Points">
+    <Value>{0} points</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Close">
+    <Value>Close</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Warning">
+    <Value>Warning</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Error">
+    <Value>Error</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.Notification">
+    <Value>Notification</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Profile.Notif.NotFound">
+    <Value>There are no notification to display.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.filter.search">
+    <Value>Search</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="page.business.filter.bookingdate">
+    <Value>Booking Date</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="page.business.filter.scheduleDate">
+    <Value>Schedule Date</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Admin.Configuration.Settings.GeneralCommon.IpBlackList">
+    <Value>Ip Black List</Value>
+  </LocaleResource>  
+    
+  <LocaleResource Name="page.business.table.PackageName">
+    <Value>Package Name</Value>
+  </LocaleResource>
+      
+  <LocaleResource Name="page.business.vendororder.PickupLocation">
+    <Value>Pickup Location</Value>
+  </LocaleResource>      
+  
+  <LocaleResource Name="page.business.vendororder.Customersdetails">
+    <Value>Customers details</Value>
+  </LocaleResource>  
+  
+  <LocaleResource Name="page.business.vendororder.Customerphonenumber">
+    <Value>Customer Phone Number</Value>
+  </LocaleResource>
+    
+  <LocaleResource Name="page.business.vendororder.CopyLocation">
+    <Value>Copy Location</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Common.ImageAlt">
+    <Value>Navigating to the {0}</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="PageTitle.Deals.Description">
+    <Value>Save up to 70% on the things you need every day with Dojoin tickets, which offer incredible extra discounts.</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Admin.DT.Info">
+    <Value>_START_-_END_ of _TOTAL_ items</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Admin.DT.Paginate.Next">
+    <Value>Next</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Admin.DT.Paginate.Previous">
+    <Value>Previous</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Admin.DT.EmptyTable">
+    <Value>No data available in table</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Admin.DT.InfoEmpty">
+    <Value>No records</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Product.Detail.Text.Saved">
+    <Value>Saved</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Product.Detail.non-Refundable">
+    <Value>Non-refundable</Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Product.Detail.Refundable">
+    <Value>Refundable</Value>
+  </LocaleResource>
+  
+  <LocaleResource Name="Page.Activity.CancellationPolicy">
+    <Value>
+      <![CDATA[
+      <li>Online payments can be refunded to the bank account or wallet, while wallet or point payments can only be refunded to the wallet balance.</li>
+      <li>Direct refunds to a bank account may take 10-15 working days to process.</li>
+      <li>Refunds refunded into the wallet balance will be transferred immediately and can only be used in the DoJoin App or website.</li>
+      <li>Refunds will not be issued for issues related to the quality or satisfaction of the activity.</li>
+  ]]>
+    </Value>
+  </LocaleResource>
+
+  <LocaleResource Name="Page.Activity.CancellationPolicy.Title">
+    <Value>Cancellation Policy</Value>
+  </LocaleResource>
+
+</Language>

@@ -1,0 +1,1 @@
+﻿This folder contains tests for DoJoin.Admin project (admin area)

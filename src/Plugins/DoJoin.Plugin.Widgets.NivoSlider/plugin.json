@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Widgets",
+  "FriendlyName": "Nivo Slider",
+  "SystemName": "Widgets.NivoSlider",
+  "Version": "4.70.2",
+  "SupportedVersions": [ "4.80" ],
+  "Author": "dojoin team",
+  "DisplayOrder": 1,
+  "FileName": "DoJoin.Plugin.Widgets.NivoSlider.dll",
+  "Description": "This plugin allows you to change the contents of main page slider"
+}

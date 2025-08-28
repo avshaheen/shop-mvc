@@ -1,0 +1,54 @@
+﻿
+    <div class="sticky-top bottom">
+        <div id="MobileNavbar" class="MobileNavbar d-block d-md-none px-3 px-sm-3">
+            <div class="d-flex justify-content-between">
+                <a href="@Url.RouteUrl("HomePage")" class="Link Active Home">
+                    <i class="Icon c-icon" data-icon="Q"></i>
+                    <span class="d-block">@T("MobileMenu.Link.Home")</span>
+                </a>
+                <a href="@Url.RouteUrl("Deals")" class="Link Deals">
+                    <div class="deals-badge d-none">
+                        <i class="Icon c-icon" data-icon="Ġ"></i>
+                        <div class="timer"></div>
+                        <div class="sendagain">@T("MobileMenu.deals.badge.new")</div>
+                    </div>
+                    <i class="Icon c-icon" data-icon="H"></i>
+                    <span class="d-block">@T("MobileMenu.Link.Deals")</span>
+                </a>
+                <a href="@Url.RouteUrl("Wishlist")" class="Link Wishlist">
+                    <i class="Icon c-icon" data-icon="A"></i>
+                    <span class="d-block">@T("MobileMenu.Link.Wishlist")</span>
+                </a>
+                <a href="@Url.RouteUrl("Order")" class="Link Order">
+                    <i class="Icon c-icon" data-icon="x"></i>
+                    <span class="d-block">@T("MobileMenu.Link.Orders")</span>
+                </a>
+                <a href="#" class="Link" data-bs-toggle="modal" aria-label="@T("PageTitle.Profile")" data-bs-target="#_MobileProfile">
+                    <i class="Icon c-icon Profile" data-icon="P"></i>
+                    <span class="d-block">@T("MobileMenu.Link.Profile")</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script asp-location="Footer">
+        $(document).ready(async function () {
+            let response = await ExtraDiscountBadgeAsync();
+            if (response.Success && response.Result != null) {
+                if (response.Result.IsNew == true || response.Result.ExpiresOn != null) {
+                    $('.Deals .deals-badge').removeClass("d-none");
+                }
+                if (response.Result.ExpiresOn != null) {
+                    otp.InitialTimer('.Deals .deals-badge', response.Result.ExpiresOn);
+                }
+            }
+
+            async function ExtraDiscountBadgeAsync() {
+                return HandleApiAsync({
+                    Type: "GET",
+                    Url: "/Activities/ExtraDiscountBadge",
+                    HandleMessages: false,
+                });
+            }
+        });
+    </script>

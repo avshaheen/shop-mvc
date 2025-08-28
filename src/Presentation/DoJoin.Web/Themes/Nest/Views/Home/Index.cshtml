@@ -1,0 +1,56 @@
+﻿@using DoJoin.Core.Domain.Seo
+@using DoJoin.Services.Localization
+@using DoJoin.Core
+@using DoJoin.Services.Extend.Models.Core
+@using DoJoin.Services.Helpers
+
+@inject DoJoin.Services.Topics.ITopicService _topicService
+@inject ITopicModelFactory _topicModelFactory
+
+
+@{
+    Layout = "_ShopColumnsOne";
+
+    var home = await _topicService.GetTopicBySystemNameAsync("HomePage");
+    if (home != null)
+    {
+        var model = await _topicModelFactory.PrepareTopicModelAsync(home);
+
+        var homepageTitle = model.Title;
+
+        //title
+        if (!string.IsNullOrEmpty(homepageTitle))
+        {
+            DoJoinHtml.AddTitleParts(homepageTitle);
+        }
+
+        var homepageDescription = model.MetaDescription;
+
+        //meta
+        if (!string.IsNullOrEmpty(homepageDescription))
+        {
+            DoJoinHtml.AddMetaDescriptionParts(homepageDescription);
+        }
+
+        //page class
+        DoJoinHtml.AppendPageCssClassParts("html-shop-home-page");
+
+        var themeName = await themeContext.GetWorkingThemeNameAsync();
+        var supportRtl = await Html.ShouldUseRtlThemeAsync();
+
+
+        DoJoinHtml.AppendHeadCustomParts($"<meta property=\"og:description\" content=\"{homepageDescription}\" />");
+        DoJoinHtml.AppendHeadCustomParts($"<meta property=\"og:image\" content=\"{await _apiHelper.RouteUrlAsync()}icons/icons_0/android-chrome-144x144.png\" />");
+        DoJoinHtml.AppendHeadCustomParts($"<meta property=\"og:url\" content=\"{await _apiHelper.RouteUrlAsync(routeName: "HomePage")}\" />");
+        DoJoinHtml.AddCanonicalUrlParts(await _apiHelper.RouteUrlAsync(routeName: "HomePage"));
+        DoJoinHtml.AppendHeadCustomParts("<meta name=\"robots\" content=\"index,follow\" />");
+
+
+        DoJoinHtml.AppendCssFileParts($"/Themes/{themeName}/Content/Shop/assets/css/rendered/shop.min.css");
+    }
+}
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageTop })
+
+@await Component.InvokeAsync(typeof(TopicBlockViewComponent), new { systemName = "HomePage" })
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBottom })

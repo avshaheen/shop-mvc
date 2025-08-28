@@ -1,0 +1,50 @@
+﻿@model IList<ProductOverviewModel>
+@using DoJoin.Core.Domain.Catalog
+
+@if (Model.Count > 0)
+{
+    <div class="row mt-60">
+        <div class="col-12">
+            <h2 class="section-title style-1 mb-30">@T("Products.RelatedProducts")</h2>
+        </div>
+        <div class="col-12">
+            <div class="row related-products">
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-2 col-md-3 col-6 col-sm-6 pb-4">
+                        <div class="product-cart-wrap hover-up">
+                            @if (item.PictureModels.Any())
+                            {<a href="@(Url.RouteUrl<Product>(new { SeName = item.SeName }))" aria-label="@item.Name" tabindex="0">
+                                    <div class="product-img-action-wrap">
+                                        <div class="product-img product-img-zoom">
+
+                                            @if (item.PictureModels.Count() > 2)
+                                            {
+                                                <img class="default-img" alt="@item.PictureModels[0].AlternateText" src="@item.PictureModels[0].ImageUrl" title="@item.PictureModels[0].Title" />
+                                                <img class="hover-img" alt="@item.PictureModels[1].AlternateText" src="@item.PictureModels[1].ImageUrl" title="@item.PictureModels[1].Title" />
+                                            }
+                                            @if (item.PictureModels.Count() < 2)
+                                            {
+                                                <img class="default-img" alt="@item.PictureModels[0].AlternateText" src="@item.PictureModels[0].ImageUrl" title="@item.PictureModels[0].Title" />
+                                            }
+
+                                        </div>
+                                    </div>
+                                </a>
+                            }
+                            <div class="product-content-wrap">
+                                <h2><a href="@(Url.RouteUrl<Product>(new { SeName = item.SeName }))" tabindex="0">@item.Name</a></h2>
+                                <div class="product-price">
+                                    <span>@Html.Raw(item.ProductPrice.Price)</span>
+                                    <span class="old-price">@Html.Raw(item.ProductPrice.OldPrice)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+
+}

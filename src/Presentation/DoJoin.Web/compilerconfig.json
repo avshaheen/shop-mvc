@@ -1,0 +1,33 @@
+﻿[
+  ///Shop sass region
+  {
+    "outputFile": "Themes/Nest/Content/Shop/assets/css/rendered/shopLayout.css",
+    "inputFile": "Themes/Nest/Content/Shop/assets/sass/shopLayout.scss"
+  },
+  {
+    "outputFile": "Themes/Nest/Content/Shop/assets/css/rendered/shop.css",
+    "inputFile": "Themes/Nest/Content/Shop/assets/sass/pages/_shop.scss"
+  },
+  {
+    "outputFile": "Themes/Nest/Content/Shop/assets/css/rendered/blog.css",
+    "inputFile": "Themes/Nest/Content/Shop/assets/sass/pages/_blog.scss"
+  },
+  {
+    "outputFile": "Themes/Nest/Content/Shop/assets/css/rendered/responsive.css",
+    "inputFile": "Themes/Nest/Content/Shop/assets/sass/layout/_responsive.scss"
+  },
+  {
+    "outputFile": "Themes/Nest/Content/Shop/assets/css/rendered/invoice.css",
+    "inputFile": "Themes/Nest/Content/Shop/assets/sass/pages/_invoice.scss"
+  }
+  ,
+  {
+    "outputFile": "Themes/Nest/Content/Shop/assets/css/rendered/onepagecheckout.css",
+    "inputFile": "Themes/Nest/Content/Shop/assets/sass/pages/_onepagecheckout.scss"
+  } ,
+  {
+    "outputFile": "Themes/Nest/Content/Shop/assets/css/rendered/slider.css",
+    "inputFile": "Themes/Nest/Content/Shop/assets/sass/components/_slider.scss"
+  }
+
+]

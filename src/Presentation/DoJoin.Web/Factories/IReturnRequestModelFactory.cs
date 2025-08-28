@@ -1,0 +1,30 @@
+﻿using DoJoin.Core.Domain.Orders;
+using DoJoin.Web.Models.Order;
+
+namespace DoJoin.Web.Factories;
+
+/// <summary>
+/// Represents the interface of the return request model factory
+/// </summary>
+public partial interface IReturnRequestModelFactory
+{
+    /// <summary>
+    /// Prepare the submit return request model
+    /// </summary>
+    /// <param name="model">Submit return request model</param>
+    /// <param name="order">Order</param>
+    /// <returns>
+    /// A task that represents the asynchronous operation
+    /// The task result contains the submit return request model
+    /// </returns>
+    Task<SubmitReturnRequestModel> PrepareSubmitReturnRequestModelAsync(SubmitReturnRequestModel model, Order order);
+
+    /// <summary>
+    /// Prepare the customer return requests model
+    /// </summary>
+    /// <returns>
+    /// A task that represents the asynchronous operation
+    /// The task result contains the customer return requests model
+    /// </returns>
+    Task<CustomerReturnRequestsModel> PrepareCustomerReturnRequestsModelAsync();
+}

@@ -1,0 +1,71 @@
+﻿@model MiniShoppingCartModel
+
+@using DoJoin.Core.Domain.Catalog
+
+<div id="flyout-cart" class="cart-dropdown-wrap cart-dropdown-hm2">
+    @if (Model.TotalProducts == 0)
+    {
+        <span class="qty-number d-none">0</span>
+        @T("ShoppingCart.Mini.NoItems")
+    }
+    else
+    {
+        <span class="qty-number d-none">@Model.TotalProducts</span>
+    }
+    @if (Model.TotalProducts > 0)
+    {
+        <ul>
+            @for (var i = 0; i < Model.Items.Count; i++)
+            {
+                var item = Model.Items[i];
+                <li class="@(i == 0 ? "first" : null)">
+                    @if (Model.ShowProductImages)
+                    {
+                        <div class="shopping-cart-img">
+                            <a href="@(Url.RouteUrl<Product>(new { SeName = item.ProductSeName }))" title="@item.Picture.Title">
+                                <img alt="@item.Picture.AlternateText" src="@item.Picture.ImageUrl" title="@item.Picture.Title">
+                            </a>
+                        </div>
+                    }
+                    <div class="shopping-cart-title">
+                        <h4><a href="@(Url.RouteUrl<Product>(new { SeName = item.ProductSeName }))">@item.ProductName</a></h4>@if (!string.IsNullOrEmpty(item.AttributeInfo))
+                        {
+                            <div class="attributes">
+                                @Html.Raw(item.AttributeInfo)
+                            </div>
+                        }
+                        <h4><span>@item.Quantity × </span>@Html.Raw(item.UnitPrice)</h4>
+                    </div>
+                </li>
+            }
+        </ul>
+        <div class="shopping-cart-footer">
+            <div class="shopping-cart-total">
+                <h4>@T("ShoppingCart.Totals.SubTotal") <span>@Html.Raw(Model.SubTotal)</span></h4>
+            </div>
+            <div class="shopping-cart-button">
+                @if (Model.DisplayShoppingCartButton)
+                {
+                    <a class="outline" onclick="setLocation('@(Url.RouteUrl("ShoppingCart"))')">@T("ShoppingCart.Mini.ViewCart")</a>
+                }
+                @if (Model.DisplayCheckoutButton)
+                {
+                    var checkoutUrl = "";
+                    if (Model.AnonymousCheckoutAllowed && Model.CurrentCustomerIsGuest)
+                    {
+                        checkoutUrl = Url.RouteUrl("LoginCheckoutAsGuest", new { returnUrl = Url.RouteUrl("ShoppingCart") });
+                    }
+                    else
+                    {
+                        checkoutUrl = Url.RouteUrl("ShopCheckout");
+                    }
+                    <a onclick="setLocation('@checkoutUrl')">@T("Checkout.Button")</a>
+                }
+            </div>
+        </div>
+    }
+</div>
+<script asp-location="Footer">
+    var QTY=$(".qty-number").first().text();
+    $(".header-action-2 .pro-count.qty-cart").text(QTY);
+</script>

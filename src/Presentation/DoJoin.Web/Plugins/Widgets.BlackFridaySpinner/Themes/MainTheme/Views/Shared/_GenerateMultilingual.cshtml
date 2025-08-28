@@ -1,0 +1,64 @@
+﻿@inject DoJoin.Services.Localization.ILanguageService _languageService
+@inject DoJoin.Core.IStoreContext _storeContext
+@inject DoJoin.Core.IWorkContext _workContext
+@using System.Text.RegularExpressions
+
+
+@{
+    var store = await _storeContext.GetCurrentStoreAsync();
+
+    var defLanId = (await _storeContext.GetCurrentStoreAsync()).DefaultLanguageId;
+    var defLan = (await _languageService.GetAllLanguagesAsync()).FirstOrDefault();
+
+    var currentLang = await _workContext.GetWorkingLanguageAsync();
+
+    if (defLanId > 0)
+        defLan = await _languageService.GetLanguageByIdAsync(defLanId);
+
+    @*if (DoJoinHtml.GetRouteName() == "Homepage")
+        @if (defLanId == currentLang.Id)
+            DoJoinHtml.AppendHeadCustomParts($"<link rel=\"alternate\" href=\"{await _apiHelper.GetHomePageUrlAsync()}\" hreflang=\"x-default\" />");
+        else
+            DoJoinHtml.AppendHeadCustomParts($"<link rel=\"alternate\" hreflang=\"{defLan.UniqueSeoCode}\" href=\"{new Uri(new Uri(store.Url), $"/{defLan.UniqueSeoCode}").AbsoluteUri}\" />");*@
+
+
+var orgUrl = await _apiHelper.RouteUrlAsync(routeName: DoJoinHtml.GetRouteName());
+
+foreach (var lan in await _languageService.GetAllLanguagesAsync())
+{
+
+    var regex = new Regex("/[A-Za-z][A-Za-z]/", RegexOptions.IgnoreCase);
+    var matchLan = regex.Match(orgUrl);
+
+
+    if (DoJoinHtml.GetRouteName() == "Homepage")
+    {
+        var url = new Uri(new Uri(store.Url), $"/{lan.UniqueSeoCode}").AbsoluteUri;
+
+        if (lan.Id == defLanId)
+        {
+                DoJoinHtml.AppendHeadCustomParts($"<link rel=\"alternate\" href=\"{new Uri(new Uri(store.Url), $"/{defLan.UniqueSeoCode}")}\" hreflang=\"x-default\" />");
+
+        }
+        else
+        {
+            DoJoinHtml.AppendHeadCustomParts($"<link rel=\"alternate\" hreflang=\"{lan.UniqueSeoCode}\" href=\"{url}\" />");
+
+        }
+    }
+    else
+    {
+        var url = new Uri(orgUrl);
+        {
+            if (!string.IsNullOrWhiteSpace(matchLan.Value))
+                DoJoinHtml.AppendHeadCustomParts($"<link rel=\"alternate\" hreflang=\"{lan.UniqueSeoCode}\" href=\"{new Uri(new Uri(store.Url),$"/{lan.UniqueSeoCode}/{url.AbsolutePath.Replace(matchLan.Value, "")}")}\" />");
+            else
+                DoJoinHtml.AppendHeadCustomParts($"<link rel=\"alternate\" hreflang=\"{lan.UniqueSeoCode}\" href=\"{new Uri(new Uri(store.Url), $"/{lan.UniqueSeoCode}{url.AbsolutePath}")}\" />");
+
+        }
+    }
+}
+
+
+}
+

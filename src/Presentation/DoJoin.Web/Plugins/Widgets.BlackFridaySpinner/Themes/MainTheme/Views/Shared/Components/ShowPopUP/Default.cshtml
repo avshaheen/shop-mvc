@@ -1,0 +1,10 @@
+﻿@model string
+
+@if (!string.IsNullOrWhiteSpace(Model))
+{
+    <script asp-location="Footer">
+    $(document).ready(function () {
+        $('#@Model').modal('show');
+    });
+    </script>
+}

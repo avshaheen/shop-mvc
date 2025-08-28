@@ -1,0 +1,81 @@
+﻿
+    <div class="h2">@T("popup.welcome")</div>
+
+    @await Html.PartialAsync("_PopUpVerifyCodeBody")
+
+    @await Html.PartialAsync("_ErrorBox")
+
+    <!-- Submit button -->
+    <button type="submit" data-mdb-ripple-init class="btn btn-primary btn-block mb-3" disabled>@T("popup.verifycode.continue")</button>
+
+    <div class="or-sign"><span>@T("popup.or")</span></div>
+    <button data-bs-toggle="modal" data-bs-target="#@nameof(LoginWithPasswordViewComponent)" class="change-login light-btn">@T("popup.loginwithpassword")</button>
+
+
+    <script asp-location="Footer">
+
+    function @(nameof(LoginWithOtpVerifyCodeViewComponent))(){
+        let modal = "#@nameof(LoginWithOtpVerifyCodeViewComponent)";
+
+        $(modal + " .sendagain").on("click", async function () {
+            $('.modal').modal("hide");
+            $("#@nameof(LoginWithOtpViewComponent)").modal('show');
+            $("#@nameof(LoginWithOtpViewComponent) button[type=submit]").click();
+        });
+
+        $(modal + " .verifycodebox input").on("keyup", function () { checkSubmitAllow() });
+
+        function checkSubmitAllow() {
+            if (
+                ($(modal + " .first").val().trim().length > 0) &&
+                ($(modal + " .second").val().trim().length > 0) &&
+                ($(modal + " .third").val().trim().length > 0) &&
+                ($(modal + " .fourth").val().trim().length > 0) &&
+                ($(modal + " .fifth").val().trim().length > 0) &&
+                ($(modal + " .sixth").val().trim().length > 0)
+            ) {
+                $(modal + " button[type=submit]").prop("disabled", false);
+            } else {
+                $(modal + " button[type=submit]").prop("disabled", true);
+            }
+        }
+
+        $(modal + " button[type=submit]").on("click", async function () {
+            $(modal + " .error-container").removeClass("d-flex");
+            $(modal + " .error-text").html("");
+
+            // Get the URLSearchParams object
+            const params = new URLSearchParams(window.location.search.toLowerCase());
+            // Get the value of 'returnUrl'
+            const returnUrl = params.get('returnurl');
+
+            let response = await LoginWithOtpVerifyCodeResultAsync(returnUrl ?? window.location.href);
+
+            if (!response.Success) {
+                $(modal + " .error-container").addClass("d-flex");
+                $(modal + " .error-text").html(response.Message);
+            } else {
+                $(modal + " button[type=submit]").addClass("loading");
+                $(modal + " button[type=submit]").prop("disabled", true);
+            }
+        });
+
+        function LoginWithOtpVerifyCodeResultAsync(redirectUrl) {
+            return HandleApiAsync({
+                Type: "POST",
+                Url: "/account/VerifyLoginCode",
+                LoadingElement: $(modal + ' button[type=submit]'),
+                AddClassToLoadingElement: "loading",
+                ElementToBeDisabled: $(modal + ' button[type=submit]'),
+                RouteData: {
+                    "Code": MergeCode(modal),
+                    "Id": $(modal + " .otp_id").val(),
+                    "redirectUrl": redirectUrl,
+                },
+                HandleMessages: false,
+            });
+        }
+
+    }
+    @(nameof(LoginWithOtpVerifyCodeViewComponent))();
+    </script>

@@ -1,0 +1,8 @@
+version: '3.4'
+
+services:
+  dojoin.web:
+    image: ${DOCKER_REGISTRY-}shop
+    build:
+      context: ..
+      dockerfile: src/Presentation/DoJoin.Web/Dockerfile

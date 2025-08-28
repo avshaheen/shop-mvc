@@ -1,0 +1,39 @@
+﻿@model MarkerLimitationModel
+
+<div asp-validation-summary="All"></div>
+<input asp-for="Id" type="hidden" />
+
+@{
+    const string hideTabHeaderBlock = "MarkerLimitation.HideTabHeaderBlock";
+    var hidetabheaderBlock = await genericAttributeService.GetAttributeAsync<bool>(await workContext.GetCurrentCustomerAsync(), hideTabHeaderBlock);
+
+    const string hideTabDetailsBlockText = "MarkerLimitation.HideTabDetailsBlock";
+    var hidetabdetailsBlock = await genericAttributeService.GetAttributeAsync<bool>(await workContext.GetCurrentCustomerAsync(), hideTabDetailsBlockText, defaultValue: true);
+}
+
+<div asp-validation-summary="All"></div>
+<input asp-for="Id" type="hidden" />
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <doJoin-cards id="MarkerLimitation-tabs">
+                <doJoin-card asp-name="tab-header" asp-icon="fas fa-info" asp-title="@T("DoJoin.Plugin.Widgets.AddressLocationMarker.MarkerLimitation.Header")" asp-hide-block-attribute-name="@hideTabHeaderBlock" asp-hide="@hidetabheaderBlock" asp-advanced="false">@await Html.PartialAsync("_CreateOrUpdate.Header", Model)</doJoin-card>
+                @if (Model.Id > 0)
+                    {
+                      <doJoin-card asp-name="tab-details" asp-icon="fas fa-map" asp-title="@T("DoJoin.Plugin.Widgets.AddressLocationMarker.MarkerLimitation.Details")" asp-hide-block-attribute-name="@hideTabDetailsBlockText" asp-hide="@hidetabdetailsBlock" asp-advanced="false">@await Html.PartialAsync("_CreateOrUpdate.Detail", Model)</doJoin-card>
+                    }
+                else {
+                <div class="card-body">
+                    <div class="card card-default">
+                        <div class="card-body">
+                            @T("DoJoin.Plugin.Widgets.AddressLocationMarker.MarkerLimitation.SaveBeforeEdit")
+                        </div>
+                    </div>
+                </div>
+            }
+            </doJoin-cards>
+        </div>
+    </div>
+</section>
+

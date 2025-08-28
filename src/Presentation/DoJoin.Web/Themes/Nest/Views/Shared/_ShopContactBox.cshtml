@@ -1,0 +1,10 @@
+﻿@{ 
+    var currectStore = _storeContext.GetCurrentStore();
+}
+
+
+<ul class="contact-infor">
+    <li><img src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-location.svg" alt="" /><strong>@T("address"): </strong> <span>@currectStore.CompanyAddress</span></li>
+    <li><img src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-contact.svg" alt="" /><strong>Call Us:</strong><span>@currectStore.CompanyPhoneNumber</span></li>
+    <li><img src="/Themes/Nest/Content/Shop/assets/imgs/theme/icons/icon-email-2.svg" alt="" /><strong>@T("address.fields.email"):</strong><span>@currectStore.CompanyName</span></li>
+</ul>

@@ -1,0 +1,68 @@
+﻿@model WidgetsAllInOneSearchModel
+@{ 
+    if (Model.UnderWidgetPage)
+        Layout = "_ConfigurePlugin";
+}
+<section class="content">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="cards-group">
+                <div class="card card-default">
+                    <div class="card-body">
+                        @await Html.PartialAsync("Table", new DataTablesModel
+                        {
+                            Name = "allinone-grid",
+                            UrlRead = new DataUrl("List", "WidgetsAllInOne", null),
+                            Length = Model.PageSize,
+                            LengthMenu = Model.AvailablePageSizes,
+                            ColumnCollection = new List<ColumnProperty>
+                        {
+                        new ColumnProperty(nameof(AllInOneModel.Name))
+                        {
+                        ClassName =  DoJoinColumnClassDefaults.CenterAll,
+                        Title = T("Plugins.Widgets.AllInOne.Fields.Name").Text,
+                        Width = "100"
+                        },
+                        new ColumnProperty(nameof(AllInOneModel.SystemWidgetZone))
+                        {
+                        ClassName =  DoJoinColumnClassDefaults.CenterAll,
+                        Title = T("Plugins.Widgets.AllInOne.Fields.SystemWidgetZone").Text,
+                        Width = "100"
+                        },
+                        new ColumnProperty(nameof(AllInOneModel.DisplayOrder))
+                        {
+                        ClassName =  DoJoinColumnClassDefaults.CenterAll,
+                        Title = T("Plugins.Widgets.AllInOne.Fields.DisplayOrder").Text,
+                        Width = "100"
+                        },
+                        new ColumnProperty(nameof(AllInOneModel.Published))
+                        {
+                        ClassName =  DoJoinColumnClassDefaults.CenterAll,
+                        Title = T("Plugins.Widgets.AllInOne.Fields.Published").Text,
+
+                        Width = "100",
+                        Render = new RenderBoolean()
+                        },
+                        new ColumnProperty(nameof(AllInOneModel.Id))
+                        {
+                        Title = T("Admin.Common.Edit").Text,
+                        Width = "50",
+                        ClassName =  DoJoinColumnClassDefaults.Button,
+                        Render = new RenderButtonEdit(new DataUrl(Url.Action("Edit")))
+                        }
+    }
+    })
+                    </div>
+                    <div class="card-footer">
+                        <div class="float-right">
+                            <a href="@Url.Action("Create")" class="btn bg-blue">
+                                <i class="fa fa-plus-square"></i>
+                                @T("Admin.Common.AddNew")
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

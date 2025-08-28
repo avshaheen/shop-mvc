@@ -1,0 +1,18 @@
+﻿@model HeaderModel
+
+
+@if (Model.Categories.Any() || Model.Collections.Any())
+{
+    <ul class="dropdown-menu container">
+        @foreach (var item in Model.Categories)
+        {
+            <li>
+                <a class="dropdown-item d-flex" href="@item.Url">
+                    <div class="img"><img src="@item.ImageUrl" alt="@T("Common.ImageAlt",item.Name)"/></div>
+                    <div class="name align-self-center px-3 font-weight-bold">@item.Name</div>
+                </a>
+            </li>
+        }
+
+    </ul>
+}

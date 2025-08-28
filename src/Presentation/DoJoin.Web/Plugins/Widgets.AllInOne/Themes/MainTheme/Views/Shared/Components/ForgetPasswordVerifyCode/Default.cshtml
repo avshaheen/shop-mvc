@@ -1,0 +1,144 @@
+﻿
+    <div class="step1">
+        @await Html.PartialAsync("_PopUpVerifyCodeBody")
+
+        @await Html.PartialAsync("_ErrorBox")
+
+        <!-- Submit button -->
+        <button type="submit" data-mdb-ripple-init class="btn btn-primary btn-block mb-3" disabled>@T("popup.verifycode.continue")</button>
+    </div>
+    <form>
+        <div class="step2 d-none">
+            <div class="col-md-12">
+                <div class="mb-4">@T("popup.verifycode.Enterpassword")</div>
+            </div>
+            <!-- password input -->
+            <div data-mdb-input-init class="form-outline mb-3 newpassword_box">
+                <input type="password" name="newpassword" class="form-control newpassword" autocomplete="off"/>
+                <label class="form-label" for="newpassword">@T("popup.newpassword")</label>
+            </div>
+            <!-- Submit button -->
+
+            <button type="button" data-mdb-ripple-init class="btn btn-primary btn-block mb-3 confirm" disabled>@T("popup.confirm")</button>
+        </div>
+    </form>
+
+    <div class="or-sign"><span>@T("popup.or")</span></div>
+    <button data-bs-toggle="modal" data-bs-target="#@nameof(LoginWithOtpViewComponent)" class=" change-login light-btn">@T("popup.verifycode.loginotp")</button>
+    <p class="have-not-account text-center">
+        @T("popup.signup.question")<a href="#" data-bs-toggle="modal" class="signup" aria-label="@T("popup.login")" data-bs-target="#@nameof(SignUpViewComponent)">@T("popup.signup")</a>
+    </p>
+
+
+
+    <script asp-location="Footer">
+    function @(nameof(ForgetPasswordVerifyCodeViewComponent))(){
+        let modal = "#@nameof(ForgetPasswordVerifyCodeViewComponent)";
+
+        $(modal + " .sendagain").on("click", async function () {
+            $('.modal').modal("hide");
+            $("#@nameof(ForgetPasswordViewComponent)").modal('show');
+            $("#@nameof(ForgetPasswordViewComponent) button[type=submit]").click();
+        });
+
+
+        $(modal + " .verifycodebox input").on("keyup", function () { checkSubmitAllow() });
+
+
+
+        function checkSubmitAllow() {
+            if (
+                ($(modal + " .first").val().trim().length > 0) &&
+                ($(modal + " .second").val().trim().length > 0) &&
+                ($(modal + " .third").val().trim().length > 0) &&
+                ($(modal + " .fourth").val().trim().length > 0) &&
+                ($(modal + " .fifth").val().trim().length > 0) &&
+                ($(modal + " .sixth").val().trim().length > 0)
+            ) {
+                $(modal + " button[type=submit]").prop("disabled", false);
+            } else {
+                $(modal + " button[type=submit]").prop("disabled", true);
+            }
+        }
+
+        $(modal + " button[type=submit]").on("click", async function () {
+            $(modal + " .error-container").removeClass("d-flex");
+            $(modal + " .error-text").html("");
+
+            let response = await ForgetPasswordVerifyCodeResultAsync();
+            if (!response.Success) {
+                $(modal + " .error-container").addClass("d-flex");
+                $(modal + " .error-text").html(response.Message);
+            } else {
+                $(modal + " .step1").addClass("d-none");
+                $(modal + " .newpassword").val('');
+                $(modal + " .step2").removeClass("d-none");
+            }
+        });
+
+        function ForgetPasswordVerifyCodeResultAsync() {
+            return HandleApiAsync({
+                Type: "POST",
+                Url: "/account/VerifyResetPasswordCode",
+                LoadingElement: $(modal + ' button[type=submit]'),
+                AddClassToLoadingElement: "loading",
+                ElementToBeDisabled: $(modal + ' button[type=submit]'),
+                RouteData: {
+                    "Code": MergeCode(modal),
+                    "Id":   $(modal + " .otp_id").val(),
+                },
+                HandleMessages: false,
+            });
+        }
+
+
+        $(modal + " .newpassword").on("keyup", function () { checkConfirmAllow() });
+
+        function checkConfirmAllow() {
+            if (
+                ($(modal + " .newpassword").val().trim().length > 0)
+            ) {
+                $(modal + " button.confirm").prop("disabled", false);
+            } else {
+                $(modal + " button.confirm").prop("disabled", true);
+            }
+        }
+
+        $(modal + " button.confirm").on("click", async function () {
+
+            $(modal + " .error-container").removeClass("d-flex");
+            $(modal + " .error-text").html("");
+
+            let response = await ConfirmForgetPasswordVerifyCodeResultAsync();
+
+            if (!response.Success) {
+                $(modal + " .error-container").addClass("d-flex");
+                $(modal + " .error-text").html(response.Message);
+            } else {
+                $('.modal').modal("hide");
+                $('#@nameof(LoginWithPasswordViewComponent) .countrycode').val($('#@nameof(ForgetPasswordViewComponent) .countrycode').val());
+                $('#@nameof(LoginWithPasswordViewComponent) .countrycode').trigger("keyup");
+                $('#@nameof(LoginWithPasswordViewComponent) .phonenumber').val($('#@nameof(ForgetPasswordViewComponent) .phonenumber').val());
+
+                $("#@nameof(LoginWithPasswordViewComponent)").modal('show');
+            }
+        });
+
+        function ConfirmForgetPasswordVerifyCodeResultAsync() {
+            return HandleApiAsync({
+                Type: "POST",
+                Url: "/account/VerifyResetPasswordCode",
+                LoadingElement: $(modal + ' button.confirm'),
+                AddClassToLoadingElement: "loading",
+                ElementToBeDisabled: $(modal + ' button.confirm'),
+                RouteData: {
+                    "Code": MergeCode(modal),
+                    "Id": $(modal + " .otp_id").val(),
+                    "NewPassword": $(modal + " .newpassword").val(),
+                },
+                HandleMessages: false,
+            });
+        }
+    }
+    @(nameof(ForgetPasswordVerifyCodeViewComponent))();
+    </script>

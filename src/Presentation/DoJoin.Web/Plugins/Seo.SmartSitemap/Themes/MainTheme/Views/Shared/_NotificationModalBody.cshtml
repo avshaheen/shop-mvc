@@ -1,0 +1,143 @@
+﻿
+<div>
+    <div class="Title">@T("Menu.Notification")</div>
+    <hr />
+</div>
+
+<section id="NotificationsContent" class="Notifications"></section>
+
+
+@if (userAgentHelper.IsMobileDevice())
+{
+    <script asp-location="Footer">
+        $(".AvatarBox .Notify a").on("click", async function () {
+            await NotifActionAsync();
+
+        });
+    </script>
+}
+else
+{
+    <script asp-location="Footer">
+
+        $("#MenuNotificationBtn").on("click", async function () {
+            if ($(this).attr("data-open-status") == "0") {
+                $(this).attr("data-open-status", "1");
+                $("#MenuNotificationDropDown").fadeIn();
+
+                await NotifActionAsync();
+            }
+            else {
+                $(this).attr("data-open-status", "0");
+                $("#MenuNotificationDropDown").fadeOut();
+            }
+        });
+    </script>
+
+}
+<script asp-location="Footer">
+    async function NotifActionAsync() {
+
+            let response = await NotificationsAsync();
+
+        if (response.Result && response.Result != null && response.Result.length>0) {
+            var dailyItems = "";
+            var monthlyItems = "";
+            var weeklyItems = "";
+            let elm = $("#NotificationsContent");
+            elm.html("");
+
+            $.each(response.Result, function (index) {
+
+                var date = new Date(response.Result[index]["CreationTime"]);
+                var minute = date.getMinutes();
+                var hour = date.getHours();
+                var day = date.getDate();
+                var month = date.getMonth();
+                var year = date.getFullYear();
+
+                var currentDate = new Date();
+                var currentTime = currentDate.getTime();
+                var timeSince = Math.floor((currentTime - date) / 1000);
+
+
+                if (timeSince > 604000) {
+                    monthlyItems = monthlyItems + `<div class="pb-2 d-flex">
+                                       <div class="col-9 text">
+                                           <p>${response.Result[index]["Text"]}</p>
+                                           <div class="Created">${GetTimeSince(response.Result[index]["CreationTime"], "@T("Profile.Notif.YearPrefix")", "@T("Profile.Notif.MonthPrefix")", "@T("Profile.Notif.weekPrefix")", "@T("Profile.Notif.dayPrefix")", "@T("Profile.Notif.hourPrefix")", "@T("Profile.Notif.minPrefix")", "@T("Profile.Notif.secPrefix")")}</div>
+                                       </div>`;
+
+                    if (response.Result[index]["ImageUrl"] != null) {
+                        monthlyItems = monthlyItems + ` <div class="col-3 image text-end">
+                                           <img src="${response.Result[index]["ImageUrl"]}" alt="dojoin" />
+                                           </div>`;
+                    }
+
+                    monthlyItems = monthlyItems + ` </div>`;
+
+                } else if (timeSince > 86400) {
+                    weeklyItems = weeklyItems+ `<div class="pb-2 d-flex">
+                    <div class="col-9 text">
+                        <p>${response.Result[index]["Text"]}</p>
+                                           <div class="Created">${GetTimeSince(response.Result[index]["CreationTime"], "@T("Profile.Notif.YearPrefix")", "@T("Profile.Notif.MonthPrefix")", "@T("Profile.Notif.weekPrefix")", "@T("Profile.Notif.dayPrefix")", "@T("Profile.Notif.hourPrefix")", "@T("Profile.Notif.minPrefix")", "@T("Profile.Notif.secPrefix")")}</div>
+                    </div>`;
+
+                    if (response.Result[index]["ImageUrl"] != null) {
+                        weeklyItems = weeklyItems + ` <div class="col-3 image text-end">
+                        <img src="${response.Result[index]["ImageUrl"]}" alt="dojoin" />
+                        </div>`;
+                    }
+
+                    weeklyItems = weeklyItems + ` </div>`;
+
+
+                    // Hours
+                } else {
+                    dailyItems = dailyItems + `<div class="pb-2 d-flex">
+                    <div class="col-9 text">
+                        <p>${response.Result[index]["Text"]}</p>
+                                           <div class="Created">${GetTimeSince(response.Result[index]["CreationTime"], "@T("Profile.Notif.YearPrefix")", "@T("Profile.Notif.MonthPrefix")", "@T("Profile.Notif.weekPrefix")", "@T("Profile.Notif.dayPrefix")", "@T("Profile.Notif.hourPrefix")", "@T("Profile.Notif.minPrefix")", "@T("Profile.Notif.secPrefix")")}</div>
+                    </div>`;
+
+                    if (response.Result[index]["ImageUrl"] != null) {
+                        dailyItems = dailyItems + ` <div class="col-3 image text-end">
+                        <img src="${response.Result[index]["ImageUrl"]}" alt="dojoin" />
+                        </div>`;
+                    }
+
+                    dailyItems = dailyItems + ` </div>`;
+
+                }
+
+            });
+
+            if (dailyItems.length>0)
+            elm.append(`<section class="pt-2 daily"><div class="Cycle font-weight-bold">@T("Profile.Notif.Today")</div>${dailyItems}</section>`);
+
+            if (weeklyItems.length > 0)
+                elm.append(`<section class="pt-2 weekly"><div class="Cycle font-weight-bold">@T("Profile.Notif.ThisWeek")</div>${weeklyItems}</section>`);
+
+            if (monthlyItems.length > 0)
+                elm.append(`<section class="pt-2 monthly"><div class="Cycle font-weight-bold">@T("Profile.Notif.ThisMonth")</div>${monthlyItems}</section>`);
+
+
+        }
+        else {
+            let elm = $("#NotificationsContent");
+            elm.html(`<div class="fos-xs-14 font-weight-normal text-center">@T("Profile.Notif.NotFound")</div>`);
+        }
+
+
+            async function NotificationsAsync() {
+                return HandleApiAsync({
+                    Type: "GET",
+                    Url: "/Profile/Notifications",
+                    LoadingElement: $("#NotificationsContent"),
+                    AddClassToLoadingElement: "loading",
+                    HandleMessages: false,
+                });
+            }
+        }
+
+</script>

@@ -1,0 +1,9 @@
+﻿@model HeaderModel
+
+<div class="Title">@T("popup.yourprofile")</div>
+<p class="pt-1">Log in to find your exclusive activities</p>
+<button type="button" data-bs-toggle="modal" data-bs-target="#@nameof(LoginWithPasswordViewComponent)" class="btn btn-primary btn-block mb-3 mt-3">@T("popup.login")</button>
+<p class="have-not-account mt-0">
+    @T("popup.signup.question")<a href="#" data-bs-toggle="modal" class="signup" data-bs-target="#@nameof(SignUpViewComponent)">@T("popup.signup")</a>
+</p>
+

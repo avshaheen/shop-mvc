@@ -1,0 +1,26 @@
+﻿@model AddressAttributeModel
+
+@{
+    const string hideInfoBlockAttributeName = "AddressAttributePage.HideInfoBlock";
+    var customer = await workContext.GetCurrentCustomerAsync();
+    var hideInfoBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideInfoBlockAttributeName);
+
+    const string hideValuesBlockAttributeName = "AddressAttributePage.HideValuesBlock";
+    var hideValuesBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideValuesBlockAttributeName, defaultValue: true);
+}
+
+    <section class="content">
+        <div class="container-fluid">
+            <div asp-validation-summary="All"></div>
+            <input asp-for="Id" type="hidden" />
+
+            <div class="form-horizontal">
+                <dojoin-cards id="addressattribute-cards">
+                    <dojoin-card asp-name="address-info" asp-icon="fas fa-info" asp-title="@T("Admin.Address.AddressAttributes.Info")" asp-hide-block-attribute-name="@hideInfoBlockAttributeName" asp-hide="@hideInfoBlock" asp-advanced="false">@await Html.PartialAsync("_CreateOrUpdate.Info", Model)</dojoin-card>
+                    <dojoin-card asp-name="address-values" asp-icon="fas fa-check-square" asp-title="@T("Admin.Address.AddressAttributes.Values")" asp-hide-block-attribute-name="@hideValuesBlockAttributeName" asp-hide="@hideValuesBlock" asp-advanced="false">@await Html.PartialAsync("_CreateOrUpdate.Values", Model)</dojoin-card>
+
+                    @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.AddressAttributeDetailsBlock, additionalData = Model })
+                </dojoin-cards>
+            </div>
+        </div>
+    </section>

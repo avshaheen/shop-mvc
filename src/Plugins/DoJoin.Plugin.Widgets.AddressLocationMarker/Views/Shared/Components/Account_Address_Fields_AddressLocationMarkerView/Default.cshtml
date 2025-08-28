@@ -1,0 +1,221 @@
+﻿@model DoJoin.Web.Models.Common.AddressModel
+
+@inject IStoreContext _storeContext
+@inject ISettingService _settingService
+@inject IMarkerLimitationModelFactory markerLimitationModelFactory
+@inject DoJoin.Core.IWorkContext workContext
+
+@{
+
+    var currentCurrency = await workContext.GetWorkingLanguageAsync();
+    var supportRtl = await Html.ShouldUseRtlThemeAsync();
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+
+    var storeScope = await _storeContext.GetActiveStoreScopeConfigurationAsync();
+    var settings = await _settingService.LoadSettingAsync<AddressLocationMarkerSettings>(storeScope);
+    var MarkerLimitationList = await markerLimitationModelFactory.PrepareMarkerLimitationListAsync();
+
+    DoJoinHtml.AppendCssFileParts($"~/Plugins/{PluginSettings.PluginDirectoryName}/Content/Leaflet/leaflet.css");
+
+    var MarkerIco = $"/Plugins/{PluginSettings.PluginDirectoryName}/Content/images/marker-icon.png";
+
+    DoJoinHtml.AppendCssFileParts($"/Plugins/{PluginSettings.PluginDirectoryName}/Content/Leaflet/GeoapifyAddressSearch.css");
+    DoJoinHtml.AppendCssFileParts($"/Plugins/{PluginSettings.PluginDirectoryName}/Content/Leaflet/GeoapifyAddressSearch{(supportRtl ? ".rtl" : "")}.css");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"/Plugins/{PluginSettings.PluginDirectoryName}/Content/Leaflet/GeoapifyAddressSearch.js");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"/Plugins/{PluginSettings.PluginDirectoryName}/Content/Leaflet/leaflet.js");
+
+    var zoom = settings.LastZoom;
+    var mapId = new Random().Next(10000, 99999).ToString();
+
+}
+
+<div class="form-group col-12 " id="map_container_@mapId"></div>
+
+<div class="d-none">
+    <doJoin-editor asp-for="Latitude" />
+    <doJoin-editor asp-for="Longitude" />
+</div>
+
+<script asp-location="Footer">
+
+    //#region Select Customer PickUp Location Modal
+    var customerPickupSelectMap_@(mapId) = null;
+
+    function LoadMap_@(mapId)(latD,lngD) {
+
+        // The Leaflet map Object
+        customerPickupSelectMap_@(mapId) = L.map('map_@mapId', { zoomControl: false }).setView([latD, lngD], @zoom);
+
+        // The API Key provided is restricted to the plugin demo
+        // Get your own API Key on https://myprojects.geoapify.com
+        var myAPIKey = "2928bb78025342efb40710cb394e066e";
+
+        var mapURL = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(customerPickupSelectMap_@(mapId));
+
+        var markerIcon = L.icon({
+            iconUrl: '/Themes/Nest/Content/Lib/Leaflet/images/marker-icon.svg',
+            iconAnchor: [27, 41], // point of the icon which will correspond to marker's location
+        });
+
+
+
+
+       var marker = L.marker([latD, lngD], { icon: markerIcon }).addTo(customerPickupSelectMap_@(mapId));
+
+
+
+            @if (MarkerLimitationList.Any()) {
+                var notAllowed = MarkerLimitationList.Where(p=>p.Disabled).Any();
+
+                @foreach(var polygon in MarkerLimitationList)
+                {
+                    <text>
+                        var polygon_@($"{polygon.Id}_{mapId}") = L.polygon([
+
+
+                        @foreach (var point in polygon.Points)
+
+                        {<text>[@point.Latitude,@point.Longitude],</text>}
+
+
+                        ], { color: '@polygon.Color', fillColor: '@polygon.FillColor', }).addTo(customerPickupSelectMap_@(mapId));
+                    </text>
+
+                    @if (notAllowed)
+                    {
+                            <text>polygon_@($"{polygon.Id}_{mapId}").on('click', ForbiddenClick);</text>
+                    }
+                    else
+                    {
+                            <text >polygon_@($"{polygon.Id}_{mapId}").on('click', onMapClick);</text>
+                        }
+
+                 }
+
+                    @if (notAllowed)
+                    {
+                <text>customerPickupSelectMap_@(mapId).on('click', ForbiddenClick);</text>
+            }
+            }
+            else {
+                <text>customerPickupSelectMap_@(mapId).on('click', onMapClick);</text>
+
+            }
+
+
+
+        function onMapClick(e) {
+                var lat = e.latlng.lat;
+                var lng = e.latlng.lng;
+                if (marker) {
+                    marker.remove();
+                }
+
+                if (marker) {
+                    customerPickupSelectMap_@(mapId).removeLayer(marker);
+                }
+                marker = L.marker([lat, lng], { icon: markerIcon }).addTo(customerPickupSelectMap_@(mapId));
+
+                $("#@Html.IdFor(model => model.Latitude)").val(lat);
+                $("#@Html.IdFor(model => model.Longitude)").val(lng);
+        }
+
+
+        var popup = L.popup();
+
+            function ForbiddenClick(e) {
+
+                popup.setLatLng(e.latlng)
+                    .setContent('@T("DoJoin.Plugin.Widgets.AddressLocationMarker.OutOfService")')
+                    .openOn(customerPickupSelectMap_@(mapId));
+
+            }
+
+
+
+
+        if (!latD && !lngD) {
+            // Check if geolocation is supported by the browser
+            if ("geolocation" in navigator) {
+                // Prompt user for permission to access their location
+                navigator.geolocation.getCurrentPosition(
+                    // Success callback function
+                    (position) => {
+                        // Get the user's latitude and longitude coordinates
+                        lat = position.coords.latitude;
+                        lng = position.coords.longitude;
+                        customerPickupSelectMap_@(mapId).setView([lat, lng], 15);
+
+                        // Do something with the location data, e.g. display on a map
+                        //console.log(`Latitude: ${lat}, longitude: ${lng}`);
+                    },
+                    // Error callback function
+                    (error) => {
+                        // Handle errors, e.g. user denied location sharing permissions
+                        console.error("Error getting user location:", error);
+                    }
+                );
+            } else {
+                // Geolocation is not supported by the browser
+                console.error("Geolocation is not supported by this browser.");
+            }
+        }
+
+
+
+
+        // Add Geoapify Address Search control
+        // Get your own API Key on https://myprojects.geoapify.com
+        const addressSearchControl = L.control.addressSearch(myAPIKey, {
+            position: 'topleft',
+            placeholder: "@T("activity.Searchforyourlocation")",
+            noResultsPlaceholder: "@T("activity.Noresultsfound")",
+            lang: "@currentCurrency.UniqueSeoCode",
+            resultCallback: (address) => {
+                $("#SelectCustomerPickUpLocationModal_SubmitBtn").prop("disabled",true);
+                if (marker) {
+                    marker.remove();
+                }
+
+                if (!address) {
+                    return;
+                }
+
+                marker = L.marker([address.lat, address.lon], { icon: markerIcon }).addTo(customerPickupSelectMap);
+                if (address.bbox && address.bbox.lat1 !== address.bbox.lat2 && address.bbox.lon1 !== address.bbox.lon2) {
+                    customerPickupSelectMap.fitBounds([[address.bbox.lat1, address.bbox.lon1], [address.bbox.lat2, address.bbox.lon2]], { padding: [100, 100] })
+                } else {
+                    customerPickupSelectMap_@(mapId).setView([address.lat, address.lon], 7);
+                }
+            },
+            suggestionsCallback: (suggestions) => {
+                //console.log(suggestions);
+            }
+        });
+
+        customerPickupSelectMap_@(mapId).addControl(addressSearchControl);
+        L.control.zoom({ position: 'bottomright' }).addTo(customerPickupSelectMap_@(mapId));
+
+    }
+    function InitialMap() {
+        setTimeout(function () {
+       customerPickupSelectMap_@(mapId) = null;
+        $("#map_container_@mapId").html(`<div id="map_@mapId" style="width:100%; height:400px"></div>`);
+            if ($.trim($("#@Html.IdFor(model => model.Latitude)").val()) === '')
+                $("#@Html.IdFor(model => model.Latitude)").val(@settings.DefaultLat);
+
+             if ($.trim($("#@Html.IdFor(model => model.Longitude)").val()) === '')
+                $("#@Html.IdFor(model => model.Longitude)").val(@settings.DefaultLng)
+
+
+                LoadMap_@(mapId)($("#@Html.IdFor(model => model.Latitude)").val(), $("#@Html.IdFor(model => model.Longitude)").val()); /*load map function after ajax is complitly load */
+            }, 3000);
+    }
+    $('#shipping-address-select').on('change', function () {
+        InitialMap();
+    });
+    InitialMap();
+</script>
+

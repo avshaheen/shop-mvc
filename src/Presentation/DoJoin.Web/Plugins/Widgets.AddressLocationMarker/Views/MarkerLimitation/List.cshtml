@@ -1,0 +1,119 @@
+﻿@model List<MarkerLimitationModel>
+@inject IStoreContext _storeContext
+@inject ISettingService _settingService
+@{
+    DoJoinHtml.AppendCssFileParts($"~/Plugins/{PluginSettings.PluginDirectoryName}/Content/leaflet.css");
+    DoJoinHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Plugins/{PluginSettings.PluginDirectoryName}/Content/leaflet.js");
+
+    //page title
+    ViewBag.Title = T("DoJoin.Plugin.Widgets.AddressLocationMarker.MarkerLimitation.Title").Text;
+
+    //active menu item (system name)
+    DoJoinHtml.SetActiveMenuItemSystemName("AddressLocationMarker.MarkerLimitation.Title");
+
+    var storeScope = await _storeContext.GetActiveStoreScopeConfigurationAsync();
+    var settings = await _settingService.LoadSettingAsync<AddressLocationMarkerSettings>(storeScope);
+}
+
+
+<div class="content-header clearfix">
+    <h1 class="float-left">
+        @T("DoJoin.Plugin.Widgets.AddressLocationMarker.MarkerLimitation.Title")
+    </h1>
+</div>
+
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="cards-group">
+                <div class="card card-default">
+                    <div class="card-body">
+                        <div id="map" style="width:100%; height:500px"></div>
+                        <script>
+                                @if (Model.Any()) {
+                                    if (!string.IsNullOrWhiteSpace(settings.DefaultLng) && !string.IsNullOrWhiteSpace(settings.DefaultLat))
+                                    {
+                                      <text>    var map = L.map('map').setView([@settings.DefaultLat, @settings.DefaultLng], @settings.LastZoom);</text>
+                                    }
+                                    else
+                                    {
+                                        <text> var map = L.map('map').setView([32.4279, 53.6880], @settings.LastZoom);</text>
+                                    }
+
+
+
+                                    <text>
+
+
+                                    var tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                                    maxZoom: 19,
+                                        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                                                            }).addTo(map);
+                                    </text>
+
+                                    @foreach(var polygon in Model)
+                                    {
+                                        <text>
+                                            var polygon_@polygon.Id = L.polygon([
+
+
+                                            @foreach (var point in polygon.Points)
+
+                                            {<text>[@point.Latitude,@point.Longitude],</text>}
+
+
+                                            ], {color: '@polygon.Color', fillColor: '@polygon.FillColor', }).addTo(map).bindPopup('@polygon.BindPopup');
+
+                                            polygon_@(polygon.Id).on('click', function () {window.location.href = "/Admin/MarkerLimitation/Edit/" + @polygon.Id});
+                                        </text>
+                                    }
+
+                                }
+
+                        </script>
+
+                    </div>
+                    <div class="card-footer">
+                        <div class="float-right">
+                            <a href="@Url.Action("Create")" class="btn bg-blue">
+                                <i class="fa fa-plus-square"></i>
+                                @T("DoJoin.Plugin.Widgets.AddressLocationMark.NewLimitation")
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function onMapClick(e) {
+        SetZoom(map.getZoom())
+    }
+    map.on('click', onMapClick);
+
+       function SetZoom(lzoom) {
+                    var postData = {
+                        lastZoom: lzoom
+                    };
+                    addAntiForgeryToken(postData);
+
+                    $.ajax({
+                        cache: false,
+                        type: "POST",
+                        url: "@(Url.Action("SetZoom", "MarkerLimitation"))",
+                        data: postData,
+                        success: function (data, textStatus, jqXHR) {
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+
+                        },
+                        complete: function (jqXHR, textStatus) {
+
+                        }
+                    });
+
+                }
+</script>

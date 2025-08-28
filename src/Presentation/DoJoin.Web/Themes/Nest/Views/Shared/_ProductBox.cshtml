@@ -1,0 +1,153 @@
+﻿@model ProductOverviewModel
+
+@using DoJoin.Core
+@using DoJoin.Core.Domain.Catalog
+@using DoJoin.Core.Domain.Orders
+@using DoJoin.Core.Domain.Tax
+
+@inject CatalogSettings catalogSettings
+@inject IWorkContext workContext
+
+@{
+    //prepare "Add to cart" AJAX link
+    var addtocartlink = "";
+    var shoppingCartTypeId = (int)ShoppingCartType.ShoppingCart;
+    var quantity = 1;
+    if (Model.ProductPrice.ForceRedirectionAfterAddingToCart)
+    {
+        addtocartlink = Url.RouteUrl("AddProductToCart-Catalog", new { productId = Model.Id, shoppingCartTypeId = shoppingCartTypeId, quantity = quantity, forceredirection = Model.ProductPrice.ForceRedirectionAfterAddingToCart });
+    }
+    else
+    {
+        addtocartlink = Url.RouteUrl("AddProductToCart-Catalog", new { productId = Model.Id, shoppingCartTypeId = shoppingCartTypeId, quantity = quantity });
+    }
+
+    var addtowishlistlink = Url.RouteUrl("AddProductToCart-Catalog", new { productId = Model.Id, shoppingCartTypeId = (int)ShoppingCartType.Wishlist, quantity = quantity });
+    var addtocomparelink = Url.RouteUrl("AddProductToCompare", new { productId = Model.Id });
+}
+
+<div class="product-item" data-productid="@Model.Id">
+    <div class="product-cart-wrap mb-30">
+
+        <div class="product-img-action-wrap">
+            <div class="product-img product-img-zoom">
+                <a href="@(Url.RouteUrl<Product>(new {SeName = Model.SeName }))">
+                    @if (Model.PictureModels.Count > 2)
+                    {
+
+                        <img class="default-img" alt="@Model.PictureModels[0]?.AlternateText" src="@Model.PictureModels[0]?.ImageUrl" title="@Model.PictureModels[0]?.Title" />
+                        <img class="hover-img" alt="@Model.PictureModels[1]?.AlternateText" src="@Model.PictureModels[1]?.ImageUrl" title="@Model.PictureModels[1]?.Title" />
+
+                    }
+                    else
+                    {
+                        <img class="default-img" alt="@Model.PictureModels[0]?.AlternateText" src="@Model.PictureModels[0]?.ImageUrl" title="@Model.PictureModels[0]?.Title" />
+
+                    }
+                </a>
+                </div>
+            <div class="product-action-1">
+                @if (!Model.ProductPrice.DisableWishlistButton)
+                {
+                    <a href="#" aria-label="@T("ShoppingCart.AddToWishlist")" class="action-btn" title="@T("ShoppingCart.AddToWishlist")" onclick="AjaxCart.addproducttocart_catalog('@addtowishlistlink');return false;"><i class="fi-rs-heart"></i></a>
+                }
+
+                @if (!Model.ProductPrice.DisableAddToCompareListButton)
+                {
+                    <a href="#" aria-label="@T("ShoppingCart.AddToCompareList")"  class="action-btn" title="@T("ShoppingCart.AddToCompareList")" onclick="AjaxCart.addproducttocomparelist('@addtocomparelink');return false;"><i class="fi-rs-shuffle"></i></a>
+                }
+
+                @*<a aria-label="Quick view" class="action-btn" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fi-rs-eye"></i></a>*@
+            </div>
+
+            @if (Model.MarkAsNew)
+            {
+                <div class="product-badges product-badges-position product-badges-mrg">
+                    <span class="new">@T("Common.new")</span>
+                </div>
+            }
+            </div>
+
+        <div class="product-content-wrap">
+
+            <h2 class="pt-2">
+                <a href="@(Url.RouteUrl<Product>(new {SeName = Model.SeName }))">@Model.Name</a>
+            </h2>
+
+
+            @if (Model.ReviewOverviewModel.AllowCustomerReviews)
+            {
+                var ratingPercent = 0;
+                if (Model.ReviewOverviewModel.TotalReviews != 0)
+                {
+                    ratingPercent = ((Model.ReviewOverviewModel.RatingSum * 100) / Model.ReviewOverviewModel.TotalReviews) / 5;
+                }
+                <div class="product-rate-cover">
+                    <div class="product-rate d-inline-block">
+                        <div class="product-rating" style="width: @(ratingPercent)%"></div>
+                    </div>
+                    <span class="font-small ml-5 text-muted">@($"Model.ReviewOverviewModel.RatingSum({Model.ReviewOverviewModel.TotalReviews})")</span>
+                </div>
+            }
+
+            <div class="description" @(catalogSettings.ShowShortDescriptionOnCatalogPages ? "" : "d-none")>
+                <span class="font-small text-muted">
+                    @Html.Raw(Model.ShortDescription)
+                </span>
+            </div>
+
+            @if (catalogSettings.ShowSkuOnCatalogPages && !string.IsNullOrEmpty(Model.Sku))
+            {
+                <span class="font-small text-muted">
+                    @Model.Sku
+                </span>
+            }
+
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductBoxAddinfoBefore, additionalData = Model })
+            <div class="product-card-bottom">
+                <div class="product-price">
+                    <span>@Html.Raw(Model.ProductPrice.Price)</span>
+                    @if (!string.IsNullOrEmpty(Model.ProductPrice.OldPrice))
+                    {
+                        <span class="old-price">@Html.Raw(@Model.ProductPrice.OldPrice)</span>
+                    }
+                    @if (Model.ProductPrice.DisplayTaxShippingInfo)
+                    {
+                        var inclTax = await workContext.GetTaxDisplayTypeAsync() == TaxDisplayType.IncludingTax;
+                        //tax info is already included in the price (incl/excl tax). that's why we display only shipping info here
+                        //of course, you can modify appropriate locales to include VAT info there
+                        <div>
+                            @T(inclTax ? "Products.Price.TaxShipping.InclTax" : "Products.Price.TaxShipping.ExclTax", Url.RouteTopicUrl("shippinginfo"))
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.ProductPrice.BasePricePAngV))
+                    {
+                        <div>
+                            @Model.ProductPrice.BasePricePAngV
+                        </div>
+                    }
+                    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductBoxAddinfoMiddle, additionalData = Model })
+                </div>
+                @if (!Model.ProductPrice.DisableBuyButton)
+                {
+                    var addToCartText = T("ShoppingCart.AddToCart").Text;
+                    if (Model.ProductPrice.IsRental)
+                    {
+                        addToCartText = T("ShoppingCart.Rent").Text;
+                    }
+                    if (Model.ProductPrice.AvailableForPreOrder)
+                    {
+                        addToCartText = T("ShoppingCart.PreOrder").Text;
+                    }
+                    <div class="add-cart">
+                        <a href="#" aria-label="@(addToCartText)" class="add" onclick="AjaxCart.addproducttocart_catalog('@addtocartlink');return false;"><i class="fi-rs-shopping-cart mr-5"></i>@(addToCartText)</a>
+                    </div>
+                }
+
+            </div>
+            
+
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductBoxAddinfoAfter, additionalData = Model })
+        </div>
+    </div>
+</div>

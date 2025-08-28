@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Widgets",
+  "FriendlyName": "ماژول سفارش سریع تک صفحه ای",
+  "SystemName": "Widgets.QuickOnePageCheckout",
+  "Version": "1.0",
+  "SupportedVersions": [ "4.40" ],
+  "Author": "FaraPayam Team",
+  "DisplayOrder": 1,
+  "FileName": "DoJoin.Plugin.Widgets.QuickOnePageCheckout.dll",
+  "Description": "این ماژول امکان سفارش تک مرحله ای سریع را برای کاربر فراهم میکند"
+}

@@ -1,0 +1,72 @@
+﻿@model HeaderModel
+
+
+@if (Model.Categories.Any() || Model.Collections.Any())
+{
+    <nav class="navbar navbar-expand pt-md-4 pt-2 pb-0 px-2 px-md-0">
+        <div class="container-fluid px-0">
+            <div class="collapse navbar-collapse mw-100" id="navbarSupportedContent">
+                @if (Model.Categories.Any())
+                {
+
+                    <div class="nav-item dropdown categories">
+                        @if (userAgentHelper.IsMobileDevice())
+                        {
+                            <script asp-location="Footer">
+                                $("#categoriesText").on("click", function () {
+                                    $(this).closest(".collapse").children(".categories").children(".nav-link")[0].click();
+                                });
+                            </script>
+
+                            <span class="nav-link" data-bs-toggle="modal" data-bs-target="#_HeaderCategories"><i class="Icon c-icon fos-xs-20" data-icon=""></i></span>
+
+                        }
+                        else
+                        {
+
+                            <button class="nav-link DJLabel-Color dropdown-toggle fos-xs-16" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="Icon c-icon fos-xs-20" data-icon=""></i> @T("Home.categories.categories")
+                            </button>
+
+                            <ul class="dropdown-menu container">
+                                @foreach (var item in Model.Categories)
+                                {
+                                    <li>
+                                        <a class="dropdown-item d-flex" href="@item.Url">
+                                            <div class="img"><img src="@item.ImageUrl" alt="@T("Common.ImageAlt",item.Name)" /></div>
+                                            <div class="name align-self-center px-3 font-weight-bold">@item.Name</div>
+                                        </a>
+                                    </li>
+                                }
+
+                            </ul>
+                        }
+
+                    </div>
+                }
+                <ul class="navbar-nav me-auto mb-1 mb-lg-0  mx-1">
+                    @if (Model.Categories.Any())
+                    {
+                        <li class="nav-item dropdown categories d-md-none d-block">
+                            <div class="nav-link font-weight-bold DJLabel-Color dropdown-toggle" id="categoriesText"> @T("Home.categories.categories")</div>
+
+                        </li>
+                    }
+
+                    @if (Model.Collections.Any())
+                    {
+                        @foreach (var item in Model.Collections)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="@item.Url">@item.Name</a>
+                            </li>
+                        }
+                    }
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+}

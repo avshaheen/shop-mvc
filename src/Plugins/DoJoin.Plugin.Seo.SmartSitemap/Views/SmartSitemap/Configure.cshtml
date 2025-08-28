@@ -1,0 +1,119 @@
+﻿@model ConfigurationModel
+@{
+    Layout = "_ConfigurePlugin";
+}
+
+@await Component.InvokeAsync("StoreScopeConfiguration")
+
+
+<form asp-controller="SmartSitemap" asp-action="Configure" method="post">
+    <div class="cards-group">
+        <div class="card card-default">
+            <div class="card-body">
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <doJoin-override-store-checkbox asp-for="Enabled_OverrideForStore" asp-input="Enabled" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <doJoin-label asp-for="Enabled" />
+                    </div>
+                    <div class="col-md-9">
+                        <doJoin-editor asp-for="Enabled" />
+                        <span asp-validation-for="Enabled"></span>
+                    </div>
+                </div>
+                
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <doJoin-override-store-checkbox asp-for="ShowProducts_OverrideForStore" asp-input="ShowProducts" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <doJoin-label asp-for="ShowProducts" />
+                    </div>
+                    <div class="col-md-9">
+                        <doJoin-editor asp-for="ShowProducts" />
+                        <span asp-validation-for="ShowProducts"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <doJoin-override-store-checkbox asp-for="ShowProductCategories_OverrideForStore" asp-input="ShowProductCategories" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <doJoin-label asp-for="ShowProductCategories" />
+                    </div>
+                    <div class="col-md-9">
+                        <doJoin-editor asp-for="ShowProductCategories" />
+                        <span asp-validation-for="ShowProductCategories"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <doJoin-override-store-checkbox asp-for="ShowBlogPosts_OverrideForStore" asp-input="ShowBlogPosts" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <doJoin-label asp-for="ShowBlogPosts" />
+                    </div>
+                    <div class="col-md-9">
+                        <doJoin-editor asp-for="ShowBlogPosts" />
+                        <span asp-validation-for="ShowBlogPosts"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <doJoin-override-store-checkbox asp-for="ShowNews_OverrideForStore" asp-input="ShowNews" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <doJoin-label asp-for="ShowNews" />
+                    </div>
+                    <div class="col-md-9">
+                        <doJoin-editor asp-for="ShowNews" />
+                        <span asp-validation-for="ShowNews"></span>
+                    </div>
+                </div>        
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <doJoin-override-store-checkbox asp-for="ShowTopics_OverrideForStore" asp-input="ShowTopics" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <doJoin-label asp-for="ShowTopics" />
+                    </div>
+                    <div class="col-md-9">
+                        <doJoin-editor asp-for="ShowTopics" />
+                        <span asp-validation-for="ShowTopics"></span>
+                    </div>
+                </div>      
+                
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <doJoin-override-store-checkbox asp-for="ShowBrands_OverrideForStore" asp-input="ShowBrands" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <doJoin-label asp-for="ShowBrands" />
+                    </div>
+                    <div class="col-md-9">
+                        <doJoin-editor asp-for="ShowBrands" />
+                        <span asp-validation-for="ShowBrands"></span>
+                    </div>
+                </div>        
+                   
+                
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <doJoin-override-store-checkbox asp-for="ShowActivities_OverrideForStore" asp-input="ShowActivities" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <doJoin-label asp-for="ShowActivities" />
+                    </div>
+                    <div class="col-md-9">
+                        <doJoin-editor asp-for="ShowActivities" />
+                        <span asp-validation-for="ShowActivities"></span>
+                    </div>
+                </div>        
+                   
+                
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <doJoin-override-store-checkbox asp-for="ShowActivitiesCategories_OverrideForStore" asp-input="ShowBrands" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <doJoin-label asp-for="ShowActivitiesCategories" />
+                    </div>
+                    <div class="col-md-9">
+                        <doJoin-editor asp-for="ShowActivitiesCategories" />
+                        <span asp-validation-for="ShowActivitiesCategories"></span>
+                    </div>
+                </div>        
+                
+                <div class="form-group row">
+                    <div class="col-md-9 offset-md-3">
+                        <button type="submit" name="save" class="btn btn-primary">@T("Admin.Common.Save")</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

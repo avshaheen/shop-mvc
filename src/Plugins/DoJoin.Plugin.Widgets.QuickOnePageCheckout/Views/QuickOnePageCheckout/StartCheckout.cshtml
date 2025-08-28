@@ -1,0 +1,143 @@
+﻿@model QuickOnePageCheckoutModel
+
+@{
+
+    //title
+    DoJoinHtml.AddTitleParts(T("PageTitle.Checkout").Text);
+
+    //page class
+    DoJoinHtml.AppendPageCssClassParts("html-checkout-page quick-checkout-page");
+}
+
+<section class="cart-page order-summary-section quick-checkout">
+    <div class="container-fluid custom-container">
+        <div class="row">
+            <div class="col-lg-9">
+                @if (!Model.DisableBillingAddressCheckoutStep)
+                {
+                    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.CheckoutBillingAddressTop })
+                    <div class="quick-section mb-4">
+                        @await Html.PartialAsync("QopsAddresss", "BillingAddress")
+                    </div>
+                    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.CheckoutBillingAddressBottom })
+
+                }
+                @if (Model.ShippingRequired)
+                {
+                    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.CheckoutShippingAddressTop })
+                    <div class="quick-section mb-4">
+                        @await Html.PartialAsync("QopsAddresss", "ShippingAddress")
+                    </div>
+                    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.CheckoutShippingAddressBottom })
+
+                }
+
+                @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.CheckoutShippingMethodTop })
+                <div class="quick-section mb-4">
+                    @await Html.PartialAsync("QopsShippingMethods")
+                </div>
+                @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.CheckoutShippingMethodBottom })
+
+
+                <div class="quick-section mb-4">
+                    <div class="section-title">
+                        <h2 class="title">@T("checkout.ordersummary")</h2>
+                    </div>
+                    @await Html.PartialAsync("QopsSummary")
+                </div>
+
+                @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.CheckoutPaymentInfoTop })
+                <div class="quick-section mb-4">
+                    @await Html.PartialAsync("QopsPaymentMethod")
+                </div>
+                @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.CheckoutPaymentInfoBottom })
+
+            <div class="quick-section mb-4 gift-discount">
+                @await Html.PartialAsync("QopsDiscountBox", Model.DiscountBox)
+                @await Html.PartialAsync("QopsGiftCardBox", Model.GiftCardBox)
+            </div>
+            </div>
+            <div class="col-lg-3 pr-lg-0">
+                <div class="totals quick-total">
+                    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.CheckoutConfirmTop })
+
+                    @await Component.InvokeAsync("OrderTotals", new { isEditable = false })
+                    <div class="mobile-view-basket">
+                        <div class="checkout-buttons">
+                            <button id="submitcheckout" type="submit" name="checkout" value="checkout" class="btn payment-btn primary-btn button-1 w-100 mt-lg-4 mx-0">
+                                @T("Checkout.Button")
+                            </button>
+                        </div>
+                    </div>
+                    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.CheckoutConfirmBottom })
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal -->
+<div class="modal fade address-modal" id="addressModal" tabindex="-1" role="dialog" aria-labelledby="addressModal">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header d-flex justify-content-between">
+                <h6 class="modal-title font-weight-bold" id="myModalLabel"></h6>
+                <a class="close m-0 p-0" data-dismiss="modal" aria-label="Close"><i class="fa fa-times"></i></a>
+            </div>
+            <div class="modal-body pb-0">
+                <form method="post" class="address-create-edit" id="address-create-edit">
+                    <span class="field-validation-error display-3" data-valmsg-for="OtherMessage" data-valmsg-replace="true"></span>
+                    @await Html.PartialAsync("_CreateOrUpdateAddress", Model.AddressModel.Address)
+                </form>
+            </div>
+            <div class="modal-footer mt-4"></div>
+        </div>
+    </div>
+</div>
+<script asp-location="Head">
+    function QOpc() { }
+
+    QOpc.prototype.ConfirmOrder = function () {
+        var strdata = {
+            __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val()
+        };
+        $.ajax({
+            url: "/QuickOnePageCheckout/QopcConfirmOrder",
+            type: "POST",
+            cache: false,
+            data: strdata,
+            beforeSend: function () {
+                displayAjaxLoading(true);
+                $('#submitcheckout').prop("disabled", true);
+
+            },
+            success: function (dataResult) {
+                if (dataResult.hasOwnProperty('redirect')) {
+                    window.location.replace(dataResult.redirect);
+                }
+                else if (dataResult.success == 0) {
+                    var footer = '<button class="text-center btn btn-mini btn-info" data-dismiss="modal" aria-hidden="true"><i class="fa fa-times-circle"></i> بستن</button>';
+                    var dialogBox = $('#globalModal');
+                    $('#modalLabel').html("خطا");
+                    $('.modal-body', dialogBox).html(dataResult.message);
+                    $('.modal-footer', dialogBox).html(footer);
+                    dialogBox.modal('show');
+                }
+            }
+            ,
+            complete: function () {
+                displayAjaxLoading(false);
+                $('#submitcheckout').prop("disabled", false);
+
+            }
+        });
+    }
+
+</script>
+
+<script asp-location="Footer">
+    $(".totals #submitcheckout").on("click", function () {
+        new QOpc().SavePaymentInfo();
+    });
+</script>

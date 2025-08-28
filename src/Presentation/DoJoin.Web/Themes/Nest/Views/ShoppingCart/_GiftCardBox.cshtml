@@ -1,0 +1,30 @@
+﻿@model ShoppingCartModel.GiftCardBoxModel
+@if (Model.Display)
+{
+    <div class="p-40 border-radius-15 border">
+        <h4 class="mb-10">@T("ShoppingCart.GiftCardCouponCode")</h4>
+        <p class="mb-30"><span class="font-lg text-muted">@T("ShoppingCart.GiftCardCouponCode.Tooltip")</span></p>
+        <div class="d-flex justify-content-between">
+            <input name="giftcardcouponcode" id="giftcardcouponcode" type="text" class="font-medium mr-15 coupon gift-card-coupon-code" placeholder="@T("ShoppingCart.GiftCardCouponCode.Label")" aria-label="@T("ShoppingCart.GiftCardCouponCode.Label")" />
+            <button type="submit" name="applygiftcardcouponcode" id="applygiftcardcouponcode" class="btn w-75 btn-md apply-gift-card-coupon-code-button"><i class="fi-rs-label mr-10"></i>@T("ShoppingCart.GiftCardCouponCode.Button")</button>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="@(Model.IsApplied ? "message-success text-success" : "message-failure text-danger")">
+                @Model.Message
+            </div>
+        }
+    </div>
+
+    <script asp-location="Footer">
+        $(function () {
+            $('#giftcardcouponcode').on('keydown', function (event) {
+                if (event.keyCode == 13) {
+                    $('#applygiftcardcouponcode').trigger("click");
+                    return false;
+                }
+            });
+        });
+    </script>
+}
